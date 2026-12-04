@@ -1,0 +1,8 @@
+dist
+.astro
+.pnpm-store
+node_modules
+public
+resources
+pnpm-lock.yaml
+src/data/track.json

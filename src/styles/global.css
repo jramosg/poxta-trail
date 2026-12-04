@@ -17,9 +17,12 @@
   --color-mist: #6e93a9;
 
   --font-display: "Barlow Condensed", Impact, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans:
+    "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system,
+    sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
@@ -88,7 +91,11 @@
 
 /* Perforated bib edge effect */
 .bib-perforation {
-  background-image: radial-gradient(circle at 12px 0, #162334 5px, transparent 5.5px);
+  background-image: radial-gradient(
+    circle at 12px 0,
+    #162334 5px,
+    transparent 5.5px
+  );
   background-size: 24px 12px;
   background-repeat: repeat-x;
 }
@@ -126,5 +133,7 @@
   border-radius: 9999px;
   background: #fc4c02;
   border: 3px solid #f9efe4;
-  box-shadow: 0 0 0 6px rgba(252, 76, 2, 0.35), 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 0 0 6px rgba(252, 76, 2, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.5);
 }

@@ -121,11 +121,11 @@ for example `https://pre-poxta.example.com`, without a trailing slash.
 Use the same hostname in DNS, the Nginx `server_name`, and the TLS certificate.
 Put these values in the environment's **secrets**:
 
-| Secret | Value |
-| --- | --- |
-| `DEPLOY_SSH_KEY` | Full dedicated private key, including header and footer |
-| `VPS_HOST` | SSH hostname or IPv4 address, using port 22 |
-| `VPS_USER` | Dedicated deployment account |
+| Secret            | Value                                                                         |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `DEPLOY_SSH_KEY`  | Full dedicated private key, including header and footer                       |
+| `VPS_HOST`        | SSH hostname or IPv4 address, using port 22                                   |
+| `VPS_USER`        | Dedicated deployment account                                                  |
 | `VPS_KNOWN_HOSTS` | Verified OpenSSH entry, such as `SSH_HOST ssh-ed25519 HOST_PUBLIC_KEY_BASE64` |
 
 For `VPS_KNOWN_HOSTS`, obtain the host public key from a trusted VPS console.

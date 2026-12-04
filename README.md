@@ -19,17 +19,18 @@ pnpm dev
 ```
 
 ```sh
+pnpm format
 pnpm check
 pnpm build
 pnpm preview
 ```
 
-| To update | Edit |
-| --- | --- |
-| Basque and Spanish race information | [`src/i18n/translations.ts`](src/i18n/translations.ts) |
-| Route geometry and elevation data | [`src/data/track.json`](src/data/track.json) |
-| Downloadable track | [`public/track/poxta-trail.gpx`](public/track/poxta-trail.gpx) |
-| Site images, logos, and sponsor artwork | [`src/assets/`](src/assets/) |
+| To update                               | Edit                                                           |
+| --------------------------------------- | -------------------------------------------------------------- |
+| Basque and Spanish race information     | [`src/i18n/translations.ts`](src/i18n/translations.ts)         |
+| Route geometry and elevation data       | [`src/data/track.json`](src/data/track.json)                   |
+| Downloadable track                      | [`public/track/poxta-trail.gpx`](public/track/poxta-trail.gpx) |
+| Site images, logos, and sponsor artwork | [`src/assets/`](src/assets/)                                   |
 
 Astro generates responsive WebP files from the images imported from
 `src/assets/`. The social preview lives at `public/media/og-image.jpg` to
@@ -50,8 +51,10 @@ GitHub requires both checks to pass on a branch up to date with `main`.
 The ruleset also blocks force pushes and deletion. [Branch ruleset](.github/rulesets/default-branch.json)
 
 - **Site checks and build** installs from the frozen lockfile, audits npm
-  dependencies for high and critical vulnerabilities and runs `astro check`.
-- **Docker and workflow checks** builds Astro in Docker, validates the static
+  dependencies for high and critical vulnerabilities, checks Prettier
+  formatting, runs `astro check` for types and builds the site.
+- **Docker and workflow checks** lints the workflows, shell scripts, Dockerfile
+  and Python scripts, builds Astro in Docker, validates the static
   export, exercises the homepage, a responsive WebP, the GPX download, and the
   404 response in a local Nginx container, and scans the image with Trivy.
 

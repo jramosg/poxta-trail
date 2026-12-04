@@ -1,14 +1,15 @@
 ---
-import { Image } from 'astro:assets';
-import logoOnTerracotta from '../assets/brand/logo-on-terracotta.webp';
-import hk10 from '../assets/sponsors/hk10.webp';
-import londonSchool from '../assets/sponsors/london-school.webp';
-import urnietaUdala from '../assets/sponsors/urnieta-udala.webp';
-import { translations } from '../i18n/translations';
+import { Image } from "astro:assets";
+import logoOnTerracotta from "../assets/brand/logo-on-terracotta.webp";
+import hk10 from "../assets/sponsors/hk10.webp";
+import londonSchool from "../assets/sponsors/london-school.webp";
+import urnietaUdala from "../assets/sponsors/urnieta-udala.webp";
+import { translations } from "../i18n/translations";
 
 const t = translations.eu;
-const timingUrl = 'https://www.herrikrosa.eus/';
-const wikilocUrl = 'https://www.wikiloc.com/trail-running-trails/poxta-trail-299231494';
+const timingUrl = "https://www.herrikrosa.eus/";
+const wikilocUrl =
+  "https://www.wikiloc.com/trail-running-trails/poxta-trail-299231494";
 ---
 
 <footer class="border-t-4 border-clay bg-paper text-ink-deep">
@@ -17,7 +18,10 @@ const wikilocUrl = 'https://www.wikiloc.com/trail-running-trails/poxta-trail-299
     <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
       <!-- Organizer -->
       <div class="lg:col-span-4">
-        <p class="font-mono text-[11px] font-bold tracking-widest text-clay-dark uppercase" data-i18n="sponsorsOrganizer">
+        <p
+          class="font-mono text-[11px] font-bold tracking-widest text-clay-dark uppercase"
+          data-i18n="sponsorsOrganizer"
+        >
           {t.sponsorsOrganizer}
         </p>
         <div class="mt-3 flex items-center gap-4">
@@ -29,7 +33,9 @@ const wikilocUrl = 'https://www.wikiloc.com/trail-running-trails/poxta-trail-299
             class="h-14 w-auto"
           />
           <div>
-            <p class="font-display text-2xl font-black uppercase text-ink-deep">Poxta Zahar</p>
+            <p class="font-display text-2xl font-black uppercase text-ink-deep">
+              Poxta Zahar
+            </p>
             <p class="font-mono text-xs text-ink-slate">Urnieta, Gipuzkoa</p>
           </div>
         </div>
@@ -37,7 +43,10 @@ const wikilocUrl = 'https://www.wikiloc.com/trail-running-trails/poxta-trail-299
 
       <!-- Collaborators -->
       <div class="lg:col-span-8">
-        <p class="font-mono text-[11px] font-bold tracking-widest text-ink-slate uppercase" data-i18n="sponsorsCollab">
+        <p
+          class="font-mono text-[11px] font-bold tracking-widest text-ink-slate uppercase"
+          data-i18n="sponsorsCollab"
+        >
           {t.sponsorsCollab}
         </p>
         <div class="mt-4 grid grid-cols-2 items-center gap-6 sm:grid-cols-4">
@@ -74,10 +83,15 @@ const wikilocUrl = 'https://www.wikiloc.com/trail-running-trails/poxta-trail-299
             rel="noopener noreferrer"
             class="flex h-20 flex-col items-center justify-center rounded-xl border-2 border-ink-deep bg-ink-deep px-2.5 py-3 text-center text-paper transition-colors hover:bg-clay"
           >
-            <span class="font-mono text-[9px] tracking-wider text-parchment uppercase sm:text-[10px]" data-i18n="sponsorsTiming">
+            <span
+              class="font-mono text-[9px] tracking-wider text-parchment uppercase sm:text-[10px]"
+              data-i18n="sponsorsTiming"
+            >
               {t.sponsorsTiming}
             </span>
-            <span class="mt-1 font-display text-lg font-black tracking-wide sm:text-xl">HERRIKROSA.EUS</span>
+            <span class="mt-1 font-display text-lg font-black tracking-wide sm:text-xl">
+              HERRIKROSA.EUS
+            </span>
           </a>
         </div>
       </div>
@@ -88,7 +102,10 @@ const wikilocUrl = 'https://www.wikiloc.com/trail-running-trails/poxta-trail-299
   <div class="bg-ink-deep px-4 py-8 text-parchment sm:px-6">
     <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div>
-        <p class="font-display text-2xl font-black tracking-wide text-paper uppercase" data-i18n="footerTagline">
+        <p
+          class="font-display text-2xl font-black tracking-wide text-paper uppercase"
+          data-i18n="footerTagline"
+        >
           {t.footerTagline}
         </p>
         <p class="mt-1 font-mono text-xs text-mist">
@@ -97,16 +114,34 @@ const wikilocUrl = 'https://www.wikiloc.com/trail-running-trails/poxta-trail-299
       </div>
 
       <div class="flex flex-wrap items-center gap-4 font-mono text-xs">
-        <a href="mailto:poxtatrail@gmail.com" class="underline decoration-clay underline-offset-4 hover:text-paper">
+        <a
+          href="mailto:poxtatrail@gmail.com"
+          class="underline decoration-clay underline-offset-4 hover:text-paper"
+        >
           poxtatrail@gmail.com
         </a>
-        <a href="https://www.instagram.com/poxtatrail/" target="_blank" rel="noopener noreferrer" class="hover:text-paper">
+        <a
+          href="https://www.instagram.com/poxtatrail/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-paper"
+        >
           Instagram @poxtatrail ↗
         </a>
-        <a href="https://www.strava.com/clubs/poxta-trail" target="_blank" rel="noopener noreferrer" class="hover:text-paper">
+        <a
+          href="https://www.strava.com/clubs/poxta-trail"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-paper"
+        >
           Strava · Poxta Trail ↗
         </a>
-        <a href={wikilocUrl} target="_blank" rel="noopener noreferrer" class="hover:text-paper">
+        <a
+          href={wikilocUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-paper"
+        >
           Wikiloc ↗
         </a>
       </div>
