@@ -120,7 +120,7 @@ export const translations = {
     roadbookRows: {
       location: { label: 'Lekua', value: 'Urnieta (Besabi → Xoxoka)' },
       organizer: { label: 'Antolatzailea', value: 'Poxta Zahar' },
-      distance: { label: 'Distantzia', value: '7.9 km (8 km ofiziala)' },
+      distance: { label: 'Distantzia', value: '7.9 km' },
       regStart: { label: 'Izen-emate hasiera', value: '2026/11/16 · 12:00:00' },
       regEnd: { label: 'Aurreikusitako izen-emate amaiera', value: '2026/12/06 · 23:59:59' },
       price: { label: 'Prezioa / Txartela', value: '15 € / 15 €' },
@@ -331,7 +331,7 @@ export const translations = {
     roadbookRows: {
       location: { label: 'Lugar', value: 'Urnieta (Besabi → Xoxoka)' },
       organizer: { label: 'Organizador', value: 'Sociedad Poxta Zahar' },
-      distance: { label: 'Distancia', value: '7.9 km (8 km nominal)' },
+      distance: { label: 'Distancia', value: '7.9 km' },
       regStart: { label: 'Apertura inscripción', value: '16/11/2026 · 12:00:00' },
       regEnd: { label: 'Cierre previsto de inscripción', value: '06/12/2026 · 23:59:59' },
       price: { label: 'Precio / Con tarjeta', value: '15 € / 15 €' },
