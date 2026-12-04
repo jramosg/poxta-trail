@@ -13,10 +13,14 @@ COPY public ./public
 ENV ASTRO_TELEMETRY_DISABLED=1
 RUN pnpm build
 
+FROM scratch AS static
+COPY --from=builder /app/dist/ /
+
 FROM nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae AS runtime
 
 RUN apk upgrade --no-cache
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/nginx-static.inc /etc/nginx/poxta-trail-static.inc
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80
