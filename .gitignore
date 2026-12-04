@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+.astro/
+dist/
+.DS_Store
+/resources/
+/private/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

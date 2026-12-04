@@ -1,0 +1,55 @@
+---
+import { translations } from '../i18n/translations';
+const t = translations.eu;
+const rulesSourceUrl = 'https://www.herrikrosa.eus/Euskera/#';
+---
+
+<section id="araudia" class="relative bg-ink-deep py-16 text-paper sm:py-24">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-4 border-b border-parchment/15 pb-7 sm:flex-row sm:items-end">
+      <div>
+        <p class="font-mono text-xs font-bold tracking-widest text-[#FF8A5B] uppercase" data-i18n="rulesKicker">
+          {t.rulesKicker}
+        </p>
+        <h2 class="mt-2 font-display text-5xl font-black tracking-tight text-paper uppercase sm:text-6xl" data-i18n="rulesTitle">
+          {t.rulesTitle}
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-parchment/85 sm:text-base" data-i18n="rulesLead">
+          {t.rulesLead}
+        </p>
+      </div>
+
+      <a
+        href={rulesSourceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-parchment/30 bg-ink-slate px-4 py-2.5 font-mono text-xs font-bold text-parchment hover:border-parchment hover:text-paper sm:self-auto"
+      >
+        <span data-i18n="rulesSourceLink">{t.rulesSourceLink}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="mt-8 space-y-3">
+      {
+        t.rulesList.map((rule, idx) => (
+          <details
+            name="araudia"
+            open={idx === 0}
+            class="group overflow-hidden rounded-xl border border-parchment/20 bg-ink-slate/55 transition-colors open:border-clay open:bg-ink-slate"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-2xl font-extrabold tracking-wide text-paper">
+              <span data-i18n={`rulesList.${idx}.title`}>{rule.title}</span>
+              <span class="shrink-0 font-mono text-lg text-clay transition-transform group-open:rotate-45" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="border-t border-parchment/15 px-5 py-4 text-sm leading-relaxed text-parchment/90 sm:text-base" data-i18n={`rulesList.${idx}.body`}>
+              {rule.body}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

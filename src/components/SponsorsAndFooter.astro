@@ -1,0 +1,114 @@
+---
+import { translations } from '../i18n/translations';
+const t = translations.eu;
+const regUrl = 'https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
+const wikilocUrl = 'https://www.wikiloc.com/trail-running-trails/poxta-trail-299231494';
+const stravaUrl = 'https://www.strava.com/segments/42525936?filter=overall';
+---
+
+<footer class="border-t-4 border-clay bg-paper text-ink-deep">
+  <!-- Sponsors Strip -->
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <!-- Organizer -->
+      <div class="lg:col-span-4">
+        <p class="font-mono text-[11px] font-bold tracking-widest text-clay-dark uppercase" data-i18n="sponsorsOrganizer">
+          {t.sponsorsOrganizer}
+        </p>
+        <div class="mt-3 flex items-center gap-4">
+          <img
+            src="/brand/logo-on-terracotta.webp"
+            alt="Poxta Trail · Poxta Zahar"
+            width="200"
+            height="67"
+            loading="lazy"
+            class="h-14 w-auto"
+          />
+          <div>
+            <p class="font-display text-2xl font-black uppercase text-ink-deep">Poxta Zahar</p>
+            <p class="font-mono text-xs text-ink-slate">Urnieta, Gipuzkoa</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collaborators -->
+      <div class="lg:col-span-8">
+        <p class="font-mono text-[11px] font-bold tracking-widest text-ink-slate uppercase" data-i18n="sponsorsCollab">
+          {t.sponsorsCollab}
+        </p>
+        <div class="mt-4 grid grid-cols-2 items-center gap-6 sm:grid-cols-4">
+          <div class="flex h-20 items-center justify-center rounded-xl border border-ink-deep/15 bg-white p-3">
+            <img
+              src="/sponsors/urnieta-udala.webp"
+              alt="Urnietako Udala"
+              width="200"
+              height="53"
+              loading="lazy"
+              class="max-h-12 w-auto object-contain"
+            />
+          </div>
+          <div class="flex h-20 items-center justify-center rounded-xl border border-ink-deep/15 bg-white p-3">
+            <img
+              src="/sponsors/hk10.webp"
+              alt="Hotel HK10 Urnieta"
+              width="120"
+              height="120"
+              loading="lazy"
+              class="max-h-14 w-auto object-contain"
+            />
+          </div>
+          <div class="flex h-20 items-center justify-center rounded-xl border border-ink-deep/15 bg-white p-3">
+            <img
+              src="/sponsors/london-school.webp"
+              alt="London School of Languages"
+              width="160"
+              height="113"
+              loading="lazy"
+              class="max-h-13 w-auto object-contain"
+            />
+          </div>
+          <a
+            href={regUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex h-20 flex-col items-center justify-center rounded-xl border-2 border-ink-deep bg-ink-deep px-2.5 py-3 text-center text-paper transition-colors hover:bg-clay"
+          >
+            <span class="font-mono text-[9px] tracking-wider text-parchment uppercase sm:text-[10px]" data-i18n="sponsorsTiming">
+              {t.sponsorsTiming}
+            </span>
+            <span class="mt-1 font-display text-lg font-black tracking-wide sm:text-xl">HERRIKROSA.EUS</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark Editorial Sign-off -->
+  <div class="bg-ink-deep px-4 py-8 text-parchment sm:px-6">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <p class="font-display text-2xl font-black tracking-wide text-paper uppercase" data-i18n="footerTagline">
+          {t.footerTagline}
+        </p>
+        <p class="mt-1 font-mono text-xs text-mist">
+          Poxta Trail Urnieta · 2027-03-20 · Besabi → Onddi → Mulisko → Xoxoka
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 font-mono text-xs">
+        <a href="mailto:poxtatrail@gmail.com" class="underline decoration-clay underline-offset-4 hover:text-paper">
+          poxtatrail@gmail.com
+        </a>
+        <a href="https://www.instagram.com/poxtatrail/" target="_blank" rel="noopener noreferrer" class="hover:text-paper">
+          Instagram @poxtatrail ↗
+        </a>
+        <a href={stravaUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-[#FF8A5B] hover:text-paper">
+          Strava #42525936 ↗
+        </a>
+        <a href={wikilocUrl} target="_blank" rel="noopener noreferrer" class="hover:text-paper">
+          Wikiloc ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
