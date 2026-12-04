@@ -135,8 +135,11 @@ Verify its fingerprint with
 compare it against that trusted fingerprint before saving it. Remove the old
 `VPS_KNOWN_HOSTS` variable and `DEPLOY_TO_VPS` variable if previously configured.
 
-Open **Actions → CI → Run workflow**, select `main`, and enable the production
-input. Pushes and pull requests run validation only. The production job waits
+Pushes to `main` deploy automatically; to redeploy, open
+**Actions → CI → Run workflow** and select `main`. Pull requests, merge queues
+and other branches run validation only and never reach the `production`
+environment or its secrets. Add required reviewers or a `main`-only branch
+policy to the `production` environment for a manual gate. The production job waits
 for both checks, verifies the archive checksum and that the run still matches
 the tip of `main`, then publishes over SSH. It fetches the HTTPS homepage with
 a release-specific query string and compares it with the archived page.

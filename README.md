@@ -60,8 +60,9 @@ and Docker base images. [Dependabot configuration](.github/dependabot.yml)
 
 ## Deploy to the VPS
 
-Run **Actions → CI → Run workflow** on protected `main` and enable the
-production input. After CI passes and the `production` environment allows the
+Merging to protected `main` deploys automatically. You can also run
+**Actions → CI → Run workflow** on `main` to redeploy. Pull requests never
+deploy. After CI passes and the `production` environment allows the
 job to proceed, it sends the checked static archive over SSH. The VPS's main
 Nginx serves the files directly.
 
