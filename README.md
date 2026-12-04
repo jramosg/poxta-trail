@@ -31,8 +31,12 @@ pnpm preview
 | Downloadable track | [`public/track/poxta-trail.gpx`](public/track/poxta-trail.gpx) |
 | Site images, logos, and sponsor artwork | [`public/`](public/) |
 
-Keep original design files in the local `resources/` directory. Run
-`scripts/prepare-assets.py` to prepare web assets from those originals.
+Keep original design files in `resources/diseinuak/`. To regenerate the web
+assets, use Python 3 with Pillow and pass the source GPX and Wikiloc image.
+
+```sh
+python3 scripts/prepare-assets.py --gpx path/to/route.gpx --wikiloc-image path/to/map.jpg
+```
 
 ## Pull requests and CI
 
