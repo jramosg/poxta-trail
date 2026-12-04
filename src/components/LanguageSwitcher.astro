@@ -1,0 +1,36 @@
+---
+interface Props {
+  touch?: boolean;
+}
+
+const { touch = false } = Astro.props;
+---
+
+<div
+  role="group"
+  aria-label="Hizkuntza / Idioma"
+  class="inline-flex items-center rounded-lg border border-parchment/25 bg-ink-slate/70 p-0.5 font-mono text-xs"
+>
+  <button
+    type="button"
+    data-lang-btn="eu"
+    aria-pressed="true"
+    class:list={[
+      'lang-btn cursor-pointer rounded-md bg-clay-dark px-2.5 py-1.5 font-bold text-paper transition-colors',
+      touch && 'min-h-11 min-w-11',
+    ]}
+  >
+    EU
+  </button>
+  <button
+    type="button"
+    data-lang-btn="es"
+    aria-pressed="false"
+    class:list={[
+      'lang-btn cursor-pointer rounded-md px-2.5 py-1.5 font-bold text-parchment/80 transition-colors hover:text-paper',
+      touch && 'min-h-11 min-w-11',
+    ]}
+  >
+    ES
+  </button>
+</div>

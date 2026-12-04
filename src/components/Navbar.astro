@@ -1,9 +1,17 @@
 ---
 import { Image } from 'astro:assets';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 import logoOnDark from '../assets/brand/logo-on-dark.webp';
 import { translations } from '../i18n/translations';
 
 const t = translations.eu;
+const links = [
+  { href: '#ibilbidea', label: 'navRoute', hover: 'hover:text-clay' },
+  { href: '#strava', label: 'navStrava', hover: 'hover:text-strava' },
+  { href: '#fitxa', label: 'navInfo', hover: 'hover:text-clay' },
+  { href: '#nola-iritsi', label: 'navAccess', hover: 'hover:text-clay' },
+  { href: '#araudia', label: 'navRules', hover: 'hover:text-clay' },
+] as const;
 ---
 
 <header
@@ -30,66 +38,22 @@ const t = translations.eu;
     </a>
 
     <nav aria-label="Main navigation" class="hidden items-center gap-5 lg:flex">
-      <a
-        href="#ibilbidea"
-        data-i18n="navRoute"
-        class="text-sm font-semibold text-paper/90 transition-colors hover:text-clay"
-      >
-        {t.navRoute}
-      </a>
-      <a
-        href="#strava"
-        data-i18n="navStrava"
-        class="text-sm font-semibold text-paper/90 transition-colors hover:text-strava"
-      >
-        {t.navStrava}
-      </a>
-      <a
-        href="#fitxa"
-        data-i18n="navInfo"
-        class="text-sm font-semibold text-paper/90 transition-colors hover:text-clay"
-      >
-        {t.navInfo}
-      </a>
-      <a
-        href="#nola-iritsi"
-        data-i18n="navAccess"
-        class="text-sm font-semibold text-paper/90 transition-colors hover:text-clay"
-      >
-        {t.navAccess}
-      </a>
-      <a
-        href="#araudia"
-        data-i18n="navRules"
-        class="text-sm font-semibold text-paper/90 transition-colors hover:text-clay"
-      >
-        {t.navRules}
-      </a>
+      {links.map(({ href, label, hover }) => (
+        <a
+          href={href}
+          data-i18n={label}
+          class:list={[
+            'text-sm font-semibold text-paper/90 transition-colors',
+            hover,
+          ]}
+        >
+          {t[label]}
+        </a>
+      ))}
     </nav>
 
     <div class="flex items-center gap-2 sm:gap-2.5">
-      <div
-        role="group"
-        aria-label="Hizkuntza / Idioma"
-        class="inline-flex items-center rounded-lg border border-parchment/25 bg-ink-slate/70 p-0.5 font-mono text-xs"
-      >
-        <button
-          type="button"
-          data-lang-btn="eu"
-          aria-pressed="true"
-          class="lang-btn cursor-pointer rounded-md bg-clay-dark px-2.5 py-1.5 font-bold text-paper transition-colors"
-        >
-          EU
-        </button>
-        <button
-          type="button"
-          data-lang-btn="es"
-          aria-pressed="false"
-          class="lang-btn cursor-pointer rounded-md px-2.5 py-1.5 font-bold text-parchment/80 transition-colors hover:text-paper"
-        >
-          ES
-        </button>
-      </div>
+      <LanguageSwitcher />
 
       <button
         type="button"
@@ -110,6 +74,228 @@ const t = translations.eu;
         </svg>
         <span data-i18n="navCalendar">{t.navCalendar}</span>
       </button>
+
+      <button
+        type="button"
+        id="mobile-nav-trigger"
+        aria-haspopup="dialog"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        class="grid size-11 cursor-pointer place-items-center rounded-lg border border-parchment/30 text-paper hover:bg-ink-slate lg:hidden"
+      >
+        <span class="sr-only" data-i18n="navMenu">
+          {t.navMenu}
+        </span>
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+
+<dialog
+  id="mobile-nav"
+  aria-labelledby="mobile-nav-title"
+  class="topo-grid fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[calc(100%-2.5rem)] max-w-md overflow-y-auto overscroll-contain border-l border-parchment/25 bg-ink-deep text-paper backdrop:bg-ink-deep/65"
+>
+  <div class="flex min-h-full flex-col px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8">
+    <div class="flex items-center justify-between gap-3 border-b border-parchment/25 pb-4">
+      <h2
+        id="mobile-nav-title"
+        class="font-mono text-sm font-bold tracking-widest text-parchment uppercase"
+        data-i18n="navMenu"
+      >
+        {t.navMenu}
+      </h2>
+      <button
+        type="button"
+        id="mobile-nav-close"
+        class="grid size-11 cursor-pointer place-items-center rounded-lg border border-parchment/30 text-paper hover:bg-ink-slate"
+      >
+        <span class="sr-only" data-i18n="navCloseMenu">
+          {t.navCloseMenu}
+        </span>
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-labelledby="mobile-nav-title" class="py-3">
+      <ul class="divide-y divide-parchment/15">
+        {links.map(({ href, label, hover }) => (
+          <li>
+            <a
+              href={href}
+              class:list={[
+                'flex min-h-14 items-center justify-between gap-3 px-1 py-2 font-display text-3xl leading-tight font-extrabold uppercase',
+                hover,
+              ]}
+            >
+              <span data-i18n={label}>{t[label]}</span>
+              <span class="font-sans text-lg text-parchment" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="mt-auto border-t border-parchment/25 pt-4">
+      <LanguageSwitcher touch />
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+  html:has(#mobile-nav[open]),
+  html:has(#mobile-nav[open]) body {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #mobile-nav {
+      --drawer-duration: 200ms;
+      --drawer-easing: cubic-bezier(0.25, 0.65, 0.35, 1);
+      transform: translateX(0);
+      transition: transform var(--drawer-duration) var(--drawer-easing);
+    }
+
+    #mobile-nav::backdrop {
+      opacity: 1;
+      transition: opacity var(--drawer-duration) var(--drawer-easing);
+    }
+
+    #mobile-nav[data-closing] {
+      transform: translateX(100%);
+    }
+
+    #mobile-nav[data-closing]::backdrop {
+      opacity: 0;
+    }
+
+    @starting-style {
+      #mobile-nav[open] {
+        transform: translateX(100%);
+      }
+
+      #mobile-nav[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>(
+    '#mobile-nav-trigger',
+  );
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-nav');
+  const closeButton =
+    document.querySelector<HTMLButtonElement>('#mobile-nav-close');
+
+  if (trigger && menu && closeButton) {
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    let closingTransition: Animation | undefined;
+    let destination: string | undefined;
+
+    const finishClose = () => {
+      menu.close();
+      menu.removeAttribute('data-closing');
+      closingTransition = undefined;
+      trigger.setAttribute('aria-expanded', 'false');
+
+      const hash = destination;
+      destination = undefined;
+      const section = hash && document.getElementById(hash.slice(1));
+      if (section) {
+        section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+        if (window.location.hash === hash) {
+          section.scrollIntoView();
+        } else {
+          window.location.hash = hash;
+        }
+        return;
+      }
+
+      const focusTarget = desktop.matches
+        ? document.querySelector<HTMLElement>('#top-nav nav a')
+        : trigger;
+      focusTarget?.focus({ preventScroll: true });
+    };
+
+    const closeMenu = (hash?: string) => {
+      if (!menu.open || menu.hasAttribute('data-closing')) return;
+
+      destination = hash;
+      menu.setAttribute('data-closing', '');
+      const transition = menu
+        .getAnimations()
+        .find(
+          (animation) =>
+            animation instanceof CSSTransition &&
+            animation.transitionProperty === 'transform',
+        );
+      if (!transition) {
+        finishClose();
+        return;
+      }
+
+      closingTransition = transition;
+      const finishTransition = () => {
+        if (closingTransition === transition) finishClose();
+      };
+      void transition.finished.then(finishTransition, finishTransition);
+    };
+
+    trigger.addEventListener('click', () => {
+      if (desktop.matches || menu.open) return;
+      menu.showModal();
+      trigger.setAttribute('aria-expanded', 'true');
+      closeButton.focus({ preventScroll: true });
+    });
+
+    closeButton.addEventListener('click', () => closeMenu());
+    menu.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeMenu();
+    });
+
+    menu.addEventListener('click', (event) => {
+      if (event.target === menu) closeMenu();
+    });
+
+    for (const link of menu.querySelectorAll<HTMLAnchorElement>('nav a')) {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+
+        event.preventDefault();
+        closeMenu(link.hash);
+      });
+    }
+
+    desktop.addEventListener('change', () => {
+      if (desktop.matches && menu.open) finishClose();
+    });
+  }
+</script>
