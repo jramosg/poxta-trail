@@ -1,0 +1,207 @@
+---
+import { translations } from '../i18n/translations';
+import { themeChoices } from '../theme/preference';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const t = translations.eu.theme;
+---
+
+<poxta-theme-switcher role="group" aria-labelledby={id}>
+  <span id={id} class="sr-only" data-i18n="theme.label">
+    {t.label}
+  </span>
+  <span class="thumb" aria-hidden="true"></span>
+  {themeChoices.map((choice) => (
+    <button
+      type="button"
+      data-theme-choice={choice}
+      aria-pressed={choice === 'system' ? 'true' : 'false'}
+    >
+      <span class="sr-only" data-i18n={`theme.${choice}`}>
+        {t[choice]}
+      </span>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        {choice === 'system' && <path d="M4 5h16v11H4zM2 19h20" />}
+        {choice === 'light' && (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </>
+        )}
+        {choice === 'dark' && (
+          <path d="M20.5 14.4A8.8 8.8 0 0 1 9.6 3.5a8.8 8.8 0 1 0 10.9 10.9Z" />
+        )}
+      </svg>
+    </button>
+  ))}
+</poxta-theme-switcher>
+
+<script>
+  import { themeChoices, themeStorageKey } from '../theme/preference';
+
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const switches = document.querySelectorAll<HTMLElement>(
+    'poxta-theme-switcher',
+  );
+  let selectedChoice = root.dataset.themeChoice || 'system';
+  let active: { transition: ViewTransition; switcher: HTMLElement } | undefined;
+
+  const syncSwitches = () => {
+    const current = root.dataset.themeChoice || 'system';
+    for (const switcher of switches) {
+      switcher
+        .querySelectorAll<HTMLButtonElement>('button')
+        .forEach((button) => {
+          const active = button.dataset.themeChoice === current;
+          button.setAttribute('aria-pressed', String(active));
+        });
+    }
+  };
+
+  const applyChoice = (choice: string) => {
+    root.dataset.themeChoice = choice;
+    syncSwitches();
+  };
+
+  for (const switcher of switches) {
+    switcher.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('button');
+      const choice = button?.dataset.themeChoice;
+      if (!choice || choice === selectedChoice) return;
+      selectedChoice = choice;
+
+      try {
+        localStorage.setItem(themeStorageKey, choice);
+      } catch {
+        // The selection still applies to this page when storage is disabled.
+      }
+
+      if (active) {
+        active.transition.skipTransition();
+        active.switcher.style.removeProperty('view-transition-name');
+        active = undefined;
+      }
+      if (!document.startViewTransition || reducedMotion.matches) {
+        applyChoice(choice);
+        return;
+      }
+
+      switcher.style.viewTransitionName = 'theme-switcher';
+      const transition = document.startViewTransition(() => {
+        if (selectedChoice === choice) applyChoice(choice);
+      });
+      // Rapid input can skip the transition before it has taken a snapshot.
+      void transition.ready.catch(() => {});
+      active = { transition, switcher };
+      const cleanup = () => {
+        if (active?.transition !== transition) return;
+        switcher.style.removeProperty('view-transition-name');
+        active = undefined;
+      };
+      void transition.finished.then(cleanup, cleanup);
+    });
+  }
+
+  window.addEventListener('storage', (event) => {
+    if (event.key !== null && event.key !== themeStorageKey) return;
+    selectedChoice =
+      themeChoices.find((choice) => choice === event.newValue) || 'system';
+    applyChoice(selectedChoice);
+  });
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) active?.transition.skipTransition();
+  });
+
+  syncSwitches();
+</script>
+
+<style>
+  poxta-theme-switcher {
+    --selected: 0;
+    --size: 44px;
+    --gap: 2px;
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    gap: var(--gap);
+    padding: 4px;
+    border-radius: 50px;
+    background: light-dark(#ead4bd, #2b415e);
+  }
+
+  :global(html[data-theme-choice='light']) poxta-theme-switcher {
+    --selected: 1;
+  }
+
+  :global(html[data-theme-choice='dark']) poxta-theme-switcher {
+    --selected: 2;
+  }
+
+  .thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: light-dark(#f9efe4, #a83e10);
+    box-shadow:
+      0 1px 2px #0003,
+      0 2px 8px #0002;
+    transform: translateX(calc(var(--selected) * (var(--size) + var(--gap))));
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    color: light-dark(#2b415e, #f1d6bb);
+    cursor: pointer;
+    transition: color 150ms;
+  }
+
+  button:hover,
+  button[aria-pressed='true'] {
+    color: light-dark(#162334, #f9efe4);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  :global(::view-transition-group(theme-switcher)),
+  :global(::view-transition-new(theme-switcher)) {
+    animation: none;
+  }
+
+  :global(::view-transition-old(theme-switcher)) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thumb,
+    button {
+      transition: none;
+    }
+  }
+</style>

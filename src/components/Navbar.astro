@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 import logoOnDark from '../assets/brand/logo-on-dark.webp';
 import { translations } from '../i18n/translations';
 
@@ -92,20 +93,17 @@ const links = [
 <dialog
   id="mobile-nav"
   aria-labelledby="mobile-nav-title"
-  class="fixed inset-3 bottom-auto left-auto m-0 max-h-[calc(100dvh-1.5rem)] w-[min(420px,calc(100%-1.5rem))] max-w-none overflow-auto overscroll-contain rounded-[28px] bg-ink-deep text-paper shadow-2xl ring-1 ring-parchment/25"
+  class="fixed inset-3 bottom-auto left-auto m-0 max-h-[calc(100dvh-1.5rem)] w-[min(420px,calc(100%-1.5rem))] max-w-none overflow-auto overscroll-contain rounded-[28px] bg-surface-paper text-surface-text shadow-2xl ring-1 ring-surface-text/25"
 >
   <div class="px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8">
     <div
       data-reveal
-      class="flex items-center justify-between gap-3 border-b border-parchment/25 pb-4"
+      class="flex items-center justify-between gap-3 border-b border-surface-text/25 pb-4"
     >
-      <h2
-        id="mobile-nav-title"
-        class="font-mono text-sm font-bold tracking-widest text-parchment uppercase"
-        data-i18n="navMenu"
-      >
+      <h2 id="mobile-nav-title" class="sr-only" data-i18n="navMenu">
         {t.navMenu}
       </h2>
+      <ThemeSwitcher id="menu-theme-label" />
       <button
         type="button"
         id="mobile-nav-close"
@@ -129,7 +127,7 @@ const links = [
     </div>
 
     <nav aria-labelledby="mobile-nav-title" class="py-3">
-      <ul class="divide-y divide-parchment/15">
+      <ul class="divide-y divide-surface-text/15">
         {links.map(({ href, label, hover }) => (
           <li data-reveal>
             <a
@@ -140,7 +138,10 @@ const links = [
               ]}
             >
               <span data-i18n={label}>{t[label]}</span>
-              <span class="font-sans text-lg text-parchment" aria-hidden="true">
+              <span
+                class="font-sans text-lg text-surface-muted"
+                aria-hidden="true"
+              >
                 ↓
               </span>
             </a>
@@ -149,7 +150,7 @@ const links = [
       </ul>
     </nav>
 
-    <div data-reveal class="border-t border-parchment/25 pt-4">
+    <div data-reveal class="border-t border-surface-text/25 pt-4">
       <LanguageSwitcher touch />
     </div>
   </div>

@@ -17,18 +17,21 @@ const rowKeys = [
 ] as const;
 ---
 
-<section id="fitxa" class="relative bg-paper py-16 text-ink-deep sm:py-24">
+<section
+  id="fitxa"
+  class="relative bg-surface-paper py-16 text-surface-text sm:py-24"
+>
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
-    <div class="flex flex-col justify-between gap-4 border-b-2 border-ink-deep/20 pb-7 lg:flex-row lg:items-end">
+    <div class="flex flex-col justify-between gap-4 border-b-2 border-surface-text/20 pb-7 lg:flex-row lg:items-end">
       <div>
         <p
-          class="font-mono text-xs font-bold tracking-widest text-clay-dark uppercase"
+          class="font-mono text-xs font-bold tracking-widest text-surface-accent uppercase"
           data-i18n="roadbookKicker"
         >
           {t.roadbookKicker}
         </p>
         <h2
-          class="mt-2 font-display text-5xl font-black tracking-tight text-ink-deep uppercase sm:text-6xl"
+          class="mt-2 font-display text-5xl font-black tracking-tight text-surface-text uppercase sm:text-6xl"
           data-i18n="roadbookTitle"
         >
           {t.roadbookTitle}
@@ -43,7 +46,7 @@ const rowKeys = [
     </div>
 
     <!-- Perforated Race Bib Dossier -->
-    <div class="mt-10 overflow-hidden rounded-2xl border-2 border-ink-deep bg-parchment/55 shadow-xl">
+    <div class="mt-10 overflow-hidden rounded-2xl border-2 border-ink-deep bg-surface-alt/55 shadow-xl">
       <div
         class="bib-perforation h-3 w-full bg-ink-deep/5"
         aria-hidden="true"
@@ -58,7 +61,7 @@ const rowKeys = [
 
       <div class="grid gap-0 lg:grid-cols-12">
         <!-- Official Table Grid -->
-        <dl class="grid divide-y divide-ink-deep/15 sm:grid-cols-2 sm:divide-x lg:col-span-8">
+        <dl class="grid [&_dt]:text-surface-muted [&_dd]:text-surface-text divide-y divide-surface-text/15 sm:grid-cols-2 sm:divide-x lg:col-span-8">
           {rowKeys.map((key) => (
             <div class="p-4 sm:p-5">
               <dt
@@ -78,7 +81,7 @@ const rowKeys = [
         </dl>
 
         <!-- Calendar Action Sidebar -->
-        <div class="flex flex-col justify-between border-t-2 border-ink-deep/20 bg-ink-slate p-6 text-paper lg:col-span-4 lg:border-l-2 lg:border-t-0">
+        <div class="flex flex-col justify-between border-t-2 border-surface-text/20 bg-ink-slate p-6 text-paper lg:col-span-4 lg:border-l-2 lg:border-t-0">
           <div>
             <span class="inline-block rounded bg-clay-dark px-2.5 py-0.5 font-mono text-[11px] font-bold text-paper uppercase">
               ICS / GOOGLE / OUTLOOK

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 import logoOnTerracotta from '../assets/brand/logo-on-terracotta.webp';
 import hk10 from '../assets/sponsors/hk10.webp';
 import londonSchool from '../assets/sponsors/london-school.webp';
@@ -12,14 +13,14 @@ const wikilocUrl =
   'https://www.wikiloc.com/trail-running-trails/poxta-trail-299231494';
 ---
 
-<footer class="border-t-4 border-clay bg-paper text-ink-deep">
+<footer class="border-t-4 border-clay bg-surface-paper text-surface-text">
   <!-- Sponsors Strip -->
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
     <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
       <!-- Organizer -->
       <div class="lg:col-span-4">
         <p
-          class="font-mono text-[11px] font-bold tracking-widest text-clay-dark uppercase"
+          class="font-mono text-[11px] font-bold tracking-widest text-surface-accent uppercase"
           data-i18n="sponsorsOrganizer"
         >
           {t.sponsorsOrganizer}
@@ -33,10 +34,12 @@ const wikilocUrl =
             class="h-14 w-auto"
           />
           <div>
-            <p class="font-display text-2xl font-black uppercase text-ink-deep">
+            <p class="font-display text-2xl font-black uppercase text-surface-text">
               Poxta Zahar
             </p>
-            <p class="font-mono text-xs text-ink-slate">Urnieta, Gipuzkoa</p>
+            <p class="font-mono text-xs text-surface-muted">
+              Urnieta, Gipuzkoa
+            </p>
           </div>
         </div>
       </div>
@@ -44,13 +47,13 @@ const wikilocUrl =
       <!-- Collaborators -->
       <div class="lg:col-span-8">
         <p
-          class="font-mono text-[11px] font-bold tracking-widest text-ink-slate uppercase"
+          class="font-mono text-[11px] font-bold tracking-widest text-surface-muted uppercase"
           data-i18n="sponsorsCollab"
         >
           {t.sponsorsCollab}
         </p>
         <div class="mt-4 grid grid-cols-2 items-center gap-6 sm:grid-cols-4">
-          <div class="flex h-20 items-center justify-center rounded-xl border border-ink-deep/15 bg-white p-3">
+          <div class="flex h-20 items-center justify-center rounded-xl border border-surface-text/15 bg-white p-3">
             <Image
               src={urnietaUdala}
               alt="Urnietako Udala"
@@ -59,7 +62,7 @@ const wikilocUrl =
               class="max-h-12 w-auto object-contain"
             />
           </div>
-          <div class="flex h-20 items-center justify-center rounded-xl border border-ink-deep/15 bg-white p-3">
+          <div class="flex h-20 items-center justify-center rounded-xl border border-surface-text/15 bg-white p-3">
             <Image
               src={hk10}
               alt="Hotel HK10 Urnieta"
@@ -68,7 +71,7 @@ const wikilocUrl =
               class="max-h-14 w-auto object-contain"
             />
           </div>
-          <div class="flex h-20 items-center justify-center rounded-xl border border-ink-deep/15 bg-white p-3">
+          <div class="flex h-20 items-center justify-center rounded-xl border border-surface-text/15 bg-white p-3">
             <Image
               src={londonSchool}
               alt="London School of Languages"
@@ -145,6 +148,7 @@ const wikilocUrl =
           Wikiloc ↗
         </a>
       </div>
+      <ThemeSwitcher id="footer-theme-label" />
     </div>
   </div>
 </footer>
