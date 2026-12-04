@@ -12,7 +12,7 @@ curl -fsS --retry 5 --retry-all-errors --retry-delay 1 --max-time 10 \
   --include --output "$response" "$url/"
 grep -qi '^X-Content-Type-Options: nosniff' "$response"
 
-responsive_image=$(grep -oE '/_astro/kamixeta\.[[:alnum:]_-]+\.webp [0-9]+w' \
+responsive_image=$(grep -oE '/_astro/wikiloc-capture\.[[:alnum:]_-]+\.webp [0-9]+w' \
   "$response" | sed -n '1s/ .*//p')
 curl -fsS --max-time 10 --dump-header "$response" --output /dev/null \
   "$url$responsive_image"

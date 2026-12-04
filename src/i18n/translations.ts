@@ -7,9 +7,8 @@ export const translations = {
       'Poxta Trail 2027 Urnietan (Gipuzkoa). 7.9 km eta +318 m-ko mendi lasterketa herrikoia Besabitik Xoxokara, Onddi (543 m) eta Muliskotik barrena. Dortsalak agortuta. Strava #42525936 segmentua.',
     skipToContent: 'Joan eduki nagusira',
     navRoute: 'Ibilbidea',
-    navStrava: 'Strava Pikea',
+    navStrava: 'Strava',
     navInfo: 'Fitxa',
-    navGear: 'Ekipamendua',
     navAccess: 'Nola Iritsi',
     navRules: 'Araudia',
     navCalendar: 'Egutegia',
@@ -106,31 +105,14 @@ export const translations = {
       },
     },
 
-    stravaKicker: '02 · STRAVA PIKE GUNEA · SEGMENT #42525936',
-    stravaTitle: 'NOR DA ONDDIKO ERREGE EDO ERREGINA?',
-    stravaLead:
-      'Ibilbidea jada Stravan dago! Deskargatu GPX-a zure erlojurako, atera entrenatzera Besabitik Xoxokara eta sartu sailkapen orokorrean martxoaren 20a baino lehen giroa berotzeko.',
-    stravaBadge: 'SEGMENTU OFIZIALA #42525936',
-    stravaChallengeTitle: 'KOM / QOM Koroa Lehian',
-    stravaChallengeDesc:
-      '1. Edizioa da: errekor ofizialak hutsik daude (00:00). Baina Stravako 42525936 segmentuan dagoeneko kronoak neurtzen ari dira. Zein denboratan jaitsiko duzu?',
-    stravaCtaLeaderboard: 'Ikusi Sailkapena Stravan',
-    stravaCtaGpx: 'GPX Erlojurako',
-    stravaSimTitle: 'ERRITMO ETA DENBORA SIMULAGAILUA',
-    stravaSimDesc:
-      'Aukeratu zure bataz besteko erritmoa (aldapen arabera egokitua GPX profilarekin) mugarrietako denborak kalkulatzeko:',
-    stravaBasePace: 'Oinarrizko erritmoa',
-    stravaEstFinish: 'Aurreikusitako Helmuga',
-    stravaCutoffOk: 'KONTROL BARRUAN (< 01:00:00)',
-    stravaCutoffWarn: 'KONTUZ: 01:00:00 MUGATIK GERTU/KANPO',
-    stravaPresetKom: 'KOM Ehiztaria',
-    stravaPresetSub40: 'Sub-40 Pikea',
-    stravaPresetTrail: 'Mendi Erritmoa',
-    stravaPresetSocial: 'Poxta Giroa',
-    stravaSplitColPoint: 'Mugarria',
-    stravaSplitColKm: 'Km',
-    stravaSplitColEle: 'Altuera',
-    stravaSplitColTime: 'Denbora',
+    stravaTitle: 'Poxta Trail Stravan',
+    stravaSegmentLabel: 'Lasterketako segmentua',
+    stravaSegmentDesc: 'Egin ibilbidea entrenamenduan eta alderatu zure denbora Stravako sailkapenean.',
+    stravaLeaderboard: 'Ikusi sailkapena',
+    stravaGpx: 'Deskargatu GPX-a',
+    stravaClubLabel: 'Strava kluba',
+    stravaClubDesc: 'Partekatu zure entrenamenduak eta jarraitu Poxta Traileko korrikalarien jarduera.',
+    stravaJoinClub: 'Sartu klubean',
 
     roadbookKicker: '03 · DORTSAL FITXA OFIZIALA',
     roadbookTitle: 'PROBAREN DATU TEKNIKOAK ETA EGUTEGIA',
@@ -154,25 +136,7 @@ export const translations = {
       'Deskargatu .ics fitxategia Apple/iOS/Outlook egutegirako edo gehitu zuzenean Google Calendar-era GPX eta Besabiko koordenatuekin.',
     calRaceBtn: 'Martxoak 20 · Lasterketa Eguna',
 
-    gearKicker: '04 · EKIPAMENDUA ETA IDENTITATEA',
-    gearTitle: 'LURRA, EGURRA ETA TINTA: POXTA ESTILOA',
-    gearLead:
-      'Urnietako mendietako kota lerroak kamixetan, egurrezko medaila artisaua helmugan eta gure kartelak herriko kaleetan.',
-    gearShirtTitle: 'Kamixeta Teknikoa (42K)',
-    gearShirtDesc:
-      'Onddiko sestra-kurba topografikoekin diseinatutako kamixeta teknikoa. Kamixeta bilketa San Juan Plazan.',
-    gearMedalTitle: 'Egurrezko Medaila Artisaua',
-    gearMedalDesc:
-      'Urnietako mendi lerroekin grabatutako finisher medaila naturala eta Poxta Trail zinta ehundua.',
-    gearCourseTitle: 'Mendi Balizak eta Helmugako Arkua',
-    gearCourseDesc:
-      'Zinta laranja-kremaz eta banderiñaz markatutako ibilbidea, azken esprinterako arku ofizialarekin.',
-    gearPosterTitle: '@poxtatrail · Herriko Giroa',
-    gearPosterDesc:
-      'Instagramen zabaldutako kartelak eta deialdiak. Muttu ai Urnietar! Jarraitu azken albisteak.',
-    gearIgCta: 'Ikusi @poxtatrail Instagramen',
-
-    accessKicker: '05 · LOGISTIKA ETA KOKAPENA',
+    accessKicker: '04 · LOGISTIKA ETA KOKAPENA',
     accessTitle: 'NOLA IRITSI IRTEERARA (BESABI) ETA HELMUGARA (XOXOKA)',
     accessLead:
       'Lasterketa lineala da (One Way): Besabin hasi eta Xoxokan bukatzen da (1,25 km-ra GI-3721 errepidetik). Antolatu autoa eta beroketa aurrez!',
@@ -193,7 +157,7 @@ export const translations = {
       'Donostia–Tolosa lineako Urnietako geltokia herrigunean dago. Handik auto partekatuan edo mendiko martxan igo zaitezke Xoxoka/Besabira.',
     accessMapLegend: 'Urnieta → GI-3721 → Xoxoka (1.25 km) → Besabi',
 
-    rulesKicker: '06 · ARAUDI OFIZIALA (HERRIKROSA.EUS)',
+    rulesKicker: '05 · ARAUDI OFIZIALA (HERRIKROSA.EUS)',
     rulesTitle: 'LASTERKETAREN ARAUDIA ETA SEGURTASUNA',
     rulesLead:
       'Herrikrosa.eus plataforman argitaratutako araudi ofiziala. Parte hartzeak artikulu guztien onarpena dakar.',
@@ -236,7 +200,7 @@ export const translations = {
     sponsorsOrganizer: 'ANTOLATZAILEA',
     sponsorsCollab: 'BABESLE ETA LAGUNTZAILEAK',
     sponsorsTiming: 'KRONOMETRAJEA ETA IZEN-EMATEAK',
-    footerTagline: 'Urnietako bihotzetik mendira · Muttu ai Urnietar!',
+    footerTagline: 'Muttu ai Urnietar!',
     footerContact: 'Kontaktua',
 
     calModalTitle: 'Gehitu Egutegira',
@@ -254,9 +218,8 @@ export const translations = {
       'Poxta Trail 2027 en Urnieta (Gipuzkoa). 7.9 km y +318 m de trail popular de Besabi a Xoxoka pasando por Onddi (543 m) y Mulisko. Inscripciones agotadas. Segmento Strava #42525936.',
     skipToContent: 'Ir al contenido principal',
     navRoute: 'Recorrido',
-    navStrava: 'Reto Strava',
+    navStrava: 'Strava',
     navInfo: 'Ficha',
-    navGear: 'Equipamiento',
     navAccess: 'Cómo Llegar',
     navRules: 'Reglamento',
     navCalendar: 'Calendario',
@@ -353,31 +316,14 @@ export const translations = {
       },
     },
 
-    stravaKicker: '02 · ZONA DE PIQUE STRAVA · SEGMENTO #42525936',
-    stravaTitle: '¿QUIÉN SE LLEVA LA CORONA DEL ONDDI?',
-    stravaLead:
-      '¡El segmento ya está activo en Strava! Descarga el GPX en tu reloj, sal a reconocer el trazado de Besabi a Xoxoka y ve marcando tiempo antes del 20 de marzo.',
-    stravaBadge: 'SEGMENTO OFICIAL #42525936',
-    stravaChallengeTitle: 'Corona KOM / QOM en Juego',
-    stravaChallengeDesc:
-      'Al ser la 1ª edición, los récords oficiales de la prueba están vacíos (00:00), pero el segmento 42525936 de Strava ya está ardiendo. ¿En cuánto eres capaz de bajarlo?',
-    stravaCtaLeaderboard: 'Ver Clasificación en Strava',
-    stravaCtaGpx: 'GPX para Reloj',
-    stravaSimTitle: 'CALCULADORA DE RITMO Y PARCIALES',
-    stravaSimDesc:
-      'Ajusta tu ritmo llano equivalente (ponderado con las rampas reales del GPX) para estimar tu paso por cada punto:',
-    stravaBasePace: 'Ritmo base equivalente',
-    stravaEstFinish: 'Tiempo Estimado en Meta',
-    stravaCutoffOk: 'DENTRO DE CONTROL (< 01:00:00)',
-    stravaCutoffWarn: 'OJO: CERCA O FUERA DEL CIERRE (01:00:00)',
-    stravaPresetKom: 'Caza KOM/QOM',
-    stravaPresetSub40: 'Pique Sub-40',
-    stravaPresetTrail: 'Ritmo Montaña',
-    stravaPresetSocial: 'Modo Popular',
-    stravaSplitColPoint: 'Punto clave',
-    stravaSplitColKm: 'Km',
-    stravaSplitColEle: 'Cota',
-    stravaSplitColTime: 'Paso',
+    stravaTitle: 'Poxta Trail en Strava',
+    stravaSegmentLabel: 'Segmento de la carrera',
+    stravaSegmentDesc: 'Entrena en el recorrido y compara tu tiempo en la clasificación de Strava.',
+    stravaLeaderboard: 'Ver clasificación',
+    stravaGpx: 'Descargar GPX',
+    stravaClubLabel: 'Club de Strava',
+    stravaClubDesc: 'Comparte tus entrenamientos y sigue la actividad de quienes corren la Poxta Trail.',
+    stravaJoinClub: 'Únete al club',
 
     roadbookKicker: '03 · FICHA TÉCNICA DEL DORSAL',
     roadbookTitle: 'DATOS OFICIALES Y CALENDARIO',
@@ -401,25 +347,7 @@ export const translations = {
       'Descarga el archivo .ics para Apple/iOS/Outlook o añádelo directo a Google Calendar con las coordenadas de salida y enlace al GPX.',
     calRaceBtn: '20 Marzo 2027 · Día de Carrera',
 
-    gearKicker: '04 · EQUIPAMIENTO E IDENTIDAD',
-    gearTitle: 'TIERRA, MADERA Y TINTA: ESTILO POXTA',
-    gearLead:
-      'Las curvas de nivel de nuestros montes en la camiseta técnica, medalla de madera grabada y los carteles por todo Urnieta.',
-    gearShirtTitle: 'Camiseta Técnica (42K)',
-    gearShirtDesc:
-      'Diseño degradado en terracota y azul pizarra con las curvas topográficas del Onddi. Recogida en San Juan Plaza.',
-    gearMedalTitle: 'Medalla Artesanal de Madera',
-    gearMedalDesc:
-      'Medalla de finisher grabada en madera con el perfil de los montes y cinta oficial Poxta Trail.',
-    gearCourseTitle: 'Balizaje y Arco de Meta',
-    gearCourseDesc:
-      'Recorrido señalizado con banderines y cinta oficial hasta el arco hinchable en Xoxoka.',
-    gearPosterTitle: '@poxtatrail · Ambiente Local',
-    gearPosterDesc:
-      'Cartelería impresa y publicaciones en Instagram. ¡Muttu ai Urnietar! Sigue las novedades de última hora.',
-    gearIgCta: 'Ver @poxtatrail en Instagram',
-
-    accessKicker: '05 · LOGÍSTICA Y UBICACIÓN',
+    accessKicker: '04 · LOGÍSTICA Y UBICACIÓN',
     accessTitle: 'CÓMO LLEGAR A LA SALIDA (BESABI) Y META (XOXOKA)',
     accessLead:
       'Es una prueba lineal (One Way): sale en Besabi y termina en Xoxoka (a 1,25 km por la GI-3721). ¡Planifica el coche y el calentamiento!',
@@ -440,7 +368,7 @@ export const translations = {
       'La estación de Urnieta (línea Donostia–Tolosa) te deja en el centro del pueblo. Desde ahí puedes subir en coche compartido o caminando al monte.',
     accessMapLegend: 'Urnieta → GI-3721 → Xoxoka (1.25 km) → Besabi',
 
-    rulesKicker: '06 · REGLAMENTO OFICIAL (HERRIKROSA.EUS)',
+    rulesKicker: '05 · REGLAMENTO OFICIAL (HERRIKROSA.EUS)',
     rulesTitle: 'REGLAMENTO DE LA PRUEBA Y SEGURIDAD',
     rulesLead:
       'Reglamento oficial publicado en Herrikrosa.eus (traducción informativa al castellano; el texto oficial en euskara prevalece).',
@@ -483,7 +411,7 @@ export const translations = {
     sponsorsOrganizer: 'ORGANIZA',
     sponsorsCollab: 'COLABORAN Y PATROCINAN',
     sponsorsTiming: 'CRONOMETRAJE E INSCRIPCIONES',
-    footerTagline: 'Del corazón de Urnieta a la cima · ¡Muttu ai Urnietar!',
+    footerTagline: 'Muttu ai Urnietar!',
     footerContact: 'Contacto',
 
     calModalTitle: 'Añadir al Calendario',
