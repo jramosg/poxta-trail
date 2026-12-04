@@ -29,6 +29,43 @@ pnpm preview
 
 ---
 
+## GitHub checks and releases
+
+CI checks the frozen pnpm install, scans dependencies for high and critical
+advisories, runs `astro check`, and builds the site. It also lints the workflow,
+builds the Nginx image, checks HTTP responses and scans the image. Dependabot
+opens weekly PRs for pnpm dependencies, GitHub Actions, and Docker images.
+
+The [default-branch ruleset](.github/rulesets/default-branch.json) requires
+both GitHub Actions checks and an up-to-date pull request before merging. It
+blocks force pushes and deletion. In a new repository, run CI before importing
+the ruleset through **Settings → Rules → Rulesets**.
+
+Each passing default-branch site build uploads `poxta-trail.tar.gz` and
+`poxta-trail.sha256`. The archive contains the files to serve at the domain root.
+The workflow can also send the same checked archive to the VPS after both jobs pass.
+
+### Enable production deployment
+
+1. Register `poxta-trail` as a `static` app with `dir` set to
+   `/var/www/poxta-trail` in the VPS's `vps-ops` deployment configuration.
+   Authorize a dedicated `ci` SSH key with the forced command
+   `/usr/local/libexec/ci-dispatch poxta-trail` and `restrict`.
+2. In GitHub's `production` environment, restrict deployments to the default
+   branch. Set the `DEPLOY_SSH_KEY` and `VPS_HOST` environment secrets and the
+   `VPS_KNOWN_HOSTS` environment variable. Use the verified server host key in
+   OpenSSH `known_hosts` format for the same host as `VPS_HOST`.
+3. Run **CI → Run workflow** on the default branch with production publishing
+   selected. After a successful deployment, optionally set the repository
+   variable `DEPLOY_TO_VPS` to `true` to publish on every passing default-branch
+   push.
+
+The raw design materials under `resources/` are local inputs for
+`scripts/prepare-assets.py`. The generated assets under `public/` are kept in
+Git and used by the build.
+
+---
+
 ## Deploy Option A: Static `rsync` + Caddy (VPS)
 
 1. **Build locally / Eraiki lokalean / Compilar en local:**
