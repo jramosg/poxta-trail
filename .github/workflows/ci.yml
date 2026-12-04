@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish to production after CI passes
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  site:
+    name: Site checks and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level=high
+      - run: pnpm check
+      - run: pnpm build
+
+      - name: Package the static site
+        if: >-
+          github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+          && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          tar -czf poxta-trail.tar.gz -C dist .
+          sha256sum poxta-trail.tar.gz > poxta-trail.sha256
+      - name: Upload the checked build
+        if: >-
+          github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+          && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: poxta-trail-${{ github.sha }}
+          path: |
+            poxta-trail.tar.gz
+            poxta-trail.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          overwrite: true
+
+  docker:
+    name: Docker and workflow checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint GitHub Actions workflows
+        run: |
+          docker run --rm --network none --volume "$PWD:/repo:ro" --workdir /repo \
+            rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 \
+            .github/workflows/*.yml
+      - name: Build the runtime image
+        run: docker build --tag "poxta-trail:$GITHUB_SHA" .
+      - name: Check HTTP responses from the runtime image
+        run: bash scripts/smoke-docker.sh "poxta-trail:$GITHUB_SHA"
+      - name: Scan the runtime image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.76.1
+          image-ref: poxta-trail:${{ github.sha }}
+          format: table
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          cache: false
+
+  deploy:
+    name: Deploy to production
+    needs: [site, docker]
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      && ((github.event_name == 'push' && vars.DEPLOY_TO_VPS == 'true')
+        || (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://poxtatrail.eus
+    concurrency:
+      group: poxta-trail-production
+      cancel-in-progress: false
+    steps:
+      - name: Download this run's build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: poxta-trail-${{ github.sha }}
+          path: ${{ runner.temp }}/poxta-trail-release
+
+      - name: Verify the build and deploy through the restricted VPS command
+        working-directory: ${{ runner.temp }}/poxta-trail-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_KNOWN_HOSTS: ${{ vars.VPS_KNOWN_HOSTS }}
+        run: |
+          sha256sum --check poxta-trail.sha256
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$DEFAULT_BRANCH" --jq .object.sha)
+          if [[ "$tip" != "$GITHUB_SHA" ]]; then
+            echo 'A newer commit is on the default branch. Skipping this deployment.'
+            exit 0
+          fi
+
+          : "${DEPLOY_SSH_KEY:?Set the production DEPLOY_SSH_KEY secret}"
+          : "${VPS_HOST:?Set the production VPS_HOST secret}"
+          : "${VPS_KNOWN_HOSTS:?Set the production VPS_KNOWN_HOSTS variable}"
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -T -i "$ssh_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
+            -o GlobalKnownHostsFile=/dev/null -o ConnectTimeout=15 \
+            -l ci -- "$VPS_HOST" deploy poxta-trail < poxta-trail.tar.gz
+
+          curl -fsS --retry 5 --retry-delay 3 --max-time 15 -o /dev/null https://poxtatrail.eus/
