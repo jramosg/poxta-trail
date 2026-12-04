@@ -1,12 +1,12 @@
 ---
-import { translations } from "../i18n/translations";
+import { translations } from '../i18n/translations';
 
 const t = translations.eu;
 const units = [
-  { label: "heroDays", ms: 86_400_000 },
-  { label: "heroHours", ms: 3_600_000 },
-  { label: "heroMins", ms: 60_000 },
-  { label: "heroSecs", ms: 1_000 },
+  { label: 'heroDays', ms: 86_400_000 },
+  { label: 'heroHours', ms: 3_600_000 },
+  { label: 'heroMins', ms: 60_000 },
+  { label: 'heroSecs', ms: 1_000 },
 ] as const;
 ---
 
@@ -42,9 +42,9 @@ const units = [
 </div>
 
 <script>
-  const raceStart = Date.parse("2027-03-20T09:30:00+01:00");
+  const raceStart = Date.parse('2027-03-20T09:30:00+01:00');
   const units = document.querySelectorAll<HTMLElement>(
-    "#race-countdown [data-countdown-ms]",
+    '#race-countdown [data-countdown-ms]',
   );
 
   function updateCountdown() {
@@ -52,7 +52,7 @@ const units = [
 
     for (const unit of units) {
       const ms = Number(unit.dataset.countdownMs);
-      unit.textContent = String(Math.floor(remaining / ms)).padStart(2, "0");
+      unit.textContent = String(Math.floor(remaining / ms)).padStart(2, '0');
       remaining %= ms;
     }
   }

@@ -1,10 +1,10 @@
-@import "tailwindcss";
-@import "@fontsource/barlow-condensed/700.css";
-@import "@fontsource/barlow-condensed/800.css";
-@import "@fontsource/barlow-condensed/900.css";
-@import "@fontsource-variable/plus-jakarta-sans";
-@import "@fontsource/instrument-serif/400-italic.css";
-@import "@fontsource-variable/jetbrains-mono";
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@import '@fontsource/barlow-condensed/900.css';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/jetbrains-mono';
 
 @theme {
   --color-ink-deep: #162334;
@@ -16,13 +16,13 @@
   --color-paper: #f9efe4;
   --color-mist: #6e93a9;
 
-  --font-display: "Barlow Condensed", Impact, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', Impact, system-ui, sans-serif;
   --font-sans:
-    "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system,
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system,
     sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono:
-    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 }
 
 @layer base {

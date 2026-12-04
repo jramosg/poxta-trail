@@ -1,14 +1,14 @@
 ---
-import { Image } from "astro:assets";
-import clubLogo from "../assets/brand/logo-ink.webp";
-import trackData from "../data/track.json";
-import { translations } from "../i18n/translations";
+import { Image } from 'astro:assets';
+import clubLogo from '../assets/brand/logo-ink.webp';
+import trackData from '../data/track.json';
+import { translations } from '../i18n/translations';
 
 const t = translations.eu;
-const clubUrl = "https://www.strava.com/clubs/poxta-trail";
-const segmentUrl = "https://www.strava.com/segments/42525936?filter=overall";
+const clubUrl = 'https://www.strava.com/clubs/poxta-trail';
+const segmentUrl = 'https://www.strava.com/segments/42525936?filter=overall';
 const { distanceKm, elevationGainM, maxElevationM } = trackData.stats;
-const distance = distanceKm.toLocaleString("es-ES");
+const distance = distanceKm.toLocaleString('es-ES');
 ---
 
 <section

@@ -1,5 +1,5 @@
 ---
-import { translations } from "../i18n/translations";
+import { translations } from '../i18n/translations';
 const t = translations.eu;
 ---
 
@@ -86,45 +86,45 @@ const t = translations.eu;
 
 <script>
   const modal = document.getElementById(
-    "calendar-modal",
+    'calendar-modal',
   ) as HTMLDialogElement | null;
-  document.querySelectorAll("[data-open-calendar]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+  document.querySelectorAll('[data-open-calendar]').forEach((btn) => {
+    btn.addEventListener('click', () => {
       modal?.showModal();
     });
   });
 
   document
-    .getElementById("cal-close-x")
-    ?.addEventListener("click", () => modal?.close());
-  modal?.addEventListener("click", (e) => {
+    .getElementById('cal-close-x')
+    ?.addEventListener('click', () => modal?.close());
+  modal?.addEventListener('click', (e) => {
     if (e.target === modal) modal.close();
   });
 
   function downloadRaceIcs() {
     const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Poxta Trail Urnieta//EU",
-      "CALSCALE:GREGORIAN",
-      "BEGIN:VEVENT",
-      "UID:poxta-trail-2027-race@poxtatrail.eus",
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Poxta Trail Urnieta//EU',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:poxta-trail-2027-race@poxtatrail.eus',
       `DTSTAMP:20261203T180000Z`,
-      "DTSTART;TZID=Europe/Madrid:20270320T090000",
-      "DTEND;TZID=Europe/Madrid:20270320T123000",
-      "SUMMARY:Poxta Trail 2027 (Urnieta · Besabi - Xoxoka)",
-      "LOCATION:Besabi\\, Urnieta (43.221783\\, -1.974204)",
-      "DESCRIPTION:Urnietako mendi lasterketa herrikoia (7.9 km\\, +318m). Strava #42525936: https://www.strava.com/segments/42525936",
-      "URL:https://poxtatrail.eus/",
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n");
+      'DTSTART;TZID=Europe/Madrid:20270320T090000',
+      'DTEND;TZID=Europe/Madrid:20270320T123000',
+      'SUMMARY:Poxta Trail 2027 (Urnieta · Besabi - Xoxoka)',
+      'LOCATION:Besabi\\, Urnieta (43.221783\\, -1.974204)',
+      'DESCRIPTION:Urnietako mendi lasterketa herrikoia (7.9 km\\, +318m). Strava #42525936: https://www.strava.com/segments/42525936',
+      'URL:https://poxtatrail.eus/',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
 
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
+    const a = document.createElement('a');
     a.href = url;
-    a.download = "poxta-trail-2027.ics";
+    a.download = 'poxta-trail-2027.ics';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -133,5 +133,5 @@ const t = translations.eu;
 
   document
     .querySelector('[data-ics-event="race"]')
-    ?.addEventListener("click", downloadRaceIcs);
+    ?.addEventListener('click', downloadRaceIcs);
 </script>

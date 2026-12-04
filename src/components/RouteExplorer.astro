@@ -1,21 +1,21 @@
 ---
-import { Image } from "astro:assets";
-import wikilocCapture from "../assets/media/wikiloc-capture.webp";
-import trackData from "../data/track.json";
-import { translations } from "../i18n/translations";
+import { Image } from 'astro:assets';
+import wikilocCapture from '../assets/media/wikiloc-capture.webp';
+import trackData from '../data/track.json';
+import { translations } from '../i18n/translations';
 
 const t = translations.eu;
 const wikilocUrl =
-  "https://www.wikiloc.com/trail-running-trails/poxta-trail-299231494";
-const stravaUrl = "https://www.strava.com/segments/42525936?filter=overall";
+  'https://www.wikiloc.com/trail-running-trails/poxta-trail-299231494';
+const stravaUrl = 'https://www.strava.com/segments/42525936?filter=overall';
 
 const waypointOrder = [
-  "besabi",
-  "pardiola",
-  "onddi",
-  "mulisko",
-  "pardaki",
-  "xoxoka",
+  'besabi',
+  'pardiola',
+  'onddi',
+  'mulisko',
+  'pardaki',
+  'xoxoka',
 ] as const;
 const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
 ---
@@ -125,7 +125,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
             id="route-play-btn"
             class="cursor-pointer rounded-lg border border-parchment/30 bg-ink-slate px-3 py-1.5 font-mono text-xs font-bold text-paper transition-colors hover:bg-clay"
           >
-            ▶{" "}
+            ▶{' '}
             <span id="route-play-label" data-i18n="routePlay">
               {t.routePlay}
             </span>
@@ -220,17 +220,17 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-4 font-mono text-xs sm:text-sm">
             <span class="rounded-md bg-ink-deep px-2.5 py-1 font-bold text-paper">
-              <span data-i18n="routeKmLabel">{t.routeKmLabel}</span>:{" "}
+              <span data-i18n="routeKmLabel">{t.routeKmLabel}</span>:{' '}
               <strong id="ele-readout-km" class="text-parchment">
                 0.00 km
               </strong>
             </span>
             <span class="rounded-md bg-parchment px-2.5 py-1 font-bold text-ink-deep">
-              <span data-i18n="routeEleLabel">{t.routeEleLabel}</span>:{" "}
+              <span data-i18n="routeEleLabel">{t.routeEleLabel}</span>:{' '}
               <strong id="ele-readout-m">296 m</strong>
             </span>
             <span class="rounded-md bg-parchment px-2.5 py-1 font-bold text-ink-deep">
-              <span data-i18n="routeGradeLabel">{t.routeGradeLabel}</span>:{" "}
+              <span data-i18n="routeGradeLabel">{t.routeGradeLabel}</span>:{' '}
               <strong id="ele-readout-grade">+0.0%</strong>
             </span>
           </div>
@@ -456,9 +456,9 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
 ></script>
 
 <script>
-  const trackJsonEl = document.getElementById("poxta-track-data");
+  const trackJsonEl = document.getElementById('poxta-track-data');
   const track = trackJsonEl
-    ? JSON.parse(trackJsonEl.textContent || "{}")
+    ? JSON.parse(trackJsonEl.textContent || '{}')
     : null;
 
   if (track && Array.isArray(track.points)) {
@@ -467,19 +467,19 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
     const mapPts = track.svg.mapPoints as [number, number][];
 
     const eleSvg = document.getElementById(
-      "ele-profile-svg",
+      'ele-profile-svg',
     ) as SVGSVGElement | null;
-    const cursorLine = document.getElementById("ele-cursor-line");
-    const cursorDot = document.getElementById("ele-cursor-dot");
-    const svgMapRunner = document.getElementById("svg-map-runner");
-    const kmReadout = document.getElementById("ele-readout-km");
-    const mReadout = document.getElementById("ele-readout-m");
-    const gradeReadout = document.getElementById("ele-readout-grade");
-    const mapContainer = document.getElementById("route-leaflet-map");
-    const wikilocOverlay = document.getElementById("route-wikiloc-photo");
-    const playBtn = document.getElementById("route-play-btn");
-    const playLabel = document.getElementById("route-play-label");
-    const resetBtn = document.getElementById("route-reset-btn");
+    const cursorLine = document.getElementById('ele-cursor-line');
+    const cursorDot = document.getElementById('ele-cursor-dot');
+    const svgMapRunner = document.getElementById('svg-map-runner');
+    const kmReadout = document.getElementById('ele-readout-km');
+    const mReadout = document.getElementById('ele-readout-m');
+    const gradeReadout = document.getElementById('ele-readout-grade');
+    const mapContainer = document.getElementById('route-leaflet-map');
+    const wikilocOverlay = document.getElementById('route-wikiloc-photo');
+    const playBtn = document.getElementById('route-play-btn');
+    const playLabel = document.getElementById('route-play-label');
+    const resetBtn = document.getElementById('route-reset-btn');
 
     let leafletMap: any = null;
     let runnerMarker: any = null;
@@ -496,18 +496,18 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
       const [ex, ey] = elePts[clamped];
       const [mx, my] = mapPts[clamped];
 
-      cursorLine?.setAttribute("x1", String(ex));
-      cursorLine?.setAttribute("x2", String(ex));
-      cursorDot?.setAttribute("cx", String(ex));
-      cursorDot?.setAttribute("cy", String(ey));
-      svgMapRunner?.setAttribute("cx", String(mx));
-      svgMapRunner?.setAttribute("cy", String(my));
-      eleSvg?.setAttribute("aria-valuenow", String(clamped));
+      cursorLine?.setAttribute('x1', String(ex));
+      cursorLine?.setAttribute('x2', String(ex));
+      cursorDot?.setAttribute('cx', String(ex));
+      cursorDot?.setAttribute('cy', String(ey));
+      svgMapRunner?.setAttribute('cx', String(mx));
+      svgMapRunner?.setAttribute('cy', String(my));
+      eleSvg?.setAttribute('aria-valuenow', String(clamped));
 
       if (kmReadout) kmReadout.textContent = `${pt[3].toFixed(2)} km`;
       if (mReadout) mReadout.textContent = `${Math.round(pt[2])} m`;
       if (gradeReadout) {
-        const sign = pt[4] > 0 ? "+" : "";
+        const sign = pt[4] > 0 ? '+' : '';
         gradeReadout.textContent = `${sign}${pt[4].toFixed(1)}%`;
       }
 
@@ -524,8 +524,8 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
       if (leafletPromise) return leafletPromise;
 
       leafletPromise = (async () => {
-        const Lmod = await import("leaflet");
-        await import("leaflet/dist/leaflet.css");
+        const Lmod = await import('leaflet');
+        await import('leaflet/dist/leaflet.css');
         const L = Lmod.default || Lmod;
 
         if (!mapContainer) return;
@@ -536,18 +536,18 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
         });
 
         satLayer = L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
           {
             maxZoom: 18,
-            attribution: "Esri Satellite · Poxta Trail GPX",
+            attribution: 'Esri Satellite · Poxta Trail GPX',
           },
         );
 
         topoLayer = L.tileLayer(
-          "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+          'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
           {
             maxZoom: 17,
-            attribution: "OpenTopoMap (CC-BY-SA)",
+            attribution: 'OpenTopoMap (CC-BY-SA)',
           },
         );
 
@@ -555,47 +555,47 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
 
         const latLngs = points.map((p) => [p[0], p[1]] as [number, number]);
         L.polyline(latLngs, {
-          color: "#162334",
+          color: '#162334',
           weight: 8,
           opacity: 0.85,
-          lineJoin: "round",
+          lineJoin: 'round',
         }).addTo(leafletMap);
 
         const routeLine = L.polyline(latLngs, {
-          color: "#D1541D",
+          color: '#D1541D',
           weight: 4.5,
           opacity: 1,
-          lineJoin: "round",
+          lineJoin: 'round',
         }).addTo(leafletMap);
 
         const pinColors: Record<string, string> = {
-          besabi: "#162334",
-          onddi: "#D1541D",
-          mulisko: "#2B415E",
-          xoxoka: "#162334",
+          besabi: '#162334',
+          onddi: '#D1541D',
+          mulisko: '#2B415E',
+          xoxoka: '#162334',
         };
 
         const pinLabels: Record<string, string> = {
-          besabi: "START · Besabi 296m",
-          onddi: "MAX · Onddi 543m",
-          mulisko: "Mulisko 417m",
-          xoxoka: "META · Xoxoka 236m",
+          besabi: 'START · Besabi 296m',
+          onddi: 'MAX · Onddi 543m',
+          mulisko: 'Mulisko 417m',
+          xoxoka: 'META · Xoxoka 236m',
         };
 
         track.waypoints.forEach((wp: any) => {
           if (!pinLabels[wp.id]) return;
           const icon = L.divIcon({
-            className: "poxta-pin",
+            className: 'poxta-pin',
             html: `<div class="poxta-pin-badge" style="background:${pinColors[wp.id]};color:#F9EFE4;">${pinLabels[wp.id]}</div>`,
             iconSize: [0, 0],
           });
           L.marker([wp.lat, wp.lon], { icon })
             .addTo(leafletMap)
-            .on("click", () => updateScrubber(wp.index, true));
+            .on('click', () => updateScrubber(wp.index, true));
         });
 
         const runnerIcon = L.divIcon({
-          className: "poxta-pin",
+          className: 'poxta-pin',
           html: '<div class="poxta-runner-pulse"></div>',
           iconSize: [18, 18],
           iconAnchor: [9, 9],
@@ -609,16 +609,16 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
 
         leafletMap.fitBounds(routeLine.getBounds(), { padding: [36, 36] });
         document
-          .getElementById("route-svg-fallback")
-          ?.classList.add("opacity-0", "pointer-events-none");
+          .getElementById('route-svg-fallback')
+          ?.classList.add('opacity-0', 'pointer-events-none');
       })();
 
       return leafletPromise;
     }
 
     // Lazy load Leaflet when #ibilbidea nears viewport
-    const routeSection = document.getElementById("ibilbidea");
-    if (routeSection && "IntersectionObserver" in window) {
+    const routeSection = document.getElementById('ibilbidea');
+    if (routeSection && 'IntersectionObserver' in window) {
       const obs = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
@@ -626,31 +626,31 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
             obs.disconnect();
           }
         },
-        { rootMargin: "350px 0px" },
+        { rootMargin: '350px 0px' },
       );
       obs.observe(routeSection);
     }
 
     // Map View Mode Tabs
-    document.querySelectorAll(".map-mode-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const mode = btn.getAttribute("data-map-mode");
-        document.querySelectorAll(".map-mode-btn").forEach((b) => {
+    document.querySelectorAll('.map-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const mode = btn.getAttribute('data-map-mode');
+        document.querySelectorAll('.map-mode-btn').forEach((b) => {
           const isCurrent = b === btn;
-          b.setAttribute("aria-selected", String(isCurrent));
-          b.classList.toggle("bg-clay-dark", isCurrent);
-          b.classList.toggle("text-paper", isCurrent);
-          b.classList.toggle("text-parchment/85", !isCurrent);
+          b.setAttribute('aria-selected', String(isCurrent));
+          b.classList.toggle('bg-clay-dark', isCurrent);
+          b.classList.toggle('text-paper', isCurrent);
+          b.classList.toggle('text-parchment/85', !isCurrent);
         });
 
-        if (mode === "wikiloc") {
-          wikilocOverlay?.classList.remove("hidden");
+        if (mode === 'wikiloc') {
+          wikilocOverlay?.classList.remove('hidden');
           return;
         }
-        wikilocOverlay?.classList.add("hidden");
+        wikilocOverlay?.classList.add('hidden');
         await ensureLeaflet();
         if (!leafletMap) return;
-        if (mode === "topo") {
+        if (mode === 'topo') {
           if (leafletMap.hasLayer(satLayer)) leafletMap.removeLayer(satLayer);
           if (!leafletMap.hasLayer(topoLayer)) topoLayer.addTo(leafletMap);
         } else {
@@ -673,36 +673,36 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
       updateScrubber(idx, false);
     }
 
-    eleSvg?.addEventListener("pointerdown", (e) => {
+    eleSvg?.addEventListener('pointerdown', (e) => {
       scrubbing = true;
       eleSvg.setPointerCapture(e.pointerId);
       scrubFromClientX(e.clientX);
       ensureLeaflet();
     });
-    eleSvg?.addEventListener("pointermove", (e) => {
-      if (scrubbing || e.pointerType === "mouse") {
+    eleSvg?.addEventListener('pointermove', (e) => {
+      if (scrubbing || e.pointerType === 'mouse') {
         scrubFromClientX(e.clientX);
       }
     });
-    eleSvg?.addEventListener("pointerup", () => {
+    eleSvg?.addEventListener('pointerup', () => {
       scrubbing = false;
     });
-    eleSvg?.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") {
+    eleSvg?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
         e.preventDefault();
         updateScrubber(activeIdx + 4, false);
-      } else if (e.key === "ArrowLeft") {
+      } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         updateScrubber(activeIdx - 4, false);
       }
     });
 
     // Waypoint cards jump
-    document.querySelectorAll(".waypoint-card").forEach((card) => {
-      card.addEventListener("click", async () => {
-        const idx = Number(card.getAttribute("data-waypoint-idx") || 0);
+    document.querySelectorAll('.waypoint-card').forEach((card) => {
+      card.addEventListener('click', async () => {
+        const idx = Number(card.getAttribute('data-waypoint-idx') || 0);
         await ensureLeaflet();
-        wikilocOverlay?.classList.add("hidden");
+        wikilocOverlay?.classList.add('hidden');
         updateScrubber(idx, true);
         if (leafletMap) {
           const p = points[idx];
@@ -718,23 +718,23 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
         playTimer = null;
       }
       if (playLabel) {
-        const lang = document.documentElement.lang === "es" ? "es" : "eu";
+        const lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
         playLabel.textContent =
-          lang === "es" ? "Simular Track" : "Simulatu Ibilbidea";
+          lang === 'es' ? 'Simular Track' : 'Simulatu Ibilbidea';
       }
     }
 
-    playBtn?.addEventListener("click", async () => {
+    playBtn?.addEventListener('click', async () => {
       await ensureLeaflet();
-      wikilocOverlay?.classList.add("hidden");
+      wikilocOverlay?.classList.add('hidden');
       if (playTimer !== null) {
         stopPlay();
         return;
       }
       if (activeIdx >= points.length - 2) activeIdx = 0;
       if (playLabel) {
-        const lang = document.documentElement.lang === "es" ? "es" : "eu";
-        playLabel.textContent = lang === "es" ? "Pausar" : "Gelditu";
+        const lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+        playLabel.textContent = lang === 'es' ? 'Pausar' : 'Gelditu';
       }
       playTimer = window.setInterval(() => {
         if (activeIdx >= points.length - 1) {
@@ -745,7 +745,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
       }, 65);
     });
 
-    resetBtn?.addEventListener("click", async () => {
+    resetBtn?.addEventListener('click', async () => {
       stopPlay();
       await ensureLeaflet();
       if (leafletMap) {

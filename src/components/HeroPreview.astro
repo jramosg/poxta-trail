@@ -1,5 +1,5 @@
 ---
-import { translations } from "../i18n/translations";
+import { translations } from '../i18n/translations';
 
 interface Props {
   defaultPhoto: string;
@@ -8,24 +8,24 @@ interface Props {
 const { defaultPhoto } = Astro.props;
 const t = translations.eu;
 const photos = [
-  "IMG_1382_Original",
-  "IMG_1384",
-  "IMG_1384_Original",
-  "IMG_1385",
-  "IMG_1385_Original",
-  "IMG_1388",
-  "IMG_1390",
-  "IMG_1390_Original",
-  "IMG_1393",
-  "IMG_1395",
-  "IMG_1395_Original",
-  "IMG_3967",
-  "IMG_3968",
-  "IMG_3969",
+  'IMG_1382_Original',
+  'IMG_1384',
+  'IMG_1384_Original',
+  'IMG_1385',
+  'IMG_1385_Original',
+  'IMG_1388',
+  'IMG_1390',
+  'IMG_1390_Original',
+  'IMG_1393',
+  'IMG_1395',
+  'IMG_1395_Original',
+  'IMG_3967',
+  'IMG_3968',
+  'IMG_3969',
 ];
 const devices = [
-  { param: "hero-desktop", label: "desktop" },
-  { param: "hero-mobile", label: "mobile" },
+  { param: 'hero-desktop', label: 'desktop' },
+  { param: 'hero-mobile', label: 'mobile' },
 ] as const;
 ---
 
@@ -85,10 +85,10 @@ const devices = [
 
 <script>
   const url = new URL(window.location.href);
-  const panel = document.getElementById("hero-preview");
-  const photo = document.getElementById("hero-photo");
-  const source = photo?.querySelector("source");
-  const image = photo?.querySelector("img");
+  const panel = document.getElementById('hero-preview');
+  const photo = document.getElementById('hero-photo');
+  const source = photo?.querySelector('source');
+  const image = photo?.querySelector('img');
   const desktop = panel?.querySelector<HTMLSelectElement>(
     '[name="hero-desktop"]',
   );
@@ -97,7 +97,7 @@ const devices = [
   );
 
   if (
-    url.searchParams.has("hero-preview") &&
+    url.searchParams.has('hero-preview') &&
     panel &&
     photo &&
     source &&
@@ -109,7 +109,7 @@ const devices = [
 
     const showBackground = () => {
       const selected = mobileViewport.matches ? mobile.value : desktop.value;
-      photo.hidden = selected === "topo";
+      photo.hidden = selected === 'topo';
     };
 
     for (const select of [desktop, mobile]) {
@@ -122,7 +122,7 @@ const devices = [
       }
 
       const updateSource = () => {
-        if (select.value !== "topo") {
+        if (select.value !== 'topo') {
           if (select === mobile) {
             source.srcset = `/media/hero/${select.value}-mobile.webp`;
           } else {
@@ -132,15 +132,15 @@ const devices = [
       };
 
       updateSource();
-      select.addEventListener("change", () => {
+      select.addEventListener('change', () => {
         url.searchParams.set(select.name, select.value);
-        window.history.replaceState(window.history.state, "", url);
+        window.history.replaceState(window.history.state, '', url);
         updateSource();
         showBackground();
       });
     }
 
-    mobileViewport.addEventListener("change", showBackground);
+    mobileViewport.addEventListener('change', showBackground);
     panel.hidden = false;
     showBackground();
   }

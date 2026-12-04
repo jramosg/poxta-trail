@@ -1,5 +1,5 @@
 ---
-import { translations } from "../i18n/translations";
+import { translations } from '../i18n/translations';
 const t = translations.eu;
 
 const BESABI = { lat: 43.221783, lon: -1.974204 };
@@ -209,21 +209,21 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
 </section>
 
 <script>
-  const accessContainer = document.getElementById("access-leaflet-map");
+  const accessContainer = document.getElementById('access-leaflet-map');
   let accessLoaded = false;
 
   async function initAccessMap() {
     if (accessLoaded || !accessContainer) return;
     accessLoaded = true;
 
-    const Lmod = await import("leaflet");
-    await import("leaflet/dist/leaflet.css");
+    const Lmod = await import('leaflet');
+    await import('leaflet/dist/leaflet.css');
     const L = Lmod.default || Lmod;
 
     const map = L.map(accessContainer, { scrollWheelZoom: false });
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: "&copy; OpenStreetMap contributors",
+      attribution: '&copy; OpenStreetMap contributors',
     }).addTo(map);
 
     const urnieta: [number, number] = [43.2469, -1.9917];
@@ -232,27 +232,27 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
 
     // Road corridor GI-3721 visual guide
     L.polyline([urnieta, [43.237, -1.989], xoxoka], {
-      color: "#2B415E",
+      color: '#2B415E',
       weight: 4,
-      dashArray: "8 6",
+      dashArray: '8 6',
       opacity: 0.85,
     }).addTo(map);
 
     L.polyline([xoxoka, [43.2248, -1.981], besabi], {
-      color: "#D1541D",
+      color: '#D1541D',
       weight: 5,
       opacity: 0.95,
     }).addTo(map);
 
     const pts = [
-      { pos: urnieta, label: "Urnieta · San Juan / Renfe C1", bg: "#2B415E" },
-      { pos: xoxoka, label: "HELMUGA · Xoxoka (GI-3721)", bg: "#162334" },
-      { pos: besabi, label: "IRTEERA · Besabi (Parking)", bg: "#D1541D" },
+      { pos: urnieta, label: 'Urnieta · San Juan / Renfe C1', bg: '#2B415E' },
+      { pos: xoxoka, label: 'HELMUGA · Xoxoka (GI-3721)', bg: '#162334' },
+      { pos: besabi, label: 'IRTEERA · Besabi (Parking)', bg: '#D1541D' },
     ];
 
     pts.forEach((p) => {
       const icon = L.divIcon({
-        className: "poxta-pin",
+        className: 'poxta-pin',
         html: `<div class="poxta-pin-badge" style="background:${p.bg};color:#F9EFE4;">${p.label}</div>`,
         iconSize: [0, 0],
       });
@@ -262,8 +262,8 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
     map.fitBounds([urnieta, xoxoka, besabi], { padding: [45, 45] });
   }
 
-  const accessSection = document.getElementById("nola-iritsi");
-  if (accessSection && "IntersectionObserver" in window) {
+  const accessSection = document.getElementById('nola-iritsi');
+  if (accessSection && 'IntersectionObserver' in window) {
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -271,23 +271,23 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
           obs.disconnect();
         }
       },
-      { rootMargin: "350px 0px" },
+      { rootMargin: '350px 0px' },
     );
     obs.observe(accessSection);
   }
 
-  document.querySelectorAll(".copy-gps-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const coords = btn.getAttribute("data-copy-gps");
+  document.querySelectorAll('.copy-gps-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const coords = btn.getAttribute('data-copy-gps');
       if (!coords) return;
       try {
         await navigator.clipboard.writeText(coords);
-        const span = btn.querySelector("span");
+        const span = btn.querySelector('span');
         if (span) {
-          const lang = document.documentElement.lang === "es" ? "es" : "eu";
-          span.textContent = lang === "es" ? "¡Copiado!" : "Kopiatuta!";
+          const lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+          span.textContent = lang === 'es' ? '¡Copiado!' : 'Kopiatuta!';
           setTimeout(() => {
-            span.textContent = lang === "es" ? "Copiar GPS" : "Kopiatu GPS";
+            span.textContent = lang === 'es' ? 'Copiar GPS' : 'Kopiatu GPS';
           }, 1800);
         }
       } catch {

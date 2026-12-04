@@ -1,9 +1,9 @@
 ---
-import { translations } from "../i18n/translations";
-import HeroPreview from "./HeroPreview.astro";
+import { translations } from '../i18n/translations';
+import HeroPreview from './HeroPreview.astro';
 
 const t = translations.eu;
-const heroPhoto = "IMG_1395";
+const heroPhoto = 'IMG_1395';
 ---
 
 <HeroPreview defaultPhoto={heroPhoto} />
@@ -218,7 +218,7 @@ const heroPhoto = "IMG_1395";
   }
 
   .hero-photo::after {
-    content: "";
+    content: '';
     background: linear-gradient(180deg, #0d161c33, #0d161ca8 53%, #0d161cda);
   }
 
