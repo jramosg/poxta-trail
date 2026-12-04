@@ -1,0 +1,45 @@
+---
+import { translations } from '../i18n/translations';
+
+const t = translations.eu;
+const units = [
+  { label: 'heroDays', ms: 86_400_000 },
+  { label: 'heroHours', ms: 3_600_000 },
+  { label: 'heroMins', ms: 60_000 },
+  { label: 'heroSecs', ms: 1_000 },
+] as const;
+---
+
+<div class="border-b border-parchment/15 bg-ink-slate px-4 py-2 text-paper">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-center gap-x-6 gap-y-1 sm:flex-row">
+    <p id="race-countdown-title" class="text-center font-mono text-[10px] font-semibold tracking-wider text-parchment" data-i18n="heroCountdownTitle">
+      {t.heroCountdownTitle}
+    </p>
+    <dl id="race-countdown" aria-labelledby="race-countdown-title" class="flex items-center divide-x divide-parchment/25">
+      {units.map(({ label, ms }) => (
+        <div class="flex flex-row-reverse items-baseline justify-center gap-1 px-2 font-mono sm:px-3">
+          <dt class="text-[9px] text-parchment" data-i18n={label}>{t[label]}</dt>
+          <dd class="text-sm font-bold tabular-nums sm:text-base" data-countdown-ms={ms}>––</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</div>
+
+<script>
+  const raceStart = Date.parse('2027-03-20T09:30:00+01:00');
+  const units = document.querySelectorAll<HTMLElement>('#race-countdown [data-countdown-ms]');
+
+  function updateCountdown() {
+    let remaining = Math.max(0, raceStart - Date.now());
+
+    for (const unit of units) {
+      const ms = Number(unit.dataset.countdownMs);
+      unit.textContent = String(Math.floor(remaining / ms)).padStart(2, '0');
+      remaining %= ms;
+    }
+  }
+
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+</script>

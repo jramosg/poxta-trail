@@ -15,7 +15,6 @@ const rowKeys = [
   'league',
   'timing',
 ] as const;
-const regUrl = 'https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
 ---
 
 <section id="fitxa" class="relative bg-paper py-16 text-ink-deep sm:py-24">
@@ -29,15 +28,9 @@ const regUrl = 'https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
           {t.roadbookTitle}
         </h2>
       </div>
-      <a
-        href={regUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 self-start rounded-xl bg-clay px-5 py-3 font-display text-xl font-extrabold tracking-wide text-paper uppercase shadow-md transition-colors hover:bg-clay-dark lg:self-auto"
-      >
-        <span data-i18n="navRegister">{t.navRegister}</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+      <p data-i18n="registrationSoldOut" class="self-start rounded-full border border-ink-deep/25 px-3 py-1.5 font-mono text-xs font-bold tracking-wide text-ink-deep uppercase lg:self-auto">
+        {t.registrationSoldOut}
+      </p>
     </div>
 
     <!-- Perforated Race Bib Dossier -->
@@ -87,14 +80,6 @@ const regUrl = 'https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
             >
               <span data-i18n="calRaceBtn">{t.calRaceBtn}</span>
               <span aria-hidden="true">📅</span>
-            </button>
-            <button
-              type="button"
-              data-open-calendar
-              class="flex w-full cursor-pointer items-center justify-between rounded-xl border border-parchment/40 bg-ink-deep/75 px-4 py-3 text-left text-sm font-bold text-parchment transition-colors hover:border-parchment hover:text-paper"
-            >
-              <span data-i18n="calRegBtn">{t.calRegBtn}</span>
-              <span aria-hidden="true">⏰</span>
             </button>
           </div>
         </div>

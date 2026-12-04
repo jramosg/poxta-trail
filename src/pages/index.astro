@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
+import RaceCountdown from '../components/RaceCountdown.astro';
 import Hero from '../components/Hero.astro';
+import RaceSummary from '../components/RaceSummary.astro';
 import TrailTapeMarquee from '../components/TrailTapeMarquee.astro';
 import RouteExplorer from '../components/RouteExplorer.astro';
 import StravaChallenge from '../components/StravaChallenge.astro';
@@ -13,9 +15,11 @@ import SponsorsAndFooter from '../components/SponsorsAndFooter.astro';
 ---
 
 <BaseLayout>
+  <RaceCountdown />
   <Navbar />
   <main id="main-content">
     <Hero />
+    <RaceSummary />
     <TrailTapeMarquee />
     <RouteExplorer />
     <StravaChallenge />
