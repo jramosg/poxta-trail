@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      ASTRO_TELEMETRY_DISABLED: '1'
+      ASTRO_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,7 +34,12 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm audit --audit-level=high
-      - run: pnpm check
+      - name: Check formatting
+        run: pnpm format:check
+      - name: Check types and Astro diagnostics
+        run: pnpm check
+      - name: Build the site
+        run: pnpm build
 
   docker:
     name: Docker and workflow checks
@@ -49,6 +54,15 @@ jobs:
           docker run --rm --network none --volume "$PWD:/repo:ro" --workdir /repo \
             rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 \
             .github/workflows/*.yml
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh
+      - name: Lint the Dockerfile
+        run: |
+          docker run --rm --network none -i \
+            hadolint/hadolint:v2.12.0@sha256:30a8fd2e785ab6176eed53f74769e04f125afb2f74a6c52aef7d463583b6d45e \
+            < Dockerfile
+      - name: Compile Python deploy and asset scripts
+        run: python3 -m py_compile deploy/static-release.py scripts/prepare-assets.py
       - name: Export and validate the static site
         run: |
           release="$RUNNER_TEMP/poxta-trail-release"
@@ -73,7 +87,7 @@ jobs:
           scanners: vuln,secret
           severity: HIGH,CRITICAL
           ignore-unfixed: true
-          exit-code: '1'
+          exit-code: "1"
           cache: false
 
       - name: Package the checked export

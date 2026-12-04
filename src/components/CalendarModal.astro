@@ -1,5 +1,5 @@
 ---
-import { translations } from '../i18n/translations';
+import { translations } from "../i18n/translations";
 const t = translations.eu;
 ---
 
@@ -10,7 +10,11 @@ const t = translations.eu;
 >
   <div class="border-b border-parchment/15 bg-ink-slate px-6 py-4 flex items-center justify-between">
     <div>
-      <h3 id="cal-modal-title" data-i18n="calModalTitle" class="font-display text-3xl font-black tracking-wide text-paper uppercase">
+      <h3
+        id="cal-modal-title"
+        data-i18n="calModalTitle"
+        class="font-display text-3xl font-black tracking-wide text-paper uppercase"
+      >
         {t.calModalTitle}
       </h3>
       <p data-i18n="calModalSubtitle" class="text-xs text-parchment/85">
@@ -35,10 +39,16 @@ const t = translations.eu;
           <span class="inline-block rounded bg-clay px-2 py-0.5 font-mono text-[10px] font-bold text-paper">
             2027-03-20
           </span>
-          <h4 data-i18n="calEventRaceTitle" class="mt-1.5 font-display text-2xl font-extrabold text-paper">
+          <h4
+            data-i18n="calEventRaceTitle"
+            class="mt-1.5 font-display text-2xl font-extrabold text-paper"
+          >
             {t.calEventRaceTitle}
           </h4>
-          <p data-i18n="calEventRaceDesc" class="mt-0.5 text-xs text-parchment/85">
+          <p
+            data-i18n="calEventRaceDesc"
+            class="mt-0.5 text-xs text-parchment/85"
+          >
             {t.calEventRaceDesc}
           </p>
         </div>
@@ -75,47 +85,53 @@ const t = translations.eu;
 </dialog>
 
 <script>
-  const modal = document.getElementById('calendar-modal') as HTMLDialogElement | null;
-  document.querySelectorAll('[data-open-calendar]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+  const modal = document.getElementById(
+    "calendar-modal",
+  ) as HTMLDialogElement | null;
+  document.querySelectorAll("[data-open-calendar]").forEach((btn) => {
+    btn.addEventListener("click", () => {
       modal?.showModal();
     });
   });
 
-  document.getElementById('cal-close-x')?.addEventListener('click', () => modal?.close());
-  modal?.addEventListener('click', (e) => {
+  document
+    .getElementById("cal-close-x")
+    ?.addEventListener("click", () => modal?.close());
+  modal?.addEventListener("click", (e) => {
     if (e.target === modal) modal.close();
   });
 
   function downloadRaceIcs() {
     const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Poxta Trail Urnieta//EU',
-      'CALSCALE:GREGORIAN',
-      'BEGIN:VEVENT',
-      'UID:poxta-trail-2027-race@poxtatrail.eus',
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Poxta Trail Urnieta//EU",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:poxta-trail-2027-race@poxtatrail.eus",
       `DTSTAMP:20261203T180000Z`,
-      'DTSTART;TZID=Europe/Madrid:20270320T090000',
-      'DTEND;TZID=Europe/Madrid:20270320T123000',
-      'SUMMARY:Poxta Trail 2027 (Urnieta · Besabi - Xoxoka)',
-      'LOCATION:Besabi\\, Urnieta (43.221783\\, -1.974204)',
-      'DESCRIPTION:Urnietako mendi lasterketa herrikoia (7.9 km\\, +318m). Strava #42525936: https://www.strava.com/segments/42525936',
-      'URL:https://poxtatrail.eus/',
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
+      "DTSTART;TZID=Europe/Madrid:20270320T090000",
+      "DTEND;TZID=Europe/Madrid:20270320T123000",
+      "SUMMARY:Poxta Trail 2027 (Urnieta · Besabi - Xoxoka)",
+      "LOCATION:Besabi\\, Urnieta (43.221783\\, -1.974204)",
+      "DESCRIPTION:Urnietako mendi lasterketa herrikoia (7.9 km\\, +318m). Strava #42525936: https://www.strava.com/segments/42525936",
+      "URL:https://poxtatrail.eus/",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
 
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
-    a.download = 'poxta-trail-2027.ics';
+    a.download = "poxta-trail-2027.ics";
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
   }
 
-  document.querySelector('[data-ics-event="race"]')?.addEventListener('click', downloadRaceIcs);
+  document
+    .querySelector('[data-ics-event="race"]')
+    ?.addEventListener("click", downloadRaceIcs);
 </script>

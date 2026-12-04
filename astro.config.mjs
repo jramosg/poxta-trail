@@ -1,12 +1,12 @@
-import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from "astro/config";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: 'https://poxtatrail.eus',
-  output: 'static',
+  site: "https://poxtatrail.eus",
+  output: "static",
   compressHTML: true,
   build: {
-    inlineStylesheets: 'always',
+    inlineStylesheets: "always",
   },
   vite: {
     plugins: [tailwindcss()],
@@ -14,8 +14,8 @@ export default defineConfig({
       rollupOptions: {
         output: {
           manualChunks(id) {
-            if (id.includes('node_modules/leaflet')) {
-              return 'leaflet';
+            if (id.includes("node_modules/leaflet")) {
+              return "leaflet";
             }
           },
         },

@@ -6,17 +6,17 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: '09:00'
+      time: "09:00"
       timezone: Europe/Madrid
     cooldown:
       default-days: 2
     open-pull-requests-limit: 5
     groups:
       astro:
-        patterns: ['astro', '@astrojs/*']
+        patterns: ["astro", "@astrojs/*"]
         update-types: [minor, patch]
       minor-and-patch:
-        patterns: ['*']
+        patterns: ["*"]
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
@@ -24,23 +24,23 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: '09:00'
+      time: "09:00"
       timezone: Europe/Madrid
     groups:
       github-actions:
-        patterns: ['*']
+        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
       day: monday
-      time: '09:00'
+      time: "09:00"
       timezone: Europe/Madrid
     ignore:
       # Keep the Docker builder on the same Node major as .nvmrc.
       - dependency-name: node
-        update-types: ['version-update:semver-major']
+        update-types: ["version-update:semver-major"]
     groups:
       docker-images:
-        patterns: ['*']
+        patterns: ["*"]

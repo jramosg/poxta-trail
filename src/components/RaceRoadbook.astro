@@ -1,19 +1,19 @@
 ---
-import { translations } from '../i18n/translations';
+import { translations } from "../i18n/translations";
 const t = translations.eu;
 const rowKeys = [
-  'location',
-  'organizer',
-  'distance',
-  'regStart',
-  'regEnd',
-  'price',
-  'quota',
-  'minAge',
-  'cutoff',
-  'awards',
-  'league',
-  'timing',
+  "location",
+  "organizer",
+  "distance",
+  "regStart",
+  "regEnd",
+  "price",
+  "quota",
+  "minAge",
+  "cutoff",
+  "awards",
+  "league",
+  "timing",
 ] as const;
 ---
 
@@ -21,10 +21,16 @@ const rowKeys = [
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
     <div class="flex flex-col justify-between gap-4 border-b-2 border-ink-deep/20 pb-7 lg:flex-row lg:items-end">
       <div>
-        <p class="font-mono text-xs font-bold tracking-widest text-clay-dark uppercase" data-i18n="roadbookKicker">
+        <p
+          class="font-mono text-xs font-bold tracking-widest text-clay-dark uppercase"
+          data-i18n="roadbookKicker"
+        >
           {t.roadbookKicker}
         </p>
-        <h2 class="mt-2 font-display text-5xl font-black tracking-tight text-ink-deep uppercase sm:text-6xl" data-i18n="roadbookTitle">
+        <h2
+          class="mt-2 font-display text-5xl font-black tracking-tight text-ink-deep uppercase sm:text-6xl"
+          data-i18n="roadbookTitle"
+        >
           {t.roadbookTitle}
         </h2>
       </div>
@@ -38,27 +44,37 @@ const rowKeys = [
 
     <!-- Perforated Race Bib Dossier -->
     <div class="mt-10 overflow-hidden rounded-2xl border-2 border-ink-deep bg-parchment/55 shadow-xl">
-      <div class="bib-perforation h-3 w-full bg-ink-deep/5" aria-hidden="true"></div>
+      <div
+        class="bib-perforation h-3 w-full bg-ink-deep/5"
+        aria-hidden="true"
+      ></div>
 
-      <div class="bg-ink-deep px-5 py-3 text-center font-mono text-xs font-bold tracking-wider text-parchment sm:text-sm" data-i18n="roadbookRecordBanner">
+      <div
+        class="bg-ink-deep px-5 py-3 text-center font-mono text-xs font-bold tracking-wider text-parchment sm:text-sm"
+        data-i18n="roadbookRecordBanner"
+      >
         {t.roadbookRecordBanner}
       </div>
 
       <div class="grid gap-0 lg:grid-cols-12">
         <!-- Official Table Grid -->
         <dl class="grid divide-y divide-ink-deep/15 sm:grid-cols-2 sm:divide-x lg:col-span-8">
-          {
-            rowKeys.map((key) => (
-              <div class="p-4 sm:p-5">
-                <dt class="font-mono text-[11px] font-bold tracking-widest text-ink-slate uppercase" data-i18n={`roadbookRows.${key}.label`}>
-                  {t.roadbookRows[key].label}
-                </dt>
-                <dd class="mt-1 text-base font-extrabold text-ink-deep sm:text-lg" data-i18n={`roadbookRows.${key}.value`}>
-                  {t.roadbookRows[key].value}
-                </dd>
-              </div>
-            ))
-          }
+          {rowKeys.map((key) => (
+            <div class="p-4 sm:p-5">
+              <dt
+                class="font-mono text-[11px] font-bold tracking-widest text-ink-slate uppercase"
+                data-i18n={`roadbookRows.${key}.label`}
+              >
+                {t.roadbookRows[key].label}
+              </dt>
+              <dd
+                class="mt-1 text-base font-extrabold text-ink-deep sm:text-lg"
+                data-i18n={`roadbookRows.${key}.value`}
+              >
+                {t.roadbookRows[key].value}
+              </dd>
+            </div>
+          ))}
         </dl>
 
         <!-- Calendar Action Sidebar -->
@@ -67,10 +83,16 @@ const rowKeys = [
             <span class="inline-block rounded bg-clay-dark px-2.5 py-0.5 font-mono text-[11px] font-bold text-paper uppercase">
               ICS / GOOGLE / OUTLOOK
             </span>
-            <h3 class="mt-3 font-display text-3xl font-black text-paper uppercase" data-i18n="calBoxTitle">
+            <h3
+              class="mt-3 font-display text-3xl font-black text-paper uppercase"
+              data-i18n="calBoxTitle"
+            >
               {t.calBoxTitle}
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-parchment/90" data-i18n="calBoxDesc">
+            <p
+              class="mt-2 text-sm leading-relaxed text-parchment/90"
+              data-i18n="calBoxDesc"
+            >
               {t.calBoxDesc}
             </p>
           </div>
