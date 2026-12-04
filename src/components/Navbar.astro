@@ -81,22 +81,9 @@ const links = [
         aria-haspopup="dialog"
         aria-controls="mobile-nav"
         aria-expanded="false"
-        class="grid size-11 cursor-pointer place-items-center rounded-lg border border-parchment/30 text-paper hover:bg-ink-slate lg:hidden"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-clay-dark px-4 text-sm font-bold text-paper lg:hidden"
       >
-        <span class="sr-only" data-i18n="navMenu">
-          {t.navMenu}
-        </span>
-        <svg
-          class="size-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M3 6h18M3 12h18M3 18h18" />
-        </svg>
+        <span data-i18n="navMenu">{t.navMenu}</span>
       </button>
     </div>
   </div>
@@ -105,10 +92,13 @@ const links = [
 <dialog
   id="mobile-nav"
   aria-labelledby="mobile-nav-title"
-  class="topo-grid fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[calc(100%-2.5rem)] max-w-md overflow-y-auto overscroll-contain border-l border-parchment/25 bg-ink-deep text-paper backdrop:bg-ink-deep/65"
+  class="fixed inset-3 bottom-auto left-auto m-0 max-h-[calc(100dvh-1.5rem)] w-[min(420px,calc(100%-1.5rem))] max-w-none overflow-auto overscroll-contain rounded-[28px] bg-ink-deep text-paper shadow-2xl ring-1 ring-parchment/25"
 >
-  <div class="flex min-h-full flex-col px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8">
-    <div class="flex items-center justify-between gap-3 border-b border-parchment/25 pb-4">
+  <div class="px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8">
+    <div
+      data-reveal
+      class="flex items-center justify-between gap-3 border-b border-parchment/25 pb-4"
+    >
       <h2
         id="mobile-nav-title"
         class="font-mono text-sm font-bold tracking-widest text-parchment uppercase"
@@ -119,7 +109,7 @@ const links = [
       <button
         type="button"
         id="mobile-nav-close"
-        class="grid size-11 cursor-pointer place-items-center rounded-lg border border-parchment/30 text-paper hover:bg-ink-slate"
+        class="grid size-11 cursor-pointer place-items-center rounded-full bg-ink-slate text-paper hover:bg-clay-dark"
       >
         <span class="sr-only" data-i18n="navCloseMenu">
           {t.navCloseMenu}
@@ -141,7 +131,7 @@ const links = [
     <nav aria-labelledby="mobile-nav-title" class="py-3">
       <ul class="divide-y divide-parchment/15">
         {links.map(({ href, label, hover }) => (
-          <li>
+          <li data-reveal>
             <a
               href={href}
               class:list={[
@@ -159,44 +149,43 @@ const links = [
       </ul>
     </nav>
 
-    <div class="mt-auto border-t border-parchment/25 pt-4">
+    <div data-reveal class="border-t border-parchment/25 pt-4">
       <LanguageSwitcher touch />
     </div>
   </div>
 </dialog>
 
 <style is:global>
-  html:has(#mobile-nav[open]),
-  html:has(#mobile-nav[open]) body {
+  html:has(#mobile-nav[open]) {
     overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  #mobile-nav::backdrop {
+    background: rgb(22 35 52 / 48%);
+    backdrop-filter: blur(14px);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    #mobile-nav {
-      --drawer-duration: 200ms;
-      --drawer-easing: cubic-bezier(0.25, 0.65, 0.35, 1);
-      transform: translateX(0);
-      transition: transform var(--drawer-duration) var(--drawer-easing);
+    #mobile-nav-trigger {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #mobile-nav-trigger:active {
+      transform: scale(0.96);
     }
 
     #mobile-nav::backdrop {
       opacity: 1;
-      transition: opacity var(--drawer-duration) var(--drawer-easing);
-    }
-
-    #mobile-nav[data-closing] {
-      transform: translateX(100%);
+      transition: opacity 320ms linear;
     }
 
     #mobile-nav[data-closing]::backdrop {
       opacity: 0;
+      transition-duration: 300ms;
     }
 
     @starting-style {
-      #mobile-nav[open] {
-        transform: translateX(100%);
-      }
-
       #mobile-nav[open]::backdrop {
         opacity: 0;
       }
@@ -214,13 +203,39 @@ const links = [
 
   if (trigger && menu && closeButton) {
     const desktop = window.matchMedia('(min-width: 64rem)');
-    let closingTransition: Animation | undefined;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reveal = Array.from(menu.querySelectorAll('[data-reveal]'));
+    const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    let animations: Animation[] = [];
+    let closing = false;
     let destination: string | undefined;
+
+    const clearAnimations = () => {
+      animations.forEach((animation) => animation.cancel());
+      animations = [];
+    };
+
+    // Match the visible pill's rectangle within the dialog.
+    const triggerClip = () => {
+      const button = trigger.getBoundingClientRect();
+      const panel = menu.getBoundingClientRect();
+      const insets = [
+        button.top - panel.top,
+        panel.right - button.right,
+        panel.bottom - button.bottom,
+        button.left - panel.left,
+      ].map((inset) => `${Math.max(0, inset)}px`);
+      return `inset(${insets.join(' ')} round ${button.height / 2}px)`;
+    };
+
+    const expandedClip = () =>
+      `inset(0 round ${getComputedStyle(menu).borderRadius})`;
 
     const finishClose = () => {
       menu.close();
       menu.removeAttribute('data-closing');
-      closingTransition = undefined;
+      closing = false;
+      clearAnimations();
       trigger.setAttribute('aria-expanded', 'false');
 
       const hash = destination;
@@ -244,34 +259,90 @@ const links = [
     };
 
     const closeMenu = (hash?: string) => {
-      if (!menu.open || menu.hasAttribute('data-closing')) return;
+      if (!menu.open || closing) return;
 
+      closing = true;
       destination = hash;
-      menu.setAttribute('data-closing', '');
-      const transition = menu
-        .getAnimations()
-        .find(
-          (animation) =>
-            animation instanceof CSSTransition &&
-            animation.transitionProperty === 'transform',
-        );
-      if (!transition) {
+      if (reducedMotion.matches) {
         finishClose();
         return;
       }
 
-      closingTransition = transition;
-      const finishTransition = () => {
-        if (closingTransition === transition) finishClose();
-      };
-      void transition.finished.then(finishTransition, finishTransition);
+      const { clipPath, backgroundColor } = getComputedStyle(menu);
+      const contentOpacity = reveal.map((el) => getComputedStyle(el).opacity);
+      clearAnimations();
+      menu.setAttribute('data-closing', '');
+      const shrink = menu.animate(
+        [
+          {
+            clipPath: clipPath === 'none' ? expandedClip() : clipPath,
+            backgroundColor,
+          },
+          {
+            clipPath: triggerClip(),
+            backgroundColor: getComputedStyle(trigger).backgroundColor,
+          },
+        ],
+        {
+          duration: 300,
+          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+          fill: 'forwards',
+        },
+      );
+      animations = [
+        shrink,
+        ...reveal.map((el, index) =>
+          el.animate([{ opacity: contentOpacity[index] }, { opacity: 0 }], {
+            duration: 120,
+            fill: 'forwards',
+          }),
+        ),
+      ];
+      void shrink.finished.then(finishClose, () => {
+        // A breakpoint or a reduced-motion change already closed the dialog.
+      });
     };
 
     trigger.addEventListener('click', () => {
       if (desktop.matches || menu.open) return;
       menu.showModal();
+      menu.scrollTop = 0;
       trigger.setAttribute('aria-expanded', 'true');
       closeButton.focus({ preventScroll: true });
+      if (reducedMotion.matches) return;
+
+      const paper = getComputedStyle(menu).backgroundColor;
+      animations = [
+        menu.animate(
+          [
+            {
+              clipPath: triggerClip(),
+              backgroundColor: getComputedStyle(trigger).backgroundColor,
+            },
+            { backgroundColor: paper, offset: 0.45 },
+            { clipPath: expandedClip(), backgroundColor: paper },
+          ],
+          { duration: 460, easing: ease },
+        ),
+        ...reveal.map((el, index) =>
+          el.animate(
+            [
+              {
+                opacity: 0,
+                transform: 'translateY(14px)',
+                filter: 'blur(6px)',
+              },
+              { opacity: 1, transform: 'none', filter: 'blur(0)' },
+            ],
+            {
+              duration: 440,
+              delay: 110 + index * 45,
+              easing: ease,
+              fill: 'backwards',
+            },
+          ),
+        ),
+      ];
     });
 
     closeButton.addEventListener('click', () => closeMenu());
@@ -281,7 +352,16 @@ const links = [
     });
 
     menu.addEventListener('click', (event) => {
-      if (event.target === menu) closeMenu();
+      if (event.target !== menu) return;
+      const panel = menu.getBoundingClientRect();
+      const { clientX, clientY } = event;
+      if (
+        clientX < panel.left ||
+        clientX > panel.right ||
+        clientY < panel.top ||
+        clientY > panel.bottom
+      )
+        closeMenu();
     });
 
     for (const link of menu.querySelectorAll<HTMLAnchorElement>('nav a')) {
@@ -293,6 +373,12 @@ const links = [
         closeMenu(link.hash);
       });
     }
+
+    reducedMotion.addEventListener('change', () => {
+      if (!reducedMotion.matches) return;
+      if (closing) finishClose();
+      else clearAnimations();
+    });
 
     desktop.addEventListener('change', () => {
       if (desktop.matches && menu.open) finishClose();
