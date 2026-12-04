@@ -50,52 +50,20 @@ GitHub requires both checks to pass on a branch up to date with `main`.
 The ruleset also blocks force pushes and deletion. [Branch ruleset](.github/rulesets/default-branch.json)
 
 - **Site checks and build** installs from the frozen lockfile, audits npm
-  dependencies for high and critical vulnerabilities, runs `astro check`, and
-  builds the static site.
-- **Docker and workflow checks** lints the workflow, builds the Nginx image,
-  checks the homepage, an optimized WebP, the GPX download, and the 404
-  response, and scans the image with Trivy.
+  dependencies for high and critical vulnerabilities and runs `astro check`.
+- **Docker and workflow checks** builds Astro in Docker, validates the static
+  export, exercises the homepage, a responsive WebP, the GPX download, and the
+  404 response in a local Nginx container, and scans the image with Trivy.
 
 Dependabot opens weekly pull requests for pnpm dependencies, GitHub Actions,
 and Docker base images. [Dependabot configuration](.github/dependabot.yml)
 
 ## Deploy to the VPS
 
-Find `poxta-trail.tar.gz` and `poxta-trail.sha256` in the artifacts of a
-passing site build on `main`. The archive contains the files to serve at the
-site root. [CI runs](https://github.com/jramosg/poxta-trail/actions/workflows/ci.yml)
+Merging to protected `main` deploys automatically. You can also run
+**Actions → CI → Run workflow** on `main` to redeploy. Pull requests never
+deploy. After CI passes and the `production` environment allows the
+job to proceed, it sends the checked static archive over SSH. The VPS's main
+Nginx serves the files directly.
 
-To deploy through GitHub Actions, configure the VPS and the GitHub `production`
-environment once.
-
-1. Register `poxta-trail` as a `static` app in the VPS's `vps-ops` deployment
-   configuration, with `dir` set to `/var/www/poxta-trail`.
-2. Give the `ci` user a dedicated SSH key with `restrict` and the forced command
-   `/usr/local/libexec/ci-dispatch poxta-trail`.
-3. Set the `DEPLOY_SSH_KEY` and `VPS_HOST` secrets in the GitHub `production`
-   environment. Set `VPS_KNOWN_HOSTS` in the same environment to the verified
-   OpenSSH `known_hosts` entry for `VPS_HOST`. The environment accepts deployments
-   from `main`.
-4. Open **Actions → CI → Run workflow**, select `main`, and enable **Publish to
-   production after CI passes**. To deploy after each passing push to `main`,
-   set the repository variable `DEPLOY_TO_VPS` to `true`.
-
-### Publish with rsync and Caddy
-
-```sh
-pnpm build
-rsync -avz --delete dist/ user@your-vps:/var/www/poxta-trail/
-```
-
-Import the site's Caddyfile into the VPS configuration. Validate the full
-configuration with `caddy validate` before reloading Caddy. [Caddyfile](deploy/Caddyfile)
-
-### Serve with Docker and Nginx
-
-```sh
-docker build -t poxta-trail .
-bash scripts/smoke-docker.sh poxta-trail
-docker run -d --name poxta-trail --restart unless-stopped -p 127.0.0.1:8080:80 poxta-trail
-```
-
-Point the host reverse proxy to `127.0.0.1:8080`. [Nginx configuration](deploy/nginx.conf)
+See the [VPS setup and rollback runbook](deploy/README.md).

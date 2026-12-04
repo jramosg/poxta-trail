@@ -1,0 +1,9 @@
+server {
+    listen 80;
+    # Enable an IPv6 listener as well if publishing an AAAA record.
+    server_name SITE_HOSTNAME;
+    server_tokens off;
+
+    root /var/www/poxta-trail/current;
+    include /etc/nginx/poxta-trail-static.inc;
+}
