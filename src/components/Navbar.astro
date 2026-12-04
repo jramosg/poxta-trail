@@ -170,6 +170,38 @@ const links = [
   html:has(#mobile-nav[open]) body {
     overflow: hidden;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #mobile-nav {
+      --drawer-duration: 200ms;
+      --drawer-easing: cubic-bezier(0.25, 0.65, 0.35, 1);
+      transform: translateX(0);
+      transition: transform var(--drawer-duration) var(--drawer-easing);
+    }
+
+    #mobile-nav::backdrop {
+      opacity: 1;
+      transition: opacity var(--drawer-duration) var(--drawer-easing);
+    }
+
+    #mobile-nav[data-closing] {
+      transform: translateX(100%);
+    }
+
+    #mobile-nav[data-closing]::backdrop {
+      opacity: 0;
+    }
+
+    @starting-style {
+      #mobile-nav[open] {
+        transform: translateX(100%);
+      }
+
+      #mobile-nav[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
 </style>
 
 <script>
@@ -182,23 +214,67 @@ const links = [
 
   if (trigger && menu && closeButton) {
     const desktop = window.matchMedia('(min-width: 64rem)');
+    let closingTransition: Animation | undefined;
+    let destination: string | undefined;
 
-    const closeMenu = () => {
+    const finishClose = () => {
       menu.close();
+      menu.removeAttribute('data-closing');
+      closingTransition = undefined;
       trigger.setAttribute('aria-expanded', 'false');
+
+      const hash = destination;
+      destination = undefined;
+      const section = hash && document.getElementById(hash.slice(1));
+      if (section) {
+        section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+        if (window.location.hash === hash) {
+          section.scrollIntoView();
+        } else {
+          window.location.hash = hash;
+        }
+        return;
+      }
+
       const focusTarget = desktop.matches
         ? document.querySelector<HTMLElement>('#top-nav nav a')
         : trigger;
       focusTarget?.focus({ preventScroll: true });
     };
 
+    const closeMenu = (hash?: string) => {
+      if (!menu.open || menu.hasAttribute('data-closing')) return;
+
+      destination = hash;
+      menu.setAttribute('data-closing', '');
+      const transition = menu
+        .getAnimations()
+        .find(
+          (animation) =>
+            animation instanceof CSSTransition &&
+            animation.transitionProperty === 'transform',
+        );
+      if (!transition) {
+        finishClose();
+        return;
+      }
+
+      closingTransition = transition;
+      const finishTransition = () => {
+        if (closingTransition === transition) finishClose();
+      };
+      void transition.finished.then(finishTransition, finishTransition);
+    };
+
     trigger.addEventListener('click', () => {
+      if (desktop.matches || menu.open) return;
       menu.showModal();
       trigger.setAttribute('aria-expanded', 'true');
-      closeButton.focus();
+      closeButton.focus({ preventScroll: true });
     });
 
-    closeButton.addEventListener('click', closeMenu);
+    closeButton.addEventListener('click', () => closeMenu());
     menu.addEventListener('cancel', (event) => {
       event.preventDefault();
       closeMenu();
@@ -213,17 +289,13 @@ const links = [
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
           return;
 
-        closeMenu();
-        const section = document.getElementById(link.hash.slice(1));
-        if (section) {
-          section.setAttribute('tabindex', '-1');
-          section.focus({ preventScroll: true });
-        }
+        event.preventDefault();
+        closeMenu(link.hash);
       });
     }
 
     desktop.addEventListener('change', () => {
-      if (desktop.matches && menu.open) closeMenu();
+      if (desktop.matches && menu.open) finishClose();
     });
   }
 </script>
