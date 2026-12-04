@@ -123,6 +123,7 @@ export const translations = {
     roadbookTitle: 'PROBAREN DATU TEKNIKOAK ETA EGUTEGIA',
     roadbookRecordBanner:
       '1. EDIZIOA · LEHEN ERREKORRA ZURE ZAIN DAGO (G. 00:00 / E. 00:00)',
+    roadbookQuotaSoldOut: 'Agortuta',
     roadbookRows: {
       location: { label: 'Lekua', value: 'Urnieta (Besabi → Xoxoka)' },
       organizer: { label: 'Antolatzailea', value: 'Poxta Zahar' },
@@ -132,8 +133,8 @@ export const translations = {
         label: 'Aurreikusitako izen-emate amaiera',
         value: '2026/12/06 · 23:59:59',
       },
-      price: { label: 'Prezioa / Txartela', value: '15 € / 15 €' },
-      quota: { label: 'Kupoa', value: '350 dortsal (Iaz: 0)' },
+      price: { label: 'Prezioa', value: '15 €' },
+      quota: { label: 'Kupoa', value: '350 dortsal' },
       minAge: { label: 'Gutxieneko adina', value: '11 urte' },
       cutoff: { label: 'Kontrol itxiera', value: '01:00h irteera ondoren' },
       awards: { label: 'Sari-banaketa', value: 'Helmugan, azkenetik +15 min' },
@@ -349,6 +350,7 @@ export const translations = {
     roadbookTitle: 'DATOS OFICIALES Y CALENDARIO',
     roadbookRecordBanner:
       '1ª EDICIÓN · EL PRIMER RÉCORD LLEVA TU NOMBRE (M. 00:00 / F. 00:00)',
+    roadbookQuotaSoldOut: 'Agotado',
     roadbookRows: {
       location: { label: 'Lugar', value: 'Urnieta (Besabi → Xoxoka)' },
       organizer: { label: 'Organizador', value: 'Sociedad Poxta Zahar' },
@@ -361,8 +363,8 @@ export const translations = {
         label: 'Cierre previsto de inscripción',
         value: '06/12/2026 · 23:59:59',
       },
-      price: { label: 'Precio / Con tarjeta', value: '15 € / 15 €' },
-      quota: { label: 'Cupo máximo', value: '350 dorsales (Año ant.: 0)' },
+      price: { label: 'Precio', value: '15 €' },
+      quota: { label: 'Cupo máximo', value: '350 dorsales' },
       minAge: { label: 'Edad mínima', value: '11 años' },
       cutoff: { label: 'Cierre de control', value: '01:00h tras la salida' },
       awards: {
