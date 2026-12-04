@@ -9,7 +9,6 @@ export const translations = {
     navRoute: 'Ibilbidea',
     navStrava: 'Strava Pikea',
     navInfo: 'Fitxa',
-    navGear: 'Ekipamendua',
     navAccess: 'Nola Iritsi',
     navRules: 'Araudia',
     navCalendar: 'Egutegia',
@@ -154,25 +153,7 @@ export const translations = {
       'Deskargatu .ics fitxategia Apple/iOS/Outlook egutegirako edo gehitu zuzenean Google Calendar-era GPX eta Besabiko koordenatuekin.',
     calRaceBtn: 'Martxoak 20 · Lasterketa Eguna',
 
-    gearKicker: '04 · EKIPAMENDUA ETA IDENTITATEA',
-    gearTitle: 'LURRA, EGURRA ETA TINTA: POXTA ESTILOA',
-    gearLead:
-      'Urnietako mendietako kota lerroak kamixetan, egurrezko medaila artisaua helmugan eta gure kartelak herriko kaleetan.',
-    gearShirtTitle: 'Kamixeta Teknikoa (42K)',
-    gearShirtDesc:
-      'Onddiko sestra-kurba topografikoekin diseinatutako kamixeta teknikoa. Kamixeta bilketa San Juan Plazan.',
-    gearMedalTitle: 'Egurrezko Medaila Artisaua',
-    gearMedalDesc:
-      'Urnietako mendi lerroekin grabatutako finisher medaila naturala eta Poxta Trail zinta ehundua.',
-    gearCourseTitle: 'Mendi Balizak eta Helmugako Arkua',
-    gearCourseDesc:
-      'Zinta laranja-kremaz eta banderiñaz markatutako ibilbidea, azken esprinterako arku ofizialarekin.',
-    gearPosterTitle: '@poxtatrail · Herriko Giroa',
-    gearPosterDesc:
-      'Instagramen zabaldutako kartelak eta deialdiak. Muttu ai Urnietar! Jarraitu azken albisteak.',
-    gearIgCta: 'Ikusi @poxtatrail Instagramen',
-
-    accessKicker: '05 · LOGISTIKA ETA KOKAPENA',
+    accessKicker: '04 · LOGISTIKA ETA KOKAPENA',
     accessTitle: 'NOLA IRITSI IRTEERARA (BESABI) ETA HELMUGARA (XOXOKA)',
     accessLead:
       'Lasterketa lineala da (One Way): Besabin hasi eta Xoxokan bukatzen da (1,25 km-ra GI-3721 errepidetik). Antolatu autoa eta beroketa aurrez!',
@@ -193,7 +174,7 @@ export const translations = {
       'Donostia–Tolosa lineako Urnietako geltokia herrigunean dago. Handik auto partekatuan edo mendiko martxan igo zaitezke Xoxoka/Besabira.',
     accessMapLegend: 'Urnieta → GI-3721 → Xoxoka (1.25 km) → Besabi',
 
-    rulesKicker: '06 · ARAUDI OFIZIALA (HERRIKROSA.EUS)',
+    rulesKicker: '05 · ARAUDI OFIZIALA (HERRIKROSA.EUS)',
     rulesTitle: 'LASTERKETAREN ARAUDIA ETA SEGURTASUNA',
     rulesLead:
       'Herrikrosa.eus plataforman argitaratutako araudi ofiziala. Parte hartzeak artikulu guztien onarpena dakar.',
@@ -236,7 +217,7 @@ export const translations = {
     sponsorsOrganizer: 'ANTOLATZAILEA',
     sponsorsCollab: 'BABESLE ETA LAGUNTZAILEAK',
     sponsorsTiming: 'KRONOMETRAJEA ETA IZEN-EMATEAK',
-    footerTagline: 'Urnietako bihotzetik mendira · Muttu ai Urnietar!',
+    footerTagline: 'Muttu ai Urnietar!',
     footerContact: 'Kontaktua',
 
     calModalTitle: 'Gehitu Egutegira',
@@ -256,7 +237,6 @@ export const translations = {
     navRoute: 'Recorrido',
     navStrava: 'Reto Strava',
     navInfo: 'Ficha',
-    navGear: 'Equipamiento',
     navAccess: 'Cómo Llegar',
     navRules: 'Reglamento',
     navCalendar: 'Calendario',
@@ -401,25 +381,7 @@ export const translations = {
       'Descarga el archivo .ics para Apple/iOS/Outlook o añádelo directo a Google Calendar con las coordenadas de salida y enlace al GPX.',
     calRaceBtn: '20 Marzo 2027 · Día de Carrera',
 
-    gearKicker: '04 · EQUIPAMIENTO E IDENTIDAD',
-    gearTitle: 'TIERRA, MADERA Y TINTA: ESTILO POXTA',
-    gearLead:
-      'Las curvas de nivel de nuestros montes en la camiseta técnica, medalla de madera grabada y los carteles por todo Urnieta.',
-    gearShirtTitle: 'Camiseta Técnica (42K)',
-    gearShirtDesc:
-      'Diseño degradado en terracota y azul pizarra con las curvas topográficas del Onddi. Recogida en San Juan Plaza.',
-    gearMedalTitle: 'Medalla Artesanal de Madera',
-    gearMedalDesc:
-      'Medalla de finisher grabada en madera con el perfil de los montes y cinta oficial Poxta Trail.',
-    gearCourseTitle: 'Balizaje y Arco de Meta',
-    gearCourseDesc:
-      'Recorrido señalizado con banderines y cinta oficial hasta el arco hinchable en Xoxoka.',
-    gearPosterTitle: '@poxtatrail · Ambiente Local',
-    gearPosterDesc:
-      'Cartelería impresa y publicaciones en Instagram. ¡Muttu ai Urnietar! Sigue las novedades de última hora.',
-    gearIgCta: 'Ver @poxtatrail en Instagram',
-
-    accessKicker: '05 · LOGÍSTICA Y UBICACIÓN',
+    accessKicker: '04 · LOGÍSTICA Y UBICACIÓN',
     accessTitle: 'CÓMO LLEGAR A LA SALIDA (BESABI) Y META (XOXOKA)',
     accessLead:
       'Es una prueba lineal (One Way): sale en Besabi y termina en Xoxoka (a 1,25 km por la GI-3721). ¡Planifica el coche y el calentamiento!',
@@ -440,7 +402,7 @@ export const translations = {
       'La estación de Urnieta (línea Donostia–Tolosa) te deja en el centro del pueblo. Desde ahí puedes subir en coche compartido o caminando al monte.',
     accessMapLegend: 'Urnieta → GI-3721 → Xoxoka (1.25 km) → Besabi',
 
-    rulesKicker: '06 · REGLAMENTO OFICIAL (HERRIKROSA.EUS)',
+    rulesKicker: '05 · REGLAMENTO OFICIAL (HERRIKROSA.EUS)',
     rulesTitle: 'REGLAMENTO DE LA PRUEBA Y SEGURIDAD',
     rulesLead:
       'Reglamento oficial publicado en Herrikrosa.eus (traducción informativa al castellano; el texto oficial en euskara prevalece).',
@@ -483,7 +445,7 @@ export const translations = {
     sponsorsOrganizer: 'ORGANIZA',
     sponsorsCollab: 'COLABORAN Y PATROCINAN',
     sponsorsTiming: 'CRONOMETRAJE E INSCRIPCIONES',
-    footerTagline: 'Del corazón de Urnieta a la cima · ¡Muttu ai Urnietar!',
+    footerTagline: 'Muttu ai Urnietar!',
     footerContact: 'Contacto',
 
     calModalTitle: 'Añadir al Calendario',
