@@ -205,10 +205,6 @@ export const translations = {
           '9. Artikulua · Parte-hartzaileen Kopurua (350) eta Kontrol Itxiera',
         body: 'Gehienez 350 parte-hartzaile. Helmugako kontrola 01:00etan itxiko da, irteera eman eta gero. Proba egiteko denbora gehiago behar duena kontroletik kanpo sartuko da.',
       },
-      {
-        title: '10. Artikulua · Sari-banaketa',
-        body: 'Sari banaketa helmuga bertan egingo da azken lasterkaria iritsi bezain pronto (15 minutu beranduago).',
-      },
     ],
 
     sponsorsOrganizer: 'ANTOLATZAILEA',
@@ -434,10 +430,6 @@ export const translations = {
       {
         title: 'Artículo 9 · Cupo (350) y Cierre de Control',
         body: 'Máximo 350 participantes. El control de meta se cerrará 01:00 hora después de darse la salida; quien emplee más tiempo entrará fuera de control.',
-      },
-      {
-        title: 'Artículo 10 · Entrega de Premios',
-        body: 'La entrega de premios se realizará en la misma línea de meta 15 minutos después de la llegada del último corredor.',
       },
     ],
 
