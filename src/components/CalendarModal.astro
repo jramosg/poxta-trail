@@ -46,7 +46,7 @@ const t = translations.eu;
       <div class="mt-3.5 grid gap-2 sm:grid-cols-3">
         <a
           id="cal-race-google"
-          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Poxta%20Trail%20Urnieta%202027&dates=20270320T090000/20270320T123000&ctz=Europe/Madrid&location=Besabi%2C%20Urnieta%20(43.221783%2C%20-1.974204)&details=Urnietako%20mendi%20lasterketa%20herrikoia%20(7.9%20km%2C%20%2B318m).%20Herrikrosa%3A%20https%3A%2F%2Fwww.herrikrosa.eus%2FRealizarInscripcion.asp%3Fcarrera%3D956%20%7C%20Strava%3A%20https%3A%2F%2Fwww.strava.com%2Fsegments%2F42525936"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Poxta%20Trail%20Urnieta%202027&dates=20270320T090000/20270320T123000&ctz=Europe/Madrid&location=Besabi%2C%20Urnieta%20(43.221783%2C%20-1.974204)&details=Urnietako%20mendi%20lasterketa%20herrikoia%20(7.9%20km%2C%20%2B318m).%20Strava%3A%20https%3A%2F%2Fwww.strava.com%2Fsegments%2F42525936"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center justify-center rounded-lg bg-clay px-3 py-2 text-center text-xs font-bold text-paper hover:bg-clay-dark"
@@ -55,7 +55,7 @@ const t = translations.eu;
         </a>
         <a
           id="cal-race-outlook"
-          href="https://outlook.live.com/calendar/0/deeplink/compose?subject=Poxta%20Trail%20Urnieta%202027&startdt=2027-03-20T09:00:00&enddt=2027-03-20T12:30:00&location=Besabi%2C%20Urnieta%20(43.221783%2C%20-1.974204)&body=Urnietako%20mendi%20lasterketa%20herrikoia%20(7.9%20km%2C%20%2B318m).%20Herrikrosa%3A%20https%3A%2F%2Fwww.herrikrosa.eus%2FRealizarInscripcion.asp%3Fcarrera%3D956"
+          href="https://outlook.live.com/calendar/0/deeplink/compose?subject=Poxta%20Trail%20Urnieta%202027&startdt=2027-03-20T09:00:00&enddt=2027-03-20T12:30:00&location=Besabi%2C%20Urnieta%20(43.221783%2C%20-1.974204)&body=Urnietako%20mendi%20lasterketa%20herrikoia%20(7.9%20km%2C%20%2B318m)."
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center justify-center rounded-lg border border-parchment/30 bg-ink-deep px-3 py-2 text-center text-xs font-bold text-parchment hover:border-parchment"
@@ -68,36 +68,6 @@ const t = translations.eu;
           class="cursor-pointer rounded-lg border border-parchment/30 bg-parchment px-3 py-2 text-center text-xs font-bold text-ink-deep hover:bg-paper"
         >
           .ics (Apple/iOS)
-        </button>
-      </div>
-    </div>
-
-    <!-- Registration Deadline Reminder -->
-    <div class="rounded-xl border border-parchment/20 bg-ink-slate/45 p-4">
-      <span class="inline-block rounded bg-ink-deep px-2 py-0.5 font-mono text-[10px] font-bold text-parchment">
-        2026-12-06
-      </span>
-      <h4 data-i18n="calEventRegTitle" class="mt-1.5 font-display text-2xl font-extrabold text-paper">
-        {t.calEventRegTitle}
-      </h4>
-      <p data-i18n="calEventRegDesc" class="mt-0.5 text-xs text-parchment/85">
-        {t.calEventRegDesc}
-      </p>
-      <div class="mt-3.5 grid gap-2 sm:grid-cols-2">
-        <a
-          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Poxta%20Trail%20-%20Izen-emate%20amaiera&dates=20261206T180000/20261206T190000&ctz=Europe/Madrid&location=Herrikrosa.eus&details=Azken%20ordua%20Herrikrosan%20izena%20emateko%20(15%E2%82%AC)%3A%20https%3A%2F%2Fwww.herrikrosa.eus%2FRealizarInscripcion.asp%3Fcarrera%3D956"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-lg border border-parchment/30 bg-ink-deep px-3 py-2 text-center text-xs font-bold text-paper hover:border-parchment"
-        >
-          <span data-i18n="calGoogle">{t.calGoogle}</span>
-        </a>
-        <button
-          type="button"
-          data-ics-event="reg"
-          class="cursor-pointer rounded-lg border border-parchment/30 bg-parchment px-3 py-2 text-center text-xs font-bold text-ink-deep hover:bg-paper"
-        >
-          <span data-i18n="calIcs">{t.calIcs}</span>
         </button>
       </div>
     </div>
@@ -117,33 +87,21 @@ const t = translations.eu;
     if (e.target === modal) modal.close();
   });
 
-  function downloadIcs(kind: string) {
-    const isRace = kind === 'race';
-    const uid = isRace ? 'poxta-trail-2027-race@poxtatrail.eus' : 'poxta-trail-2026-reg@poxtatrail.eus';
-    const dtStart = isRace ? '20270320T090000' : '20261206T180000';
-    const dtEnd = isRace ? '20270320T123000' : '20261206T190000';
-    const summary = isRace
-      ? 'Poxta Trail 2027 (Urnieta · Besabi - Xoxoka)'
-      : 'Poxta Trail · Azken eguna izena emateko (Herrikrosa)';
-    const location = isRace ? 'Besabi\\, Urnieta (43.221783\\, -1.974204)' : 'Herrikrosa.eus';
-    const desc = isRace
-      ? 'Urnietako mendi lasterketa herrikoia (7.9 km\\, +318m). Herrikrosa: https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956 | Strava #42525936: https://www.strava.com/segments/42525936'
-      : 'Izen-emate amaiera 2026/12/06 23:59:59 (15 EUR): https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
-
+  function downloadRaceIcs() {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'PRODID:-//Poxta Trail Urnieta//EU',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
-      `UID:${uid}`,
+      'UID:poxta-trail-2027-race@poxtatrail.eus',
       `DTSTAMP:20261203T180000Z`,
-      `DTSTART;TZID=Europe/Madrid:${dtStart}`,
-      `DTEND;TZID=Europe/Madrid:${dtEnd}`,
-      `SUMMARY:${summary}`,
-      `LOCATION:${location}`,
-      `DESCRIPTION:${desc}`,
-      'URL:https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956',
+      'DTSTART;TZID=Europe/Madrid:20270320T090000',
+      'DTEND;TZID=Europe/Madrid:20270320T123000',
+      'SUMMARY:Poxta Trail 2027 (Urnieta · Besabi - Xoxoka)',
+      'LOCATION:Besabi\\, Urnieta (43.221783\\, -1.974204)',
+      'DESCRIPTION:Urnietako mendi lasterketa herrikoia (7.9 km\\, +318m). Strava #42525936: https://www.strava.com/segments/42525936',
+      'URL:https://poxtatrail.eus/',
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
@@ -152,17 +110,12 @@ const t = translations.eu;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = isRace ? 'poxta-trail-2027.ics' : 'poxta-trail-izen-ematea.ics';
+    a.download = 'poxta-trail-2027.ics';
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
   }
 
-  document.querySelectorAll('[data-ics-event]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const kind = btn.getAttribute('data-ics-event') || 'race';
-      downloadIcs(kind);
-    });
-  });
+  document.querySelector('[data-ics-event="race"]')?.addEventListener('click', downloadRaceIcs);
 </script>

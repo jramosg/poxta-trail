@@ -4,7 +4,7 @@ export const translations = {
   eu: {
     metaTitle: 'Poxta Trail · Urnietako Mendi Lasterketa Herrikoia · Martxoak 20',
     metaDesc:
-      'Poxta Trail 2027 Urnietan (Gipuzkoa). 7.9 km eta +318 m-ko mendi lasterketa herrikoia Besabitik Xoxokara, Onddi (543 m) eta Muliskotik barrena. Izen-ematea Herrikrosan (15€) eta Strava #42525936 segmentua.',
+      'Poxta Trail 2027 Urnietan (Gipuzkoa). 7.9 km eta +318 m-ko mendi lasterketa herrikoia Besabitik Xoxokara, Onddi (543 m) eta Muliskotik barrena. Dortsalak agortuta. Strava #42525936 segmentua.',
     skipToContent: 'Joan eduki nagusira',
     navRoute: 'Ibilbidea',
     navStrava: 'Strava Pikea',
@@ -13,26 +13,25 @@ export const translations = {
     navAccess: 'Nola Iritsi',
     navRules: 'Araudia',
     navCalendar: 'Egutegia',
-    navRegister: 'Izena Eman · 15€',
+    registrationSoldOut: 'Dortsalak agortuta',
 
-    heroGeo: 'URNIETA, GIPUZKOA · 43°13\'18"N 1°58\'27"W · POXTA ZAHAR',
-    heroEdition: '1. Edizioa · Lasterketa Herrikoia',
-    heroH1Top: 'URNIETAKO',
-    heroH1Main: 'MENDI LASTERKETA',
     heroSubtitle:
       'Besabitik Xoxokara, Onddiko gailurretik eta Muliskoko harri zaharretatik barrena.',
-    heroDateLabel: 'DATA OFIZIALA',
     heroDateValue: '2027ko Martxoak 20 · Larunbata',
     heroCountdownTitle: 'LASTERKETARAKO ATZERAKO KONTAKETA',
     heroDays: 'EGUN',
     heroHours: 'ORDU',
     heroMins: 'MIN',
     heroSecs: 'SEG',
-    heroRegOpen: 'Izen-ematea zabalik (11/16 – 12/06)',
-    heroRegClosed: 'Izen-emate epea: 2026/11/16 – 2026/12/06',
-    heroCtaPrimary: 'Izena eman Herrikrosan',
     heroCtaCalendar: 'Gehitu Egutegira',
     heroCtaRoute: 'Ikusi Ibilbidea',
+    raceSummary: {
+      title: 'Lasterketaren laburpena',
+      distance: 'Distantzia',
+      elevationGain: 'Desnibel positiboa',
+      highestPoint: 'Kota maximoa',
+      capacity: 'Dortsal kopurua',
+    },
     heroPreview: {
       title: 'Probatu azaleko argazkiak',
       hint: 'Aldatu leihoaren zabalera bi formatuak ikusteko.',
@@ -41,11 +40,6 @@ export const translations = {
       topography: 'Hondo topografikoa',
       close: 'Itxi aurrebista',
     },
-    statDistLabel: 'DISTANTZIA',
-    statGainLabel: 'DESNIBEL +',
-    statPeakLabel: 'KOTA MAX',
-    statQuotaLabel: 'KUPOA',
-    statPriceLabel: 'PREZIOA',
 
     tapeItems: [
       'POXTA TRAIL',
@@ -53,7 +47,6 @@ export const translations = {
       'MARTXOAK 20',
       'BESABI → ONDDI 543M → MULISKO → XOXOKA',
       '7.9 KM · +318 M',
-      'STRAVA #42525936',
       '350 DORTSAL · 15€',
     ],
 
@@ -147,7 +140,7 @@ export const translations = {
       organizer: { label: 'Antolatzailea', value: 'Poxta Zahar' },
       distance: { label: 'Distantzia', value: '7.9 km (8 km ofiziala)' },
       regStart: { label: 'Izen-emate hasiera', value: '2026/11/16 · 12:00:00' },
-      regEnd: { label: 'Izen-emate amaiera', value: '2026/12/06 · 23:59:59' },
+      regEnd: { label: 'Aurreikusitako izen-emate amaiera', value: '2026/12/06 · 23:59:59' },
       price: { label: 'Prezioa / Txartela', value: '15 € / 15 €' },
       quota: { label: 'Kupoa', value: '350 dortsal (Iaz: 0)' },
       minAge: { label: 'Gutxieneko adina', value: '11 urte' },
@@ -160,7 +153,6 @@ export const translations = {
     calBoxDesc:
       'Deskargatu .ics fitxategia Apple/iOS/Outlook egutegirako edo gehitu zuzenean Google Calendar-era GPX eta Besabiko koordenatuekin.',
     calRaceBtn: 'Martxoak 20 · Lasterketa Eguna',
-    calRegBtn: 'Abenduak 6 · Izen-emate Azken Eguna',
 
     gearKicker: '04 · EKIPAMENDUA ETA IDENTITATEA',
     gearTitle: 'LURRA, EGURRA ETA TINTA: POXTA ESTILOA',
@@ -248,21 +240,18 @@ export const translations = {
     footerContact: 'Kontaktua',
 
     calModalTitle: 'Gehitu Egutegira',
-    calModalSubtitle: 'Aukeratu ekitaldia eta zure egutegi aplikazioa:',
+    calModalSubtitle: 'Aukeratu zure egutegi aplikazioa.',
     calEventRaceTitle: 'Poxta Trail 2027 (Lasterketa Eguna)',
     calEventRaceDesc: '2027ko Martxoak 20 · Besabi → Onddi → Mulisko → Xoxoka (7.9 km)',
-    calEventRegTitle: 'Poxta Trail · Izen-emate Azken Eguna',
-    calEventRegDesc: '2026ko Abenduak 6 (23:59) · Herrikrosa.eus (15€)',
     calGoogle: 'Google Calendar',
     calOutlook: 'Outlook Web',
-    calIcs: 'Deskargatu .ics (Apple / iOS / Android)',
     calClose: 'Itxi',
   },
 
   es: {
     metaTitle: 'Poxta Trail · Carrera Popular de Montaña en Urnieta · 20 de Marzo',
     metaDesc:
-      'Poxta Trail 2027 en Urnieta (Gipuzkoa). 7.9 km y +318 m de trail popular de Besabi a Xoxoka pasando por Onddi (543 m) y Mulisko. Inscripción en Herrikrosa (15€) y segmento Strava #42525936.',
+      'Poxta Trail 2027 en Urnieta (Gipuzkoa). 7.9 km y +318 m de trail popular de Besabi a Xoxoka pasando por Onddi (543 m) y Mulisko. Inscripciones agotadas. Segmento Strava #42525936.',
     skipToContent: 'Ir al contenido principal',
     navRoute: 'Recorrido',
     navStrava: 'Reto Strava',
@@ -271,15 +260,10 @@ export const translations = {
     navAccess: 'Cómo Llegar',
     navRules: 'Reglamento',
     navCalendar: 'Calendario',
-    navRegister: 'Inscribirse · 15€',
+    registrationSoldOut: 'Inscripciones agotadas',
 
-    heroGeo: 'URNIETA, GIPUZKOA · 43°13\'18"N 1°58\'27"W · POXTA ZAHAR',
-    heroEdition: '1ª Edición · Carrera Popular de Montaña',
-    heroH1Top: 'URNIETA · TRAIL',
-    heroH1Main: 'CARRERA POPULAR',
     heroSubtitle:
       'De Besabi a Xoxoka, coronando las faldas del Onddi y los crómlech de Mulisko Gaina.',
-    heroDateLabel: 'FECHA OFICIAL',
     heroDateValue: 'Sábado, 20 de marzo de 2027',
     heroCountdownTitle: 'CUENTA ATRÁS PARA LA SALIDA',
     heroPreview: {
@@ -294,16 +278,15 @@ export const translations = {
     heroHours: 'HORAS',
     heroMins: 'MIN',
     heroSecs: 'SEG',
-    heroRegOpen: 'Inscripciones abiertas (16/11 – 06/12)',
-    heroRegClosed: 'Plazo de inscripción: 16/11/2026 – 06/12/2026',
-    heroCtaPrimary: 'Inscribirse en Herrikrosa',
     heroCtaCalendar: 'Añadir al Calendario',
     heroCtaRoute: 'Ver Recorrido',
-    statDistLabel: 'DISTANCIA',
-    statGainLabel: 'DESNIVEL +',
-    statPeakLabel: 'COTA MÁX',
-    statQuotaLabel: 'CUPO',
-    statPriceLabel: 'PRECIO',
+    raceSummary: {
+      title: 'Resumen de la carrera',
+      distance: 'Distancia total',
+      elevationGain: 'Desnivel positivo',
+      highestPoint: 'Cota máxima',
+      capacity: 'Dorsales',
+    },
 
     tapeItems: [
       'POXTA TRAIL',
@@ -311,7 +294,6 @@ export const translations = {
       '20 DE MARZO',
       'BESABI → ONDDI 543M → MULISKO → XOXOKA',
       '7.9 KM · +318 M',
-      'STRAVA #42525936',
       '350 DORSALES · 15€',
     ],
 
@@ -405,7 +387,7 @@ export const translations = {
       organizer: { label: 'Organizador', value: 'Sociedad Poxta Zahar' },
       distance: { label: 'Distancia', value: '7.9 km (8 km nominal)' },
       regStart: { label: 'Apertura inscripción', value: '16/11/2026 · 12:00:00' },
-      regEnd: { label: 'Cierre inscripción', value: '06/12/2026 · 23:59:59' },
+      regEnd: { label: 'Cierre previsto de inscripción', value: '06/12/2026 · 23:59:59' },
       price: { label: 'Precio / Con tarjeta', value: '15 € / 15 €' },
       quota: { label: 'Cupo máximo', value: '350 dorsales (Año ant.: 0)' },
       minAge: { label: 'Edad mínima', value: '11 años' },
@@ -418,7 +400,6 @@ export const translations = {
     calBoxDesc:
       'Descarga el archivo .ics para Apple/iOS/Outlook o añádelo directo a Google Calendar con las coordenadas de salida y enlace al GPX.',
     calRaceBtn: '20 Marzo 2027 · Día de Carrera',
-    calRegBtn: '6 Diciembre 2026 · Fin Inscripción',
 
     gearKicker: '04 · EQUIPAMIENTO E IDENTIDAD',
     gearTitle: 'TIERRA, MADERA Y TINTA: ESTILO POXTA',
@@ -506,14 +487,11 @@ export const translations = {
     footerContact: 'Contacto',
 
     calModalTitle: 'Añadir al Calendario',
-    calModalSubtitle: 'Elige el evento y tu aplicación de calendario:',
+    calModalSubtitle: 'Elige tu aplicación de calendario.',
     calEventRaceTitle: 'Poxta Trail 2027 (Día de Carrera)',
     calEventRaceDesc: '20 Marzo 2027 · Besabi → Onddi → Mulisko → Xoxoka (7.9 km)',
-    calEventRegTitle: 'Poxta Trail · Cierre de Inscripciones',
-    calEventRegDesc: '6 Diciembre 2026 (23:59) · Herrikrosa.eus (15€)',
     calGoogle: 'Google Calendar',
     calOutlook: 'Outlook Web',
-    calIcs: 'Descargar .ics (Apple / iOS / Android)',
     calClose: 'Cerrar',
   },
 } as const;
