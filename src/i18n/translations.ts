@@ -180,30 +180,32 @@ export const translations = {
         body: 'Parte-hartzaile guztiek dortsala bularrean ondo ikusteko moduan eraman beharko dute. Ibilbidea soilik behar bezala izena eman duten korrikalariek egin ahal izango dute. Izen-ematea ezinbestekoa izango da parte-hartzaile ofizialtzat hartzeko. Izena eman ez dutenek ez dute antolakuntzaren zerbitzuen laguntzarik jasoko. Helmuga zeharkatu ondoren, debekatuta dago dortsalarekin zirkuitura itzultzea. Hala egiten duen korrikalaria deskalifikatua izango da eta ez da sailkapenean agertuko. Denborak Herrikrosa.eus-ek kudeatutako kontrol informatikoaren bidez erregistratuko dira.',
       },
       {
-        title: '4. Artikulua · Derrigorrezkoa II (Segurtasuna)',
+        title: 'Derrigorrezkoa II (Segurtasuna)',
         body: 'Antolatzaileek probaren segurtasuna eta araudia betetzen dela ziurtatzeko, udaltzainen, boluntarioen eta sanitarioen laguntza izango du.',
       },
       {
-        title: '5. Artikulua · Neurriak eta Erantzukizuna',
+        title: 'Neurriak eta Erantzukizuna',
         body: 'Antolakuntza ez da norberak bere buruari edota beste partehartzaile bati eragindako kalteen arduradun, ezta beste pertsona batek eragindako kalteen arduradun ere. Lasterketan parte hartzen duten korrikalariek proba honetako araudia onartzen dute.',
       },
       {
-        title: '6. Artikulua · Baldintza Bereziak (Asegurua)',
+        title: 'Baldintza Bereziak (Asegurua)',
         body: 'Antolatzaileak lesioen arduradun dira eta horretarako istripu kolektiboen aseguru poliza du.',
       },
       {
-        title:
-          '7. Artikulua · Gomendioak eta Datu Babesa (3/2018 Lege Organikoa)',
+        title: 'Gomendioak eta Datu Babesa (3/2018 Lege Organikoa)',
         body: 'Antolatzaileek saihestu egiten du froga honetan parte hartzeagatik, partehartzaileari, beste pertsonei eta are hirugarren pertsonek parte hartzaileari egin diezazkioten kalte, galera edo lesioengatik erantzukizun oro. Parte hartzen duten guztiek araudi hau onartzen dute eta bere oniritzia ematen dute Poxta Zahar bere kabuz edo hirugarren entitateen bidez, beraien datu pertsonalak, argazkiak, bideoak eta abar erabil ditzan, kirol, promozio zein komertzial helburuetarako. Abenduaren 5eko 3/2018 Lege Organikoaren arabera, partehartzaileak artxibo hauetara sartzeko eskubidea du hauen edukia zuzendu edo deusezteko helburuarekin. Ekintza hau aurrera eramateko idatziz eskatu beharko dio Poxta Zahar elkarteari.',
       },
       {
-        title: '8. Artikulua · Iruzurrezko Parte-hartzea eta Animaliak',
+        title: 'Iruzurrezko Parte-hartzea eta Animaliak',
         body: 'Lasterkari batek dortsalik gabeko proban parte hartzen badu, edo beste pertsona baten dortsalarekin parte hartzen badu haren identitatea ordeztuz, antolakuntzak zigortu egingo ditu bai bera bai dortsalaren titularra, eta ez du parte hartuko ondorengo edizioetan, eta proba deskalifikatu egingo du. Ez dago animaliekin parte hartzerik (nahitaez behar dutenak izan ezik, kasu horietako bakoitza antolakuntzak aztertuko duelakoan).',
       },
       {
-        title:
-          '9. Artikulua · Parte-hartzaileen Kopurua (350) eta Kontrol Itxiera',
+        title: 'Parte-hartzaileen Kopurua (350) eta Kontrol Itxiera',
         body: 'Gehienez 350 parte-hartzaile. Helmugako kontrola 01:00etan itxiko da, irteera eman eta gero. Proba egiteko denbora gehiago behar duena kontroletik kanpo sartuko da.',
+      },
+      {
+        title: 'Sari-banaketa',
+        body: 'Sari banaketa helmuga bertan egingo da azken lasterkaria iritsi bezain pronto (15 minutu beranduago).',
       },
     ],
 
@@ -408,28 +410,32 @@ export const translations = {
         body: 'Todos los participantes deberán llevar el dorsal bien visible en el pecho. Solo podrán realizar el recorrido los corredores debidamente inscritos, siendo imprescindible para ser considerado participante oficial; quienes no estén inscritos no recibirán asistencia de la organización. Tras cruzar la meta está prohibido volver al circuito con el dorsal (motivo de descalificación). Los tiempos se registrarán mediante el control informático gestionado por Herrikrosa.eus.',
       },
       {
-        title: 'Artículo 4 · Obligatorio II (Seguridad)',
+        title: 'Obligatorio II (Seguridad)',
         body: 'Para garantizar la seguridad de la prueba y el cumplimiento del reglamento, la organización contará con el apoyo de la policía municipal, voluntarios y personal sanitario.',
       },
       {
-        title: 'Artículo 5 · Medidas y Responsabilidad',
+        title: 'Medidas y Responsabilidad',
         body: 'La organización no se hace responsable de los daños que el corredor se ocasione a sí mismo o a otro participante, ni de los causados por terceras personas. Al participar se acepta íntegramente este reglamento.',
       },
       {
-        title: 'Artículo 6 · Condiciones Especiales (Seguro)',
+        title: 'Condiciones Especiales (Seguro)',
         body: 'Los organizadores asumen la cobertura de lesiones mediante una póliza de seguro de accidentes colectivos.',
       },
       {
-        title: 'Artículo 7 · Recomendaciones y Protección de Datos (LO 3/2018)',
+        title: 'Recomendaciones y Protección de Datos (LO 3/2018)',
         body: 'La organización declina toda responsabilidad por daños, pérdidas o lesiones derivados de la participación. Los participantes autorizan a Poxta Zahar al uso de datos personales, fotografías y vídeos con fines deportivos, promocionales o comerciales. Conforme a la Ley Orgánica 3/2018, de 5 de diciembre, pueden ejercer sus derechos de acceso, rectificación o supresión por escrito ante Poxta Zahar.',
       },
       {
-        title: 'Artículo 8 · Participación Fraudulenta y Animales',
+        title: 'Participación Fraudulenta y Animales',
         body: 'Correr sin dorsal o suplantando la identidad de otra persona conlleva sanción para ambos corredores, descalificación y prohibición de participar en futuras ediciones. No está permitida la participación con animales (salvo casos de necesidad obligatoria valorados por la organización).',
       },
       {
-        title: 'Artículo 9 · Cupo (350) y Cierre de Control',
+        title: 'Cupo (350) y Cierre de Control',
         body: 'Máximo 350 participantes. El control de meta se cerrará 01:00 hora después de darse la salida; quien emplee más tiempo entrará fuera de control.',
+      },
+      {
+        title: 'Entrega de Premios',
+        body: 'La entrega de premios se realizará en la misma línea de meta 15 minutos después de la llegada del último corredor.',
       },
     ],
 
