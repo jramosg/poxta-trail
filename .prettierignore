@@ -1,0 +1,13 @@
+dist
+.astro
+.pnpm-store
+node_modules
+public
+resources
+pnpm-lock.yaml
+src/data/track.json
+deploy/*.inc
+deploy/*.conf
+deploy/*.example
+deploy/Caddyfile
+Dockerfile

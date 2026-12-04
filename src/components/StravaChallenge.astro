@@ -11,7 +11,11 @@ const { distanceKm, elevationGainM, maxElevationM } = trackData.stats;
 const distance = distanceKm.toLocaleString('es-ES');
 ---
 
-<section id="strava" aria-labelledby="strava-title" class="scroll-mt-16 bg-ink-deep py-16 text-paper sm:py-24">
+<section
+  id="strava"
+  aria-labelledby="strava-title"
+  class="scroll-mt-16 bg-ink-deep py-16 text-paper sm:py-24"
+>
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
     <h2
       id="strava-title"
@@ -25,13 +29,20 @@ const distance = distanceKm.toLocaleString('es-ES');
       <article class="flex flex-col overflow-hidden rounded-2xl border border-parchment/25 bg-ink-slate">
         <div class="p-5 sm:p-8">
           <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 font-mono text-xs font-bold tracking-wider uppercase">
-            <span class="text-[#ffab85]" data-i18n="stravaSegmentLabel">{t.stravaSegmentLabel}</span>
-            <span class="text-parchment">{distance} km · +{elevationGainM} m</span>
+            <span class="text-[#ffab85]" data-i18n="stravaSegmentLabel">
+              {t.stravaSegmentLabel}
+            </span>
+            <span class="text-parchment">
+              {distance} km · +{elevationGainM} m
+            </span>
           </div>
           <h3 class="mt-3 font-display text-4xl leading-none font-black uppercase sm:text-5xl">
             Besabi <span class="text-[#ffab85]">→</span> Xoxoka
           </h3>
-          <p class="mt-3 max-w-md text-sm leading-relaxed text-parchment sm:text-base" data-i18n="stravaSegmentDesc">
+          <p
+            class="mt-3 max-w-md text-sm leading-relaxed text-parchment sm:text-base"
+            data-i18n="stravaSegmentDesc"
+          >
             {t.stravaSegmentDesc}
           </p>
         </div>
@@ -43,11 +54,26 @@ const distance = distanceKm.toLocaleString('es-ES');
             class="block h-20 w-full sm:h-28"
             aria-hidden="true"
           >
-            <path d="M0 65H1000 M0 130H1000 M0 195H1000" stroke="currentColor"
-              stroke-opacity=".14" stroke-dasharray="4 5" vector-effect="non-scaling-stroke" />
-            <path d={trackData.svg.eleArea} fill="var(--color-strava)" fill-opacity=".16" />
-            <path d={trackData.svg.eleLine} stroke="var(--color-strava)" stroke-width="2"
-              stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke" />
+            <path
+              d="M0 65H1000 M0 130H1000 M0 195H1000"
+              stroke="currentColor"
+              stroke-opacity=".14"
+              stroke-dasharray="4 5"
+              vector-effect="non-scaling-stroke"
+            />
+            <path
+              d={trackData.svg.eleArea}
+              fill="var(--color-strava)"
+              fill-opacity=".16"
+            />
+            <path
+              d={trackData.svg.eleLine}
+              stroke="var(--color-strava)"
+              stroke-width="2"
+              stroke-linejoin="round"
+              fill="none"
+              vector-effect="non-scaling-stroke"
+            />
           </svg>
           <figcaption class="flex justify-between gap-2 font-mono text-xs font-bold text-parchment">
             <span>Besabi</span>
@@ -79,13 +105,19 @@ const distance = distanceKm.toLocaleString('es-ES');
 
       <article class="flex flex-col overflow-hidden rounded-2xl bg-parchment text-ink-deep">
         <div class="p-5 sm:p-8">
-          <span class="font-mono text-xs font-bold tracking-wider text-clay-dark uppercase" data-i18n="stravaClubLabel">
+          <span
+            class="font-mono text-xs font-bold tracking-wider text-clay-dark uppercase"
+            data-i18n="stravaClubLabel"
+          >
             {t.stravaClubLabel}
           </span>
           <h3 class="mt-3 font-display text-4xl leading-none font-black uppercase sm:text-5xl">
             Poxta Trail
           </h3>
-          <p class="mt-3 max-w-xs text-sm leading-relaxed text-ink-slate sm:text-base" data-i18n="stravaClubDesc">
+          <p
+            class="mt-3 max-w-xs text-sm leading-relaxed text-ink-slate sm:text-base"
+            data-i18n="stravaClubDesc"
+          >
             {t.stravaClubDesc}
           </p>
         </div>

@@ -8,13 +8,11 @@ const items = translations.eu.tapeItems;
   aria-hidden="true"
 >
   <div class="tape-track items-center gap-8 font-display text-xl font-black tracking-wider text-ink-deep uppercase sm:text-2xl">
-    {
-      [...items, ...items].map((label, idx) => (
-        <span class="flex items-center gap-8 whitespace-nowrap">
-          <span data-tape-idx={idx % items.length}>{label}</span>
-          <span class="inline-block h-2.5 w-2.5 rotate-45 bg-paper"></span>
-        </span>
-      ))
-    }
+    {[...items, ...items].map((label, idx) => (
+      <span class="flex items-center gap-8 whitespace-nowrap">
+        <span data-tape-idx={idx % items.length}>{label}</span>
+        <span class="inline-block h-2.5 w-2.5 rotate-45 bg-paper"></span>
+      </span>
+    ))}
   </div>
 </div>

@@ -2,7 +2,8 @@ export type Lang = 'eu' | 'es';
 
 export const translations = {
   eu: {
-    metaTitle: 'Poxta Trail · Urnietako Mendi Lasterketa Herrikoia · Martxoak 20',
+    metaTitle:
+      'Poxta Trail · Urnietako Mendi Lasterketa Herrikoia · Martxoak 20',
     metaDesc:
       'Poxta Trail 2027 Urnietan (Gipuzkoa). 7.9 km eta +318 m-ko mendi lasterketa herrikoia Besabitik Xoxokara, Onddi (543 m) eta Muliskotik barrena. Dortsalak agortuta. Strava #42525936 segmentua.',
     skipToContent: 'Joan eduki nagusira',
@@ -107,29 +108,38 @@ export const translations = {
 
     stravaTitle: 'Poxta Trail Stravan',
     stravaSegmentLabel: 'Lasterketako segmentua',
-    stravaSegmentDesc: 'Egin ibilbidea entrenamenduan eta alderatu zure denbora Stravako sailkapenean.',
+    stravaSegmentDesc:
+      'Egin ibilbidea entrenamenduan eta alderatu zure denbora Stravako sailkapenean.',
     stravaLeaderboard: 'Ikusi sailkapena',
     stravaGpx: 'Deskargatu GPX-a',
     stravaClubLabel: 'Strava kluba',
-    stravaClubDesc: 'Partekatu zure entrenamenduak eta jarraitu Poxta Traileko korrikalarien jarduera.',
+    stravaClubDesc:
+      'Partekatu zure entrenamenduak eta jarraitu Poxta Traileko korrikalarien jarduera.',
     stravaJoinClub: 'Sartu klubean',
 
     roadbookKicker: '03 · DORTSAL FITXA OFIZIALA',
     roadbookTitle: 'PROBAREN DATU TEKNIKOAK ETA EGUTEGIA',
-    roadbookRecordBanner: '1. EDIZIOA · LEHEN ERREKORRA ZURE ZAIN DAGO (G. 00:00 / E. 00:00)',
+    roadbookRecordBanner:
+      '1. EDIZIOA · LEHEN ERREKORRA ZURE ZAIN DAGO (G. 00:00 / E. 00:00)',
     roadbookRows: {
       location: { label: 'Lekua', value: 'Urnieta (Besabi → Xoxoka)' },
       organizer: { label: 'Antolatzailea', value: 'Poxta Zahar' },
       distance: { label: 'Distantzia', value: '7.9 km' },
       regStart: { label: 'Izen-emate hasiera', value: '2026/11/16 · 12:00:00' },
-      regEnd: { label: 'Aurreikusitako izen-emate amaiera', value: '2026/12/06 · 23:59:59' },
+      regEnd: {
+        label: 'Aurreikusitako izen-emate amaiera',
+        value: '2026/12/06 · 23:59:59',
+      },
       price: { label: 'Prezioa / Txartela', value: '15 € / 15 €' },
       quota: { label: 'Kupoa', value: '350 dortsal (Iaz: 0)' },
       minAge: { label: 'Gutxieneko adina', value: '11 urte' },
       cutoff: { label: 'Kontrol itxiera', value: '01:00h irteera ondoren' },
       awards: { label: 'Sari-banaketa', value: 'Helmugan, azkenetik +15 min' },
       league: { label: 'Liga / Kopa', value: 'Ez (Herri lasterketa)' },
-      timing: { label: 'Kronometrajea & Kontaktua', value: 'Herrikrosa.eus · poxtatrail@gmail.com' },
+      timing: {
+        label: 'Kronometrajea & Kontaktua',
+        value: 'Herrikrosa.eus · poxtatrail@gmail.com',
+      },
     },
     calBoxTitle: 'GORDE EGUTEGIAN BI KLIKETAN',
     calBoxDesc:
@@ -144,9 +154,11 @@ export const translations = {
     accessTipBody:
       'Besabiko aparkalekua mugatua da. Gomendioa: autoa partekatu edo Xoxoka inguruan utzi, eta GI-3721 errepidetik Besabira oinez/trotean berotzen igo (~15 min). Helmugatik autoetara segituan egongo zara!',
     accessStartLabel: 'IRTEERA · BESABI',
-    accessStartAddr: 'Besabi aparkalekua, Urnieta · 43.221783, -1.974204 (296 m)',
+    accessStartAddr:
+      'Besabi aparkalekua, Urnieta · 43.221783, -1.974204 (296 m)',
     accessFinishLabel: 'HELMUGA · XOXOKA',
-    accessFinishAddr: 'Xoxoka auzoa (GI-3721), Urnieta · 43.227239, -1.985654 (236 m)',
+    accessFinishAddr:
+      'Xoxoka auzoa (GI-3721), Urnieta · 43.227239, -1.985654 (236 m)',
     accessCopyGps: 'Kopiatu GPS',
     accessCopied: 'Kopiatuta!',
     accessByCar: 'Autoz (A-15 / GI-131)',
@@ -180,7 +192,8 @@ export const translations = {
         body: 'Antolatzaileak lesioen arduradun dira eta horretarako istripu kolektiboen aseguru poliza du.',
       },
       {
-        title: '7. Artikulua · Gomendioak eta Datu Babesa (3/2018 Lege Organikoa)',
+        title:
+          '7. Artikulua · Gomendioak eta Datu Babesa (3/2018 Lege Organikoa)',
         body: 'Antolatzaileek saihestu egiten du froga honetan parte hartzeagatik, partehartzaileari, beste pertsonei eta are hirugarren pertsonek parte hartzaileari egin diezazkioten kalte, galera edo lesioengatik erantzukizun oro. Parte hartzen duten guztiek araudi hau onartzen dute eta bere oniritzia ematen dute Poxta Zahar bere kabuz edo hirugarren entitateen bidez, beraien datu pertsonalak, argazkiak, bideoak eta abar erabil ditzan, kirol, promozio zein komertzial helburuetarako. Abenduaren 5eko 3/2018 Lege Organikoaren arabera, partehartzaileak artxibo hauetara sartzeko eskubidea du hauen edukia zuzendu edo deusezteko helburuarekin. Ekintza hau aurrera eramateko idatziz eskatu beharko dio Poxta Zahar elkarteari.',
       },
       {
@@ -188,7 +201,8 @@ export const translations = {
         body: 'Lasterkari batek dortsalik gabeko proban parte hartzen badu, edo beste pertsona baten dortsalarekin parte hartzen badu haren identitatea ordeztuz, antolakuntzak zigortu egingo ditu bai bera bai dortsalaren titularra, eta ez du parte hartuko ondorengo edizioetan, eta proba deskalifikatu egingo du. Ez dago animaliekin parte hartzerik (nahitaez behar dutenak izan ezik, kasu horietako bakoitza antolakuntzak aztertuko duelakoan).',
       },
       {
-        title: '9. Artikulua · Parte-hartzaileen Kopurua (350) eta Kontrol Itxiera',
+        title:
+          '9. Artikulua · Parte-hartzaileen Kopurua (350) eta Kontrol Itxiera',
         body: 'Gehienez 350 parte-hartzaile. Helmugako kontrola 01:00etan itxiko da, irteera eman eta gero. Proba egiteko denbora gehiago behar duena kontroletik kanpo sartuko da.',
       },
       {
@@ -206,14 +220,16 @@ export const translations = {
     calModalTitle: 'Gehitu Egutegira',
     calModalSubtitle: 'Aukeratu zure egutegi aplikazioa.',
     calEventRaceTitle: 'Poxta Trail 2027 (Lasterketa Eguna)',
-    calEventRaceDesc: '2027ko Martxoak 20 · Besabi → Onddi → Mulisko → Xoxoka (7.9 km)',
+    calEventRaceDesc:
+      '2027ko Martxoak 20 · Besabi → Onddi → Mulisko → Xoxoka (7.9 km)',
     calGoogle: 'Google Calendar',
     calOutlook: 'Outlook Web',
     calClose: 'Itxi',
   },
 
   es: {
-    metaTitle: 'Poxta Trail · Carrera Popular de Montaña en Urnieta · 20 de Marzo',
+    metaTitle:
+      'Poxta Trail · Carrera Popular de Montaña en Urnieta · 20 de Marzo',
     metaDesc:
       'Poxta Trail 2027 en Urnieta (Gipuzkoa). 7.9 km y +318 m de trail popular de Besabi a Xoxoka pasando por Onddi (543 m) y Mulisko. Inscripciones agotadas. Segmento Strava #42525936.',
     skipToContent: 'Ir al contenido principal',
@@ -318,29 +334,44 @@ export const translations = {
 
     stravaTitle: 'Poxta Trail en Strava',
     stravaSegmentLabel: 'Segmento de la carrera',
-    stravaSegmentDesc: 'Entrena en el recorrido y compara tu tiempo en la clasificación de Strava.',
+    stravaSegmentDesc:
+      'Entrena en el recorrido y compara tu tiempo en la clasificación de Strava.',
     stravaLeaderboard: 'Ver clasificación',
     stravaGpx: 'Descargar GPX',
     stravaClubLabel: 'Club de Strava',
-    stravaClubDesc: 'Comparte tus entrenamientos y sigue la actividad de quienes corren la Poxta Trail.',
+    stravaClubDesc:
+      'Comparte tus entrenamientos y sigue la actividad de quienes corren la Poxta Trail.',
     stravaJoinClub: 'Únete al club',
 
     roadbookKicker: '03 · FICHA TÉCNICA DEL DORSAL',
     roadbookTitle: 'DATOS OFICIALES Y CALENDARIO',
-    roadbookRecordBanner: '1ª EDICIÓN · EL PRIMER RÉCORD LLEVA TU NOMBRE (M. 00:00 / F. 00:00)',
+    roadbookRecordBanner:
+      '1ª EDICIÓN · EL PRIMER RÉCORD LLEVA TU NOMBRE (M. 00:00 / F. 00:00)',
     roadbookRows: {
       location: { label: 'Lugar', value: 'Urnieta (Besabi → Xoxoka)' },
       organizer: { label: 'Organizador', value: 'Sociedad Poxta Zahar' },
       distance: { label: 'Distancia', value: '7.9 km' },
-      regStart: { label: 'Apertura inscripción', value: '16/11/2026 · 12:00:00' },
-      regEnd: { label: 'Cierre previsto de inscripción', value: '06/12/2026 · 23:59:59' },
+      regStart: {
+        label: 'Apertura inscripción',
+        value: '16/11/2026 · 12:00:00',
+      },
+      regEnd: {
+        label: 'Cierre previsto de inscripción',
+        value: '06/12/2026 · 23:59:59',
+      },
       price: { label: 'Precio / Con tarjeta', value: '15 € / 15 €' },
       quota: { label: 'Cupo máximo', value: '350 dorsales (Año ant.: 0)' },
       minAge: { label: 'Edad mínima', value: '11 años' },
       cutoff: { label: 'Cierre de control', value: '01:00h tras la salida' },
-      awards: { label: 'Entrega de premios', value: 'En meta, +15 min tras último' },
+      awards: {
+        label: 'Entrega de premios',
+        value: 'En meta, +15 min tras último',
+      },
       league: { label: 'Liga / Copa', value: 'No (Prueba popular)' },
-      timing: { label: 'Cronometraje y Contacto', value: 'Herrikrosa.eus · poxtatrail@gmail.com' },
+      timing: {
+        label: 'Cronometraje y Contacto',
+        value: 'Herrikrosa.eus · poxtatrail@gmail.com',
+      },
     },
     calBoxTitle: 'GUÁRDALO EN TU CALENDARIO',
     calBoxDesc:
@@ -355,9 +386,11 @@ export const translations = {
     accessTipBody:
       'El parking de Besabi es limitado. Recomendamos compartir coche o aparcar por la zona de Xoxoka y subir trotando/andando suave hacia Besabi por la GI-3721 (~15 min de calentamiento). ¡Al cruzar la meta estarás junto al coche!',
     accessStartLabel: 'SALIDA · BESABI',
-    accessStartAddr: 'Parking de Besabi, Urnieta · 43.221783, -1.974204 (296 m)',
+    accessStartAddr:
+      'Parking de Besabi, Urnieta · 43.221783, -1.974204 (296 m)',
     accessFinishLabel: 'META · XOXOKA',
-    accessFinishAddr: 'Barrio de Xoxoka (GI-3721), Urnieta · 43.227239, -1.985654 (236 m)',
+    accessFinishAddr:
+      'Barrio de Xoxoka (GI-3721), Urnieta · 43.227239, -1.985654 (236 m)',
     accessCopyGps: 'Copiar GPS',
     accessCopied: '¡Copiado!',
     accessByCar: 'En coche (A-15 / GI-131)',
@@ -417,7 +450,8 @@ export const translations = {
     calModalTitle: 'Añadir al Calendario',
     calModalSubtitle: 'Elige tu aplicación de calendario.',
     calEventRaceTitle: 'Poxta Trail 2027 (Día de Carrera)',
-    calEventRaceDesc: '20 Marzo 2027 · Besabi → Onddi → Mulisko → Xoxoka (7.9 km)',
+    calEventRaceDesc:
+      '20 Marzo 2027 · Besabi → Onddi → Mulisko → Xoxoka (7.9 km)',
     calGoogle: 'Google Calendar',
     calOutlook: 'Outlook Web',
     calClose: 'Cerrar',
