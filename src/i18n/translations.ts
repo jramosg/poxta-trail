@@ -7,6 +7,8 @@ export const translations = {
     metaDesc:
       'Poxta Trail 2027 Urnietan (Gipuzkoa). 7.9 km eta +318 m-ko mendi lasterketa herrikoia Besabitik Xoxokara, Onddi (543 m) eta Muliskotik barrena. Dortsalak agortuta. Strava #42525936 segmentua.',
     skipToContent: 'Joan eduki nagusira',
+    navMenu: 'Menua',
+    navCloseMenu: 'Itxi menua',
     navRoute: 'Ibilbidea',
     navStrava: 'Strava',
     navInfo: 'Fitxa',
@@ -233,6 +235,8 @@ export const translations = {
     metaDesc:
       'Poxta Trail 2027 en Urnieta (Gipuzkoa). 7.9 km y +318 m de trail popular de Besabi a Xoxoka pasando por Onddi (543 m) y Mulisko. Inscripciones agotadas. Segmento Strava #42525936.',
     skipToContent: 'Ir al contenido principal',
+    navMenu: 'Menú',
+    navCloseMenu: 'Cerrar menú',
     navRoute: 'Recorrido',
     navStrava: 'Strava',
     navInfo: 'Ficha',
