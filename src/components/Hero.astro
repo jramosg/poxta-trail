@@ -1,8 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logoOnDark from '../assets/brand/logo-on-dark.webp';
 import { translations } from '../i18n/translations';
-
 const t = translations.eu;
 const regUrl = 'https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
 ---
@@ -70,13 +67,12 @@ const regUrl = 'https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
       <!-- Left Editorial Poster Column -->
       <div class="lg:col-span-7">
         <div class="mb-5 flex flex-wrap items-center gap-4">
-          <Image
-            src={logoOnDark}
+          <img
+            src="/brand/logo-on-dark.webp"
             alt="Poxta Trail Urnieta"
-            width={288}
-            widths={[192, 288, 384, 576, logoOnDark.width]}
-            sizes="(min-width: 768px) 288px, (min-width: 640px) 240px, 192px"
-            priority
+            width="760"
+            height="253"
+            fetchpriority="high"
             class="h-16 w-auto sm:h-20 md:h-24"
           />
         </div>

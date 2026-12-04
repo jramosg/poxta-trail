@@ -12,15 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / 'resources' / 'diseinuak'
 
 PUBLIC = ROOT / 'public'
-ASSETS = ROOT / 'src' / 'assets'
-BRAND_DIR = ASSETS / 'brand'
-SPONSORS_DIR = ASSETS / 'sponsors'
-MEDIA_DIR = ASSETS / 'media'
-OG_IMAGE = PUBLIC / 'media' / 'og-image.jpg'
+BRAND_DIR = PUBLIC / 'brand'
+SPONSORS_DIR = PUBLIC / 'sponsors'
+MEDIA_DIR = PUBLIC / 'media'
 TRACK_DIR = PUBLIC / 'track'
 DATA_DIR = ROOT / 'src' / 'data'
 
-for d in (BRAND_DIR, SPONSORS_DIR, MEDIA_DIR, OG_IMAGE.parent, TRACK_DIR, DATA_DIR):
+for d in (BRAND_DIR, SPONSORS_DIR, MEDIA_DIR, TRACK_DIR, DATA_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 
@@ -292,8 +290,8 @@ def build_media(wikiloc_img_src: Path):
     if h_target > 600:
         og_r = og_r.crop((0, (h_target - 600) // 2, w_target, (h_target + 600) // 2))
     og.paste(og_r, ((1200 - og_r.width) // 2, (630 - og_r.height) // 2))
-    og.save(OG_IMAGE, 'JPEG', quality=86, optimize=True)
-    print(f'OG -> {OG_IMAGE.name} ({OG_IMAGE.stat().st_size // 1024} KB)')
+    og.save(MEDIA_DIR / 'og-image.jpg', 'JPEG', quality=86, optimize=True)
+    print(f'OG -> og-image.jpg ({(MEDIA_DIR / "og-image.jpg").stat().st_size // 1024} KB)')
 
 
 if __name__ == '__main__':

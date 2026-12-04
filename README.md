@@ -29,15 +29,10 @@ pnpm preview
 | Basque and Spanish race information | [`src/i18n/translations.ts`](src/i18n/translations.ts) |
 | Route geometry and elevation data | [`src/data/track.json`](src/data/track.json) |
 | Downloadable track | [`public/track/poxta-trail.gpx`](public/track/poxta-trail.gpx) |
-| Site images, logos, and sponsor artwork | [`src/assets/`](src/assets/) |
+| Site images, logos, and sponsor artwork | [`public/`](public/) |
 
-Astro generates responsive WebP files from the images imported from
-`src/assets/`. The social preview lives at `public/media/og-image.jpg` to
-keep its URL stable.
-
-Keep original design files in `resources/diseinuak/`. To regenerate the
-assets, use Python 3 with Pillow and `cwebp` and pass the source GPX and
-Wikiloc image.
+Keep original design files in `resources/diseinuak/`. To regenerate the web
+assets, use Python 3 with Pillow and pass the source GPX and Wikiloc image.
 
 ```sh
 python3 scripts/prepare-assets.py --gpx path/to/route.gpx --wikiloc-image path/to/map.jpg
@@ -53,8 +48,8 @@ The ruleset also blocks force pushes and deletion. [Branch ruleset](.github/rule
   dependencies for high and critical vulnerabilities, runs `astro check`, and
   builds the static site.
 - **Docker and workflow checks** lints the workflow, builds the Nginx image,
-  checks the homepage, an optimized WebP, the GPX download, and the 404
-  response, and scans the image with Trivy.
+  checks the homepage, GPX download, and 404 response, and scans the image
+  with Trivy.
 
 Dependabot opens weekly pull requests for pnpm dependencies, GitHub Actions,
 and Docker base images. [Dependabot configuration](.github/dependabot.yml)

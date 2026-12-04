@@ -1,8 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logoOnDark from '../assets/brand/logo-on-dark.webp';
 import { translations } from '../i18n/translations';
-
 const t = translations.eu;
 const regUrl = 'https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
 ---
@@ -17,13 +14,13 @@ const regUrl = 'https://www.herrikrosa.eus/RealizarInscripcion.asp?carrera=956';
       class="flex items-center gap-3 rounded-lg py-0.5 focus-visible:outline-none"
       aria-label="Poxta Trail Urnieta"
     >
-      <Image
-        src={logoOnDark}
+      <img
+        src="/brand/logo-on-dark.webp"
         alt="Poxta Trail"
-        height={40}
-        densities={[1, 2]}
-        loading="eager"
+        width="138"
+        height="46"
         class="h-9 w-auto sm:h-10"
+        decoding="async"
       />
       <span class="hidden font-mono text-[11px] font-medium tracking-widest text-parchment/80 uppercase xl:inline-block">
         URNIETA · 20/03/2027

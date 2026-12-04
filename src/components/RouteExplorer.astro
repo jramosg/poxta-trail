@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import wikilocCapture from '../assets/media/wikiloc-capture.webp';
 import trackData from '../data/track.json';
 import { translations } from '../i18n/translations';
 
@@ -141,11 +139,12 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
 
         <!-- Official Wikiloc Photo Mode -->
         <div id="route-wikiloc-photo" class="absolute inset-0 z-20 hidden bg-ink-deep">
-          <Image
-            src={wikilocCapture}
+          <img
+            src="/media/wikiloc-capture.webp"
             alt="Poxta Trail Wikiloc track map & elevation profile"
-            widths={[320, 480, 600, wikilocCapture.width]}
-            sizes="(min-width: 640px) 600px, min(480px, calc(100vw - 36px))"
+            width="817"
+            height="612"
+            loading="lazy"
             class="h-full w-full object-contain bg-[#111923]"
           />
         </div>
