@@ -1,4 +1,7 @@
 ---
+import CalendarIcon from '../assets/lucide/calendar.svg';
+import XIcon from '../assets/lucide/x.svg';
+import ArrowDownIcon from '../assets/lucide/arrow-down.svg';
 import { Image } from 'astro:assets';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
@@ -62,17 +65,7 @@ const links = [
         aria-label="Gehitu egutegira / Añadir al calendario"
         class="hidden cursor-pointer items-center gap-1.5 rounded-lg border border-parchment/30 bg-ink-slate/60 px-3 py-2 text-xs font-bold tracking-wide text-parchment transition-colors hover:border-parchment/60 hover:bg-ink-slate sm:inline-flex"
       >
-        <svg
-          class="h-3.5 w-3.5 shrink-0"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          aria-hidden="true"
-        >
-          <rect x="3" y="4" width="18" height="18" rx="2" />
-          <path d="M16 2v4M8 2v4M3 10h18" />
-        </svg>
+        <CalendarIcon class="size-3.5 shrink-0" aria-hidden="true" />
         <span data-i18n="navCalendar">{t.navCalendar}</span>
       </button>
 
@@ -112,17 +105,7 @@ const links = [
         <span class="sr-only" data-i18n="navCloseMenu">
           {t.navCloseMenu}
         </span>
-        <svg
-          class="size-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="m6 6 12 12M18 6 6 18" />
-        </svg>
+        <XIcon class="size-5" aria-hidden="true" />
       </button>
     </div>
 
@@ -138,12 +121,10 @@ const links = [
               ]}
             >
               <span data-i18n={label}>{t[label]}</span>
-              <span
-                class="font-sans text-lg text-surface-muted"
+              <ArrowDownIcon
+                class="size-5 shrink-0 text-surface-muted"
                 aria-hidden="true"
-              >
-                ↓
-              </span>
+              />
             </a>
           </li>
         ))}

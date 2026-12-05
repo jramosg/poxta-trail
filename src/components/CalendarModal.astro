@@ -1,4 +1,5 @@
 ---
+import XIcon from '../assets/lucide/x.svg';
 import { translations } from '../i18n/translations';
 const t = translations.eu;
 ---
@@ -24,10 +25,12 @@ const t = translations.eu;
     <button
       type="button"
       id="cal-close-x"
-      aria-label={t.calClose}
-      class="cursor-pointer rounded-lg border border-parchment/25 bg-ink-deep/80 px-3 py-1.5 font-mono text-xs font-bold text-parchment hover:bg-clay hover:text-paper"
+      class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg border border-parchment/25 bg-ink-deep/80 text-parchment hover:bg-clay hover:text-paper"
     >
-      ✕
+      <span class="sr-only" data-i18n="calClose">
+        {t.calClose}
+      </span>
+      <XIcon class="size-4" aria-hidden="true" />
     </button>
   </div>
 

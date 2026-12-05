@@ -133,6 +133,14 @@ const jsonLd = {
           }
         });
 
+        document
+          .querySelectorAll<HTMLAnchorElement>('[data-i18n-href]')
+          .forEach((link) => {
+            const key = link.dataset.i18nHref;
+            const href = key && resolvePath(t, key);
+            if (typeof href === 'string') link.href = href;
+          });
+
         if (Array.isArray(t.tapeItems)) {
           document.querySelectorAll('[data-tape-idx]').forEach((el) => {
             const idx = Number(el.getAttribute('data-tape-idx'));

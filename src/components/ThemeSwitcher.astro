@@ -1,4 +1,7 @@
 ---
+import LaptopIcon from '../assets/lucide/laptop.svg';
+import SunIcon from '../assets/lucide/sun.svg';
+import MoonIcon from '../assets/lucide/moon.svg';
 import { translations } from '../i18n/translations';
 import { themeChoices } from '../theme/preference';
 
@@ -8,6 +11,7 @@ interface Props {
 
 const { id } = Astro.props;
 const t = translations.eu.theme;
+const icons = { system: LaptopIcon, light: SunIcon, dark: MoonIcon };
 ---
 
 <poxta-theme-switcher role="group" aria-labelledby={id}>
@@ -15,37 +19,21 @@ const t = translations.eu.theme;
     {t.label}
   </span>
   <span class="thumb" aria-hidden="true"></span>
-  {themeChoices.map((choice) => (
-    <button
-      type="button"
-      data-theme-choice={choice}
-      aria-pressed={choice === 'system' ? 'true' : 'false'}
-    >
-      <span class="sr-only" data-i18n={`theme.${choice}`}>
-        {t[choice]}
-      </span>
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+  {themeChoices.map((choice) => {
+    const Icon = icons[choice];
+    return (
+      <button
+        type="button"
+        data-theme-choice={choice}
+        aria-pressed={choice === 'system' ? 'true' : 'false'}
       >
-        {choice === 'system' && <path d="M4 5h16v11H4zM2 19h20" />}
-        {choice === 'light' && (
-          <>
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-          </>
-        )}
-        {choice === 'dark' && (
-          <path d="M20.5 14.4A8.8 8.8 0 0 1 9.6 3.5a8.8 8.8 0 1 0 10.9 10.9Z" />
-        )}
-      </svg>
-    </button>
-  ))}
+        <span class="sr-only" data-i18n={`theme.${choice}`}>
+          {t[choice]}
+        </span>
+        <Icon class="size-4.5" aria-hidden="true" />
+      </button>
+    );
+  })}
 </poxta-theme-switcher>
 
 <script>
@@ -182,11 +170,6 @@ const t = translations.eu.theme;
   button:hover,
   button[aria-pressed='true'] {
     color: light-dark(#162334, #f9efe4);
-  }
-
-  svg {
-    width: 18px;
-    height: 18px;
   }
 
   :global(::view-transition-group(theme-switcher)),

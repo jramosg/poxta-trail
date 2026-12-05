@@ -1,4 +1,5 @@
 ---
+import ArrowRightIcon from '../assets/lucide/arrow-right.svg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -18,7 +19,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       href="/"
       class="mt-6 rounded-xl bg-clay px-6 py-3 font-display text-2xl font-extrabold text-paper uppercase hover:bg-clay-dark"
     >
-      Itzuli Besabira →
+      Itzuli Besabira{' '}
+      <ArrowRightIcon
+        class="inline-block size-5 align-middle"
+        aria-hidden="true"
+      />
     </a>
   </main>
 </BaseLayout>
