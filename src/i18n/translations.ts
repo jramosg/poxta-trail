@@ -80,6 +80,17 @@ export const translations = {
     routeStatsTypeLabel: 'Mota',
     routeStatsTypeVal: 'Ibilbide bakarra (One Way)',
     routeStatsLossLabel: 'Desnibel -',
+    routeShowOnMap: 'Ikusi mapan',
+    onddiPhotos: {
+      adarra: {
+        caption: 'Adarra mendia',
+        alt: 'Adarrako gailur harritsua, pinudia eta belardia aurrean.',
+      },
+      donostia: {
+        caption: 'Donostia eta Santa Klara',
+        alt: 'Kanpaidun mendiko buzoia, Donostia, Santa Klara uhartea eta itsasoa atzean.',
+      },
+    },
 
     waypoints: {
       besabi: {
@@ -315,6 +326,17 @@ export const translations = {
     routeStatsTypeLabel: 'Formato',
     routeStatsTypeVal: 'Lineal (One Way)',
     routeStatsLossLabel: 'Desnivel -',
+    routeShowOnMap: 'Ver en el mapa',
+    onddiPhotos: {
+      adarra: {
+        caption: 'Monte Adarra',
+        alt: 'La cima rocosa de Adarra sobre un pinar y un prado verde.',
+      },
+      donostia: {
+        caption: 'Donostia y Santa Clara',
+        alt: 'Buzón de montaña con campana, con Donostia, la isla de Santa Clara y el mar al fondo.',
+      },
+    },
 
     waypoints: {
       besabi: {
