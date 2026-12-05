@@ -1,4 +1,6 @@
 ---
+import ArrowDownIcon from '../assets/lucide/arrow-down.svg';
+import ArrowUpRightIcon from '../assets/lucide/arrow-up-right.svg';
 import { Image } from 'astro:assets';
 import clubLogo from '../assets/brand/logo-ink.webp';
 import trackData from '../data/track.json';
@@ -90,7 +92,7 @@ const distance = distanceKm.toLocaleString('es-ES');
             class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-strava px-4 py-2 text-sm font-bold text-[#0b131e] transition-colors hover:bg-[#ffab85] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
           >
             <span data-i18n="stravaLeaderboard">{t.stravaLeaderboard}</span>
-            <span aria-hidden="true">↗</span>
+            <ArrowUpRightIcon class="size-4 shrink-0" aria-hidden="true" />
           </a>
           <a
             href="/track/poxta-trail.gpx"
@@ -98,7 +100,7 @@ const distance = distanceKm.toLocaleString('es-ES');
             class="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-parchment underline decoration-parchment/40 underline-offset-4 hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
           >
             <span data-i18n="stravaGpx">{t.stravaGpx}</span>
-            <span aria-hidden="true">↓</span>
+            <ArrowDownIcon class="size-4 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </article>
@@ -140,7 +142,7 @@ const distance = distanceKm.toLocaleString('es-ES');
             class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-ink-deep px-4 py-2 text-sm font-bold text-paper transition-colors hover:bg-ink-slate focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-deep"
           >
             <span data-i18n="stravaJoinClub">{t.stravaJoinClub}</span>
-            <span aria-hidden="true">↗</span>
+            <ArrowUpRightIcon class="size-4 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </article>

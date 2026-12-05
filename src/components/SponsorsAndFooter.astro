@@ -1,4 +1,5 @@
 ---
+import ArrowUpRightIcon from '../assets/lucide/arrow-up-right.svg';
 import { Image } from 'astro:assets';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import logoOnTerracotta from '../assets/brand/logo-on-terracotta.webp';
@@ -129,7 +130,11 @@ const wikilocUrl =
           rel="noopener noreferrer"
           class="hover:text-paper"
         >
-          Instagram @poxtatrail ↗
+          Instagram @poxtatrail{' '}
+          <ArrowUpRightIcon
+            class="inline-block size-3 align-text-bottom"
+            aria-hidden="true"
+          />
         </a>
         <a
           href="https://www.strava.com/clubs/poxta-trail"
@@ -137,7 +142,11 @@ const wikilocUrl =
           rel="noopener noreferrer"
           class="hover:text-paper"
         >
-          Strava · Poxta Trail ↗
+          Strava · Poxta Trail{' '}
+          <ArrowUpRightIcon
+            class="inline-block size-3 align-text-bottom"
+            aria-hidden="true"
+          />
         </a>
         <a
           href={wikilocUrl}
@@ -145,7 +154,11 @@ const wikilocUrl =
           rel="noopener noreferrer"
           class="hover:text-paper"
         >
-          Wikiloc ↗
+          Wikiloc{' '}
+          <ArrowUpRightIcon
+            class="inline-block size-3 align-text-bottom"
+            aria-hidden="true"
+          />
         </a>
       </div>
       <ThemeSwitcher id="footer-theme-label" />

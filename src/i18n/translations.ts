@@ -172,16 +172,18 @@ export const translations = {
     accessCopied: 'Kopiatuta!',
     accessByCar: 'Autoz (A-15 / GI-131)',
     accessByCarDesc:
-      'Hartu Urnietako irteera, gurutzatu San Juan Plaza aldea eta jarraitu GI-3721 errepidetik Xoxoka eta Besabi norabidean (10 min herrigunetik).',
-    accessByTrain: 'Trenez (Renfe Aldiriak C1)',
+      'Hartu Urnietako irteera eta jarraitu GI-3721 errepidetik Xoxoka eta Besabi norabidean (10 min herrigunetik).',
+    accessByTrain: 'Trenez (Renfe)',
     accessByTrainDesc:
-      'Donostia–Tolosa lineako Urnietako geltokia herrigunean dago. Handik auto partekatuan edo mendiko martxan igo zaitezke Xoxoka/Besabira.',
+      'Donostia–Tolosa lineako Urnietako geltokia herrigunean dago. Handik auto partekatuan igo zaitezke. Geltokitik, berotzeko, oinez edo korrika joan zaitezke: Xoxokara, 2,8 km; Besabira, 4 km.',
     accessMapLegend: 'Urnieta → GI-3721 → Xoxoka (1.25 km) → Besabi',
 
     rulesKicker: '05 · ARAUDI OFIZIALA (HERRIKROSA.EUS)',
     rulesTitle: 'LASTERKETAREN ARAUDIA ETA SEGURTASUNA',
     rulesLead:
       'Herrikrosa.eus plataforman argitaratutako araudi ofiziala. Parte hartzeak artikulu guztien onarpena dakar.',
+    rulesSourceUrl:
+      'https://www.herrikrosa.eus/Euskera/informacion_poxta_trail_e.asp',
     rulesSourceLink: 'Ikusi fitxa ofiziala Herrikrosan',
     rulesList: [
       {
@@ -411,16 +413,18 @@ export const translations = {
     accessCopied: '¡Copiado!',
     accessByCar: 'En coche (A-15 / GI-131)',
     accessByCarDesc:
-      'Toma la salida hacia Urnieta, atraviesa la zona de San Juan Plaza y sube por la carretera GI-3721 dirección Xoxoka y Besabi (unos 10 min).',
-    accessByTrain: 'En tren (Renfe Cercanías C1)',
+      'Toma la salida hacia Urnieta y sube por la carretera GI-3721 dirección Xoxoka y Besabi (unos 10 min).',
+    accessByTrain: 'En tren (Renfe)',
     accessByTrainDesc:
-      'La estación de Urnieta (línea Donostia–Tolosa) te deja en el centro del pueblo. Desde ahí puedes subir en coche compartido o caminando al monte.',
+      'La estación de Urnieta (línea Donostia–Tolosa) te deja en el centro del pueblo. Desde ahí puedes subir en coche compartido. Desde la estación, puedes ir a pie o trotando para calentar: 2,8 km hasta Xoxoka y 4 km hasta Besabi.',
     accessMapLegend: 'Urnieta → GI-3721 → Xoxoka (1.25 km) → Besabi',
 
     rulesKicker: '05 · REGLAMENTO OFICIAL (HERRIKROSA.EUS)',
     rulesTitle: 'REGLAMENTO DE LA PRUEBA Y SEGURIDAD',
     rulesLead:
       'Reglamento oficial publicado en Herrikrosa.eus (traducción informativa al castellano; el texto oficial en euskara prevalece).',
+    rulesSourceUrl:
+      'https://www.herrikrosa.eus/Castellano/informacion_poxta_trail.asp',
     rulesSourceLink: 'Ver ficha oficial en Herrikrosa',
     rulesList: [
       {

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import lucideLicense from '../assets/lucide/licenses/Lucide.txt?raw';
+import featherLicense from '../assets/lucide/licenses/Feather.txt?raw';
 import { translations } from '../i18n/translations';
 import CalendarModal from '../components/CalendarModal.astro';
 import { themeChoices, themeStorageKey } from '../theme/preference';
@@ -52,6 +54,9 @@ const jsonLd = {
 <html lang="eu">
   <head>
     <meta charset="utf-8" />
+    <Fragment
+      set:html={`<!-- Icons from Lucide 0.468.0 and Feather\n${lucideLicense}\n${featherLicense}-->`}
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline define:vars={{ themeChoices, themeStorageKey }}>
       let choice = 'system';
@@ -132,6 +137,14 @@ const jsonLd = {
             el.textContent = val;
           }
         });
+
+        document
+          .querySelectorAll<HTMLAnchorElement>('[data-i18n-href]')
+          .forEach((link) => {
+            const key = link.dataset.i18nHref;
+            const href = key && resolvePath(t, key);
+            if (typeof href === 'string') link.href = href;
+          });
 
         if (Array.isArray(t.tapeItems)) {
           document.querySelectorAll('[data-tape-idx]').forEach((el) => {

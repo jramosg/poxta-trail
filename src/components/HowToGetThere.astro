@@ -1,4 +1,5 @@
 ---
+import ArrowUpRightIcon from '../assets/lucide/arrow-up-right.svg';
 import { translations } from '../i18n/translations';
 const t = translations.eu;
 
@@ -100,7 +101,11 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
               rel="noopener noreferrer"
               class="rounded-lg bg-ink-deep px-2.5 py-2 text-center font-mono text-xs font-bold text-paper hover:bg-clay"
             >
-              Google Maps ↗
+              Google Maps{' '}
+              <ArrowUpRightIcon
+                class="inline-block size-3 align-text-bottom"
+                aria-hidden="true"
+              />
             </a>
             <a
               href={`https://maps.apple.com/?daddr=${BESABI.lat},${BESABI.lon}&dirflg=d`}
@@ -108,7 +113,11 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
               rel="noopener noreferrer"
               class="rounded-lg border border-surface-text/30 bg-surface-alt px-2.5 py-2 text-center font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
             >
-              Apple Maps ↗
+              Apple Maps{' '}
+              <ArrowUpRightIcon
+                class="inline-block size-3 align-text-bottom"
+                aria-hidden="true"
+              />
             </a>
             <a
               href={`https://waze.com/ul?ll=${BESABI.lat},${BESABI.lon}&navigate=yes`}
@@ -116,7 +125,11 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
               rel="noopener noreferrer"
               class="rounded-lg border border-surface-text/30 bg-surface-alt px-2.5 py-2 text-center font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
             >
-              Waze ↗
+              Waze{' '}
+              <ArrowUpRightIcon
+                class="inline-block size-3 align-text-bottom"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
@@ -151,7 +164,11 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
               rel="noopener noreferrer"
               class="rounded-lg bg-ink-deep px-2.5 py-2 text-center font-mono text-xs font-bold text-paper hover:bg-clay"
             >
-              Google Maps ↗
+              Google Maps{' '}
+              <ArrowUpRightIcon
+                class="inline-block size-3 align-text-bottom"
+                aria-hidden="true"
+              />
             </a>
             <a
               href={`https://maps.apple.com/?daddr=${XOXOKA.lat},${XOXOKA.lon}&dirflg=d`}
@@ -159,7 +176,11 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
               rel="noopener noreferrer"
               class="rounded-lg border border-surface-text/30 bg-surface-alt px-2.5 py-2 text-center font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
             >
-              Apple Maps ↗
+              Apple Maps{' '}
+              <ArrowUpRightIcon
+                class="inline-block size-3 align-text-bottom"
+                aria-hidden="true"
+              />
             </a>
             <a
               href={`https://waze.com/ul?ll=${XOXOKA.lat},${XOXOKA.lon}&navigate=yes`}
@@ -167,7 +188,11 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
               rel="noopener noreferrer"
               class="rounded-lg border border-surface-text/30 bg-surface-alt px-2.5 py-2 text-center font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
             >
-              Waze ↗
+              Waze{' '}
+              <ArrowUpRightIcon
+                class="inline-block size-3 align-text-bottom"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
@@ -245,7 +270,7 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
     }).addTo(map);
 
     const pts = [
-      { pos: urnieta, label: 'Urnieta · San Juan / Renfe C1', bg: '#2B415E' },
+      { pos: urnieta, label: 'Urnieta · San Juan / Renfe', bg: '#2B415E' },
       { pos: xoxoka, label: 'HELMUGA · Xoxoka (GI-3721)', bg: '#162334' },
       { pos: besabi, label: 'IRTEERA · Besabi (Parking)', bg: '#D1541D' },
     ];

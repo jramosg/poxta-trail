@@ -1,4 +1,6 @@
 ---
+import CalendarIcon from '../assets/lucide/calendar.svg';
+import ArrowDownIcon from '../assets/lucide/arrow-down.svg';
 import { translations } from '../i18n/translations';
 import HeroPreview from './HeroPreview.astro';
 
@@ -135,7 +137,7 @@ const heroPhoto = 'IMG_1395';
         class="inline-flex min-h-12 items-center gap-2 rounded-lg bg-clay-dark px-5 py-2 font-display text-xl font-extrabold tracking-wide text-paper uppercase transition-colors hover:bg-paper hover:text-ink-deep"
       >
         <span data-i18n="heroCtaRoute">{t.heroCtaRoute}</span>
-        <span aria-hidden="true">↓</span>
+        <ArrowDownIcon class="size-4 shrink-0" aria-hidden="true" />
       </a>
 
       <button
@@ -143,17 +145,10 @@ const heroPhoto = 'IMG_1395';
         data-open-calendar
         class="inline-flex min-h-12 cursor-pointer items-center gap-2 px-2 text-sm font-bold text-paper underline decoration-parchment/50 underline-offset-4 hover:decoration-parchment"
       >
-        <svg
-          class="h-4 w-4 text-parchment"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
+        <CalendarIcon
+          class="size-4 shrink-0 text-parchment"
           aria-hidden="true"
-        >
-          <rect x="3" y="4" width="18" height="18" rx="2" />
-          <path d="M16 2v4M8 2v4M3 10h18" />
-        </svg>
+        />
         <span data-i18n="heroCtaCalendar">{t.heroCtaCalendar}</span>
       </button>
     </div>
