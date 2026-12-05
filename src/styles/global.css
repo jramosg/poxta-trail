@@ -16,6 +16,12 @@
   --color-paper: #f9efe4;
   --color-mist: #6e93a9;
 
+  --color-surface-paper: light-dark(#f9efe4, #223449);
+  --color-surface-alt: light-dark(#f1d6bb, #19293d);
+  --color-surface-text: light-dark(#162334, #f9efe4);
+  --color-surface-muted: light-dark(#2b415e, #d0bdad);
+  --color-surface-accent: light-dark(#a83e10, #ff9a71);
+
   --font-display: 'Barlow Condensed', Impact, system-ui, sans-serif;
   --font-sans:
     'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system,
@@ -27,12 +33,21 @@
 
 @layer base {
   html {
+    color-scheme: light dark;
     scroll-behavior: smooth;
     background-color: #162334;
     color: #f9efe4;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  html[data-theme-choice='light'] {
+    color-scheme: light;
+  }
+
+  html[data-theme-choice='dark'] {
+    color-scheme: dark;
   }
 
   body {

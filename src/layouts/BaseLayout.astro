@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { translations } from '../i18n/translations';
 import CalendarModal from '../components/CalendarModal.astro';
+import { themeChoices, themeStorageKey } from '../theme/preference';
 
 const t = translations.eu;
 const siteUrl = Astro.site?.toString() || 'https://poxtatrail.eus';
@@ -52,6 +53,16 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ themeChoices, themeStorageKey }}>
+      let choice = 'system';
+      try {
+        const saved = localStorage.getItem(themeStorageKey);
+        if (themeChoices.includes(saved)) choice = saved;
+      } catch {
+        // Follow the system preference when storage is disabled.
+      }
+      document.documentElement.dataset.themeChoice = choice;
+    </script>
     <title>{t.metaTitle}</title>
     <meta name="description" content={t.metaDesc} />
     <meta name="theme-color" content="#162334" />

@@ -22,26 +22,26 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
 
 <section
   id="ibilbidea"
-  class="topo-grid relative bg-parchment py-16 text-ink-deep sm:py-24"
+  class="topo-grid relative bg-surface-alt py-16 text-surface-text sm:py-24"
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
     <!-- Section Header -->
-    <div class="flex flex-col justify-between gap-6 border-b-2 border-ink-deep/20 pb-8 lg:flex-row lg:items-end">
+    <div class="flex flex-col justify-between gap-6 border-b-2 border-surface-text/20 pb-8 lg:flex-row lg:items-end">
       <div>
         <p
-          class="font-mono text-xs font-bold tracking-widest text-clay-dark uppercase"
+          class="font-mono text-xs font-bold tracking-widest text-surface-accent uppercase"
           data-i18n="routeKicker"
         >
           {t.routeKicker}
         </p>
         <h2
-          class="mt-2 font-display text-5xl font-black tracking-tight text-ink-deep uppercase sm:text-6xl"
+          class="mt-2 font-display text-5xl font-black tracking-tight text-surface-text uppercase sm:text-6xl"
           data-i18n="routeTitle"
         >
           {t.routeTitle}
         </h2>
         <p
-          class="mt-3 max-w-2xl text-base leading-relaxed text-ink-slate sm:text-lg"
+          class="mt-3 max-w-2xl text-base leading-relaxed text-surface-muted sm:text-lg"
           data-i18n="routeLead"
         >
           {t.routeLead}
@@ -61,7 +61,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
           href={wikilocUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border-2 border-ink-deep bg-paper-light/80 px-4 py-2.5 font-mono text-xs font-bold text-ink-deep transition-colors hover:bg-ink-deep hover:text-paper"
+          class="inline-flex items-center gap-2 rounded-xl border-2 border-ink-deep bg-surface-paper/80 px-4 py-2.5 font-mono text-xs font-bold text-surface-text transition-colors hover:bg-ink-deep hover:text-paper"
         >
           <span data-i18n="routeWikilocBtn">{t.routeWikilocBtn}</span>
           <span aria-hidden="true">↗</span>
@@ -216,7 +216,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
       </div>
 
       <!-- Synchronized Elevation Profile Strip -->
-      <div class="border-t border-parchment/20 bg-paper px-4 py-5 text-ink-deep sm:px-6">
+      <div class="border-t border-parchment/20 bg-surface-paper px-4 py-5 text-surface-text sm:px-6">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-4 font-mono text-xs sm:text-sm">
             <span class="rounded-md bg-ink-deep px-2.5 py-1 font-bold text-paper">
@@ -225,17 +225,17 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
                 0.00 km
               </strong>
             </span>
-            <span class="rounded-md bg-parchment px-2.5 py-1 font-bold text-ink-deep">
+            <span class="rounded-md bg-surface-alt px-2.5 py-1 font-bold text-surface-text">
               <span data-i18n="routeEleLabel">{t.routeEleLabel}</span>:{' '}
               <strong id="ele-readout-m">296 m</strong>
             </span>
-            <span class="rounded-md bg-parchment px-2.5 py-1 font-bold text-ink-deep">
+            <span class="rounded-md bg-surface-alt px-2.5 py-1 font-bold text-surface-text">
               <span data-i18n="routeGradeLabel">{t.routeGradeLabel}</span>:{' '}
               <strong id="ele-readout-grade">+0.0%</strong>
             </span>
           </div>
           <span
-            class="font-mono text-[11px] font-medium text-ink-slate"
+            class="font-mono text-[11px] font-medium text-surface-muted"
             data-i18n="routeScrubHint"
           >
             {t.routeScrubHint}
@@ -268,7 +268,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
               y1="26"
               x2="1000"
               y2="26"
-              stroke="#162334"
+              stroke="var(--color-surface-text)"
               stroke-dasharray="4 6"
               stroke-opacity="0.2"
             />
@@ -277,7 +277,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
               y1="132"
               x2="1000"
               y2="132"
-              stroke="#162334"
+              stroke="var(--color-surface-text)"
               stroke-dasharray="4 6"
               stroke-opacity="0.2"
             />
@@ -286,7 +286,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
               y1="238"
               x2="1000"
               y2="238"
-              stroke="#162334"
+              stroke="var(--color-surface-text)"
               stroke-dasharray="4 6"
               stroke-opacity="0.2"
             />
@@ -294,7 +294,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
             <text
               x="8"
               y="20"
-              fill="#162334"
+              fill="var(--color-surface-text)"
               font-family="monospace"
               font-size="13"
               font-weight="700"
@@ -305,7 +305,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
             <text
               x="8"
               y="232"
-              fill="#162334"
+              fill="var(--color-surface-text)"
               font-family="monospace"
               font-size="13"
               font-weight="700"
@@ -330,8 +330,8 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
                 cx={wp.eleX}
                 cy={wp.eleY}
                 r="5.5"
-                fill="#162334"
-                stroke="#F9EFE4"
+                fill="var(--color-surface-text)"
+                stroke="var(--color-surface-paper)"
                 stroke-width="2"
               />
             ))}
@@ -343,7 +343,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
               y1="0"
               x2="0"
               y2="260"
-              stroke="#162334"
+              stroke="var(--color-surface-text)"
               stroke-width="2"
               stroke-dasharray="3 3"
             />
@@ -353,23 +353,23 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
               cy={trackData.svg.elePoints[0][1]}
               r="8"
               fill="#FC4C02"
-              stroke="#162334"
+              stroke="var(--color-surface-text)"
               stroke-width="3"
             />
           </svg>
         </div>
 
         <!-- Secondary Stats Bar -->
-        <div class="mt-3 grid grid-cols-2 gap-3 border-t border-ink-deep/15 pt-4 text-xs sm:grid-cols-4">
+        <div class="mt-3 grid grid-cols-2 gap-3 border-t border-surface-text/15 pt-4 text-xs sm:grid-cols-4">
           <div>
             <span
-              class="block font-mono text-[10px] tracking-widest text-ink-slate uppercase"
+              class="block font-mono text-[10px] tracking-widest text-surface-muted uppercase"
               data-i18n="routeStatsTypeLabel"
             >
               {t.routeStatsTypeLabel}
             </span>
             <strong
-              class="font-bold text-ink-deep"
+              class="font-bold text-surface-text"
               data-i18n="routeStatsTypeVal"
             >
               {t.routeStatsTypeVal}
@@ -377,13 +377,13 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
           </div>
           <div>
             <span
-              class="block font-mono text-[10px] tracking-widest text-ink-slate uppercase"
+              class="block font-mono text-[10px] tracking-widest text-surface-muted uppercase"
               data-i18n="routeStatsDiffLabel"
             >
               {t.routeStatsDiffLabel}
             </span>
             <strong
-              class="font-bold text-ink-deep"
+              class="font-bold text-surface-text"
               data-i18n="routeStatsDiffVal"
             >
               {t.routeStatsDiffVal}
@@ -391,18 +391,20 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
           </div>
           <div>
             <span
-              class="block font-mono text-[10px] tracking-widest text-ink-slate uppercase"
+              class="block font-mono text-[10px] tracking-widest text-surface-muted uppercase"
               data-i18n="routeStatsLossLabel"
             >
               {t.routeStatsLossLabel}
             </span>
-            <strong class="font-mono font-bold text-ink-deep">-378 m</strong>
+            <strong class="font-mono font-bold text-surface-text">
+              -378 m
+            </strong>
           </div>
           <div>
-            <span class="block font-mono text-[10px] tracking-widest text-ink-slate uppercase">
+            <span class="block font-mono text-[10px] tracking-widest text-surface-muted uppercase">
               GPX TRACKPOINTS
             </span>
-            <strong class="font-mono font-bold text-ink-deep">
+            <strong class="font-mono font-bold text-surface-text">
               201 pts · Wikiloc #299231494
             </strong>
           </div>
@@ -419,7 +421,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
           <button
             type="button"
             data-waypoint-idx={wp.index}
-            class="waypoint-card group cursor-pointer rounded-xl border-2 border-ink-deep/20 bg-paper p-4 text-left transition-all hover:-translate-y-0.5 hover:border-clay hover:shadow-lg"
+            class="waypoint-card group cursor-pointer rounded-xl border-2 border-surface-text/20 bg-surface-paper p-4 text-left transition-all hover:-translate-y-0.5 hover:border-clay hover:shadow-lg"
           >
             <div class="flex items-center justify-between gap-2">
               <span
@@ -428,16 +430,18 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
               >
                 {copy.tag}
               </span>
-              <span class="font-mono text-xs font-bold text-clay-dark">↗</span>
+              <span class="font-mono text-xs font-bold text-surface-accent">
+                ↗
+              </span>
             </div>
             <h3
-              class="mt-2.5 font-display text-2xl font-extrabold text-ink-deep uppercase"
+              class="mt-2.5 font-display text-2xl font-extrabold text-surface-text uppercase"
               data-i18n={`waypoints.${id}.title`}
             >
               {copy.title}
             </h3>
             <p
-              class="mt-1 text-sm leading-relaxed text-ink-slate"
+              class="mt-1 text-sm leading-relaxed text-surface-muted"
               data-i18n={`waypoints.${id}.desc`}
             >
               {copy.desc}
