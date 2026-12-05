@@ -70,11 +70,18 @@ const rowKeys = [
               >
                 {t.roadbookRows[key].label}
               </dt>
-              <dd
-                class="mt-1 text-base font-extrabold text-ink-deep sm:text-lg"
-                data-i18n={`roadbookRows.${key}.value`}
-              >
-                {t.roadbookRows[key].value}
+              <dd class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-extrabold text-ink-deep sm:text-lg">
+                <span data-i18n={`roadbookRows.${key}.value`}>
+                  {t.roadbookRows[key].value}
+                </span>
+                {key === 'quota' && (
+                  <span
+                    class="rounded-full bg-clay-dark px-2.5 py-0.5 text-xs font-bold text-paper"
+                    data-i18n="roadbookQuotaSoldOut"
+                  >
+                    {t.roadbookQuotaSoldOut}
+                  </span>
+                )}
               </dd>
             </div>
           ))}
