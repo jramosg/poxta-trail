@@ -2,7 +2,8 @@
 import ArrowDownIcon from '../assets/lucide/arrow-down.svg';
 import ArrowUpRightIcon from '../assets/lucide/arrow-up-right.svg';
 import { Image } from 'astro:assets';
-import clubLogo from '../assets/brand/logo-ink.webp';
+import logoInk from '../assets/brand/logo-ink.webp';
+import logoOnDark from '../assets/brand/logo-on-dark.webp';
 import trackData from '../data/track.json';
 import { translations } from '../i18n/translations';
 
@@ -124,13 +125,20 @@ const distance = distanceKm.toLocaleString('es-ES');
           </p>
         </div>
 
-        <div class="topo-grid mx-5 flex min-h-32 flex-1 items-center justify-center rounded-xl border border-surface-text/15 bg-surface-paper px-6 py-6 sm:mx-8">
+        <div class="mx-5 flex min-h-32 flex-1 items-center justify-center rounded-xl border border-surface-text/15 bg-surface-paper px-6 py-6 sm:mx-8">
           <Image
-            src={clubLogo}
+            src={logoInk}
             alt=""
             width={280}
             densities={[1, 2]}
-            class="h-auto w-full max-w-[224px] sm:max-w-[280px]"
+            class="club-logo-light h-auto w-full max-w-[224px] sm:max-w-[280px]"
+          />
+          <Image
+            src={logoOnDark}
+            alt=""
+            width={280}
+            densities={[1, 2]}
+            class="club-logo-dark h-auto w-full max-w-[224px] sm:max-w-[280px]"
           />
         </div>
 
@@ -139,7 +147,7 @@ const distance = distanceKm.toLocaleString('es-ES');
             href={clubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-ink-deep px-4 py-2 text-sm font-bold text-paper transition-colors hover:bg-ink-slate focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-deep"
+            class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-surface-text px-4 py-2 text-sm font-bold text-surface-paper transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-surface-text"
           >
             <span data-i18n="stravaJoinClub">{t.stravaJoinClub}</span>
             <ArrowUpRightIcon class="size-4 shrink-0" aria-hidden="true" />
@@ -149,3 +157,24 @@ const distance = distanceKm.toLocaleString('es-ES');
     </div>
   </div>
 </section>
+
+<style>
+  .club-logo-dark,
+  :global(html[data-theme-choice='dark']) .club-logo-light {
+    display: none;
+  }
+
+  :global(html[data-theme-choice='dark']) .club-logo-dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme-choice='light'])) .club-logo-light {
+      display: none;
+    }
+
+    :global(html:not([data-theme-choice='light'])) .club-logo-dark {
+      display: block;
+    }
+  }
+</style>

@@ -72,7 +72,7 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
       <!-- Navigation Cards & Transport -->
       <div class="flex flex-col justify-between gap-4 lg:col-span-5">
         <!-- Start: Besabi -->
-        <div class="rounded-2xl border-2 border-surface-text bg-surface-paper p-5 shadow-md">
+        <div class="provider-card rounded-2xl border-2 border-surface-text bg-surface-paper p-5 shadow-md">
           <div class="flex items-center justify-between gap-2">
             <span
               class="rounded bg-clay-dark px-2.5 py-0.5 font-mono text-xs font-bold text-paper uppercase"
@@ -94,48 +94,39 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
           >
             {t.accessStartAddr}
           </p>
-          <div class="mt-3.5 grid grid-cols-3 gap-2">
+          <div class="provider-links mt-3.5 grid gap-2">
             <a
               href={`https://www.google.com/maps/dir/?api=1&destination=${BESABI.lat},${BESABI.lon}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg bg-ink-deep px-2.5 py-2 text-center font-mono text-xs font-bold text-paper hover:bg-clay"
+              class="rounded-lg bg-ink-deep px-2 py-2 font-mono text-xs font-bold text-paper hover:bg-clay"
             >
               Google Maps{' '}
-              <ArrowUpRightIcon
-                class="inline-block size-3 align-text-bottom"
-                aria-hidden="true"
-              />
+              <ArrowUpRightIcon class="size-3 shrink-0" aria-hidden="true" />
             </a>
             <a
               href={`https://maps.apple.com/?daddr=${BESABI.lat},${BESABI.lon}&dirflg=d`}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-surface-text/30 bg-surface-alt px-2.5 py-2 text-center font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
+              class="rounded-lg border border-surface-text/30 bg-surface-alt px-2 py-2 font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
             >
               Apple Maps{' '}
-              <ArrowUpRightIcon
-                class="inline-block size-3 align-text-bottom"
-                aria-hidden="true"
-              />
+              <ArrowUpRightIcon class="size-3 shrink-0" aria-hidden="true" />
             </a>
             <a
               href={`https://waze.com/ul?ll=${BESABI.lat},${BESABI.lon}&navigate=yes`}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-surface-text/30 bg-surface-alt px-2.5 py-2 text-center font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
+              class="rounded-lg border border-surface-text/30 bg-surface-alt px-2 py-2 font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
             >
               Waze{' '}
-              <ArrowUpRightIcon
-                class="inline-block size-3 align-text-bottom"
-                aria-hidden="true"
-              />
+              <ArrowUpRightIcon class="size-3 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>
 
         <!-- Finish: Xoxoka -->
-        <div class="rounded-2xl border-2 border-surface-text/40 bg-surface-paper p-5 shadow-md">
+        <div class="provider-card rounded-2xl border-2 border-surface-text/40 bg-surface-paper p-5 shadow-md">
           <div class="flex items-center justify-between gap-2">
             <span
               class="rounded bg-ink-deep px-2.5 py-0.5 font-mono text-xs font-bold text-parchment uppercase"
@@ -157,42 +148,33 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
           >
             {t.accessFinishAddr}
           </p>
-          <div class="mt-3.5 grid grid-cols-3 gap-2">
+          <div class="provider-links mt-3.5 grid gap-2">
             <a
               href={`https://www.google.com/maps/dir/?api=1&destination=${XOXOKA.lat},${XOXOKA.lon}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg bg-ink-deep px-2.5 py-2 text-center font-mono text-xs font-bold text-paper hover:bg-clay"
+              class="rounded-lg bg-ink-deep px-2 py-2 font-mono text-xs font-bold text-paper hover:bg-clay"
             >
               Google Maps{' '}
-              <ArrowUpRightIcon
-                class="inline-block size-3 align-text-bottom"
-                aria-hidden="true"
-              />
+              <ArrowUpRightIcon class="size-3 shrink-0" aria-hidden="true" />
             </a>
             <a
               href={`https://maps.apple.com/?daddr=${XOXOKA.lat},${XOXOKA.lon}&dirflg=d`}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-surface-text/30 bg-surface-alt px-2.5 py-2 text-center font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
+              class="rounded-lg border border-surface-text/30 bg-surface-alt px-2 py-2 font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
             >
               Apple Maps{' '}
-              <ArrowUpRightIcon
-                class="inline-block size-3 align-text-bottom"
-                aria-hidden="true"
-              />
+              <ArrowUpRightIcon class="size-3 shrink-0" aria-hidden="true" />
             </a>
             <a
               href={`https://waze.com/ul?ll=${XOXOKA.lat},${XOXOKA.lon}&navigate=yes`}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-surface-text/30 bg-surface-alt px-2.5 py-2 text-center font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
+              class="rounded-lg border border-surface-text/30 bg-surface-alt px-2 py-2 font-mono text-xs font-bold text-surface-text hover:bg-ink-deep hover:text-paper"
             >
               Waze{' '}
-              <ArrowUpRightIcon
-                class="inline-block size-3 align-text-bottom"
-                aria-hidden="true"
-              />
+              <ArrowUpRightIcon class="size-3 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -232,6 +214,41 @@ const XOXOKA = { lat: 43.227239, lon: -1.985654 };
     </div>
   </div>
 </section>
+
+<style>
+  .provider-card {
+    container-type: inline-size;
+  }
+
+  .provider-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .provider-links a {
+    display: flex;
+    grid-column: span 2;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .provider-links a:last-child {
+    grid-column: 2 / span 2;
+  }
+
+  @container (width >= 21rem) {
+    .provider-links {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .provider-links a,
+    .provider-links a:last-child {
+      grid-column: auto;
+    }
+  }
+</style>
 
 <script>
   const accessContainer = document.getElementById('access-leaflet-map');
