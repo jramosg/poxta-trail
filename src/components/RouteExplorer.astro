@@ -7,6 +7,7 @@ import { Image } from 'astro:assets';
 import wikilocCapture from '../assets/media/wikiloc-capture.webp';
 import trackData from '../data/track.json';
 import { translations } from '../i18n/translations';
+import OnddiPhotos from './OnddiPhotos.astro';
 
 const t = translations.eu;
 const wikilocUrl =
@@ -83,7 +84,11 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
     </div>
 
     <!-- Map + Controls Workbench -->
-    <div class="mt-8 overflow-hidden rounded-2xl border-2 border-ink-deep bg-ink-deep shadow-2xl shadow-ink-deep/15">
+    <div
+      id="route-map"
+      tabindex="-1"
+      class="mt-8 scroll-mt-20 overflow-hidden rounded-2xl border-2 border-ink-deep bg-ink-deep shadow-2xl shadow-ink-deep/15"
+    >
       <!-- Map Toolbar -->
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-parchment/15 bg-ink-deep px-4 py-3 text-paper sm:px-5">
         <div
@@ -423,42 +428,65 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
       </div>
     </div>
 
-    <!-- Waypoint Story Strip -->
-    <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {waypointOrder.map((id) => {
+    <div class="mt-8 grid gap-3 sm:grid-cols-6">
+      {waypointOrder.map((id, position) => {
         const wp = wpMap[id];
         const copy = t.waypoints[id];
+        const isOnddi = id === 'onddi';
+        const titleId = `route-${id}-title`;
+        const linkId = `route-${id}-map-link`;
         return (
-          <button
-            type="button"
-            data-waypoint-idx={wp.index}
-            class="waypoint-card group cursor-pointer rounded-xl border-2 border-surface-text/20 bg-surface-paper p-4 text-left transition-all hover:-translate-y-0.5 hover:border-clay hover:shadow-lg"
+          <article
+            class:list={[
+              'flex min-w-0 flex-col overflow-hidden rounded-xl border-2 border-surface-text/20 bg-surface-paper',
+              isOnddi && 'sm:col-span-6 lg:grid lg:grid-cols-3',
+              !isOnddi && (position < 2 ? 'sm:col-span-3' : 'sm:col-span-2'),
+            ]}
           >
-            <div class="flex items-center justify-between gap-2">
+            <div
+              class:list={[
+                'relative flex flex-1 flex-col items-start px-4 pt-4 pb-2',
+                isOnddi && 'justify-center sm:px-6 lg:px-7',
+              ]}
+            >
               <span
-                class="rounded bg-ink-deep px-2 py-0.5 font-mono text-[11px] font-bold text-parchment group-hover:bg-clay group-hover:text-paper"
+                class="rounded bg-ink-deep px-2 py-0.5 font-mono text-[11px] font-bold text-parchment"
                 data-i18n={`waypoints.${id}.tag`}
               >
                 {copy.tag}
               </span>
-              <ArrowUpRightIcon
-                class="size-4 shrink-0 text-surface-accent"
-                aria-hidden="true"
-              />
+              <h3
+                id={titleId}
+                class:list={[
+                  'mt-2.5 font-display font-extrabold text-surface-text uppercase',
+                  isOnddi ? 'text-3xl sm:text-4xl' : 'text-2xl',
+                ]}
+                data-i18n={`waypoints.${id}.title`}
+              >
+                {copy.title}
+              </h3>
+              <p
+                class="mt-1 mb-1 text-sm leading-relaxed text-surface-muted"
+                data-i18n={`waypoints.${id}.desc`}
+              >
+                {copy.desc}
+              </p>
+              <a
+                id={linkId}
+                href="#route-map"
+                aria-labelledby={`${linkId} ${titleId}`}
+                data-waypoint-idx={wp.index}
+                data-i18n="routeShowOnMap"
+                class:list={[
+                  'inline-flex min-h-11 items-center rounded-sm text-sm font-bold text-surface-accent underline decoration-surface-accent/50 underline-offset-4 hover:decoration-current after:absolute after:inset-0',
+                  !isOnddi && 'mt-auto',
+                ]}
+              >
+                {t.routeShowOnMap}
+              </a>
             </div>
-            <h3
-              class="mt-2.5 font-display text-2xl font-extrabold text-surface-text uppercase"
-              data-i18n={`waypoints.${id}.title`}
-            >
-              {copy.title}
-            </h3>
-            <p
-              class="mt-1 text-sm leading-relaxed text-surface-muted"
-              data-i18n={`waypoints.${id}.desc`}
-            >
-              {copy.desc}
-            </p>
-          </button>
+            {isOnddi && <OnddiPhotos />}
+          </article>
         );
       })}
     </div>
@@ -496,11 +524,14 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
     const playBtn = document.getElementById('route-play-btn');
     const playLabel = document.getElementById('route-play-label');
     const resetBtn = document.getElementById('route-reset-btn');
+    const mapModeButtons =
+      document.querySelectorAll<HTMLButtonElement>('.map-mode-btn');
 
     let leafletMap: any = null;
     let runnerMarker: any = null;
     let satLayer: any = null;
     let topoLayer: any = null;
+    let tileMode = 'satellite';
     let activeIdx = 0;
     let playTimer: number | null = null;
     let leafletPromise: Promise<void> | null = null;
@@ -647,25 +678,27 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
       obs.observe(routeSection);
     }
 
-    // Map View Mode Tabs
-    document.querySelectorAll('.map-mode-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const mode = btn.getAttribute('data-map-mode');
-        document.querySelectorAll('.map-mode-btn').forEach((b) => {
-          const isCurrent = b === btn;
-          b.setAttribute('aria-selected', String(isCurrent));
-          b.classList.toggle('bg-clay-dark', isCurrent);
-          b.classList.toggle('text-paper', isCurrent);
-          b.classList.toggle('text-parchment/85', !isCurrent);
-        });
+    function showMapMode(mode: string) {
+      wikilocOverlay?.classList.toggle('hidden', mode !== 'wikiloc');
+      mapModeButtons.forEach((btn) => {
+        const isCurrent = btn.dataset.mapMode === mode;
+        btn.setAttribute('aria-selected', String(isCurrent));
+        btn.classList.toggle('bg-clay-dark', isCurrent);
+        btn.classList.toggle('text-paper', isCurrent);
+        btn.classList.toggle('text-parchment/85', !isCurrent);
+      });
+    }
 
-        if (mode === 'wikiloc') {
-          wikilocOverlay?.classList.remove('hidden');
-          return;
-        }
-        wikilocOverlay?.classList.add('hidden');
+    mapModeButtons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const mode = btn.dataset.mapMode;
+        if (!mode) return;
+        showMapMode(mode);
+        if (mode === 'wikiloc') return;
+
+        tileMode = mode;
         await ensureLeaflet();
-        if (!leafletMap) return;
+        if (!leafletMap || tileMode !== mode) return;
         if (mode === 'topo') {
           if (leafletMap.hasLayer(satLayer)) leafletMap.removeLayer(satLayer);
           if (!leafletMap.hasLayer(topoLayer)) topoLayer.addTo(leafletMap);
@@ -713,19 +746,21 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
       }
     });
 
-    // Waypoint cards jump
-    document.querySelectorAll('.waypoint-card').forEach((card) => {
-      card.addEventListener('click', async () => {
-        const idx = Number(card.getAttribute('data-waypoint-idx') || 0);
-        await ensureLeaflet();
-        wikilocOverlay?.classList.add('hidden');
-        updateScrubber(idx, true);
-        if (leafletMap) {
-          const p = points[idx];
-          leafletMap.setView([p[0], p[1]], 15, { animate: true });
-        }
+    document
+      .querySelectorAll<HTMLAnchorElement>('[data-waypoint-idx]')
+      .forEach((link) => {
+        link.addEventListener('click', async (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+            return;
+
+          stopPlay();
+          showMapMode(tileMode);
+          updateScrubber(Number(link.dataset.waypointIdx));
+          await ensureLeaflet();
+          const [lat, lon] = points[activeIdx];
+          leafletMap?.setView([lat, lon], 15, { animate: false });
+        });
       });
-    });
 
     // Play Simulation
     function stopPlay() {
@@ -743,7 +778,7 @@ const wpMap = Object.fromEntries(trackData.waypoints.map((w) => [w.id, w]));
 
     playBtn?.addEventListener('click', async () => {
       await ensureLeaflet();
-      wikilocOverlay?.classList.add('hidden');
+      showMapMode(tileMode);
       if (playTimer !== null) {
         stopPlay();
         return;
