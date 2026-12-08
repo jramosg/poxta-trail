@@ -153,7 +153,7 @@ export const translations = {
       price: { label: 'Prezioa', value: '15 €' },
       quota: { label: 'Kupoa', value: '350 dortsal' },
       minAge: { label: 'Gutxieneko adina', value: '11 urte' },
-      cutoff: { label: 'Kontrol itxiera', value: '01:00h irteera ondoren' },
+      cutoff: { label: 'Kontrol itxiera', value: '1 h 30 min irteeratik' },
       awards: { label: 'Sari-banaketa', value: 'Helmugan, azkenetik +15 min' },
       league: { label: 'Liga / Kopa', value: 'Ez (Herri lasterketa)' },
       timing: {
@@ -223,7 +223,7 @@ export const translations = {
       },
       {
         title: 'Parte-hartzaileen Kopurua (350) eta Kontrol Itxiera',
-        body: 'Gehienez 350 parte-hartzaile. Helmugako kontrola 01:00etan itxiko da, irteera eman eta gero. Proba egiteko denbora gehiago behar duena kontroletik kanpo sartuko da.',
+        body: 'Gehienez 350 parte-hartzaile. Helmugako kontrola irteeratik ordu eta erdira itxiko da. Proba egiteko denbora gehiago behar duena kontroletik kanpo sartuko da.',
       },
       {
         title: 'Sari-banaketa',
@@ -402,7 +402,10 @@ export const translations = {
       price: { label: 'Precio', value: '15 €' },
       quota: { label: 'Cupo máximo', value: '350 dorsales' },
       minAge: { label: 'Edad mínima', value: '11 años' },
-      cutoff: { label: 'Cierre de control', value: '01:00h tras la salida' },
+      cutoff: {
+        label: 'Cierre de control',
+        value: '1 h 30 min tras la salida',
+      },
       awards: {
         label: 'Entrega de premios',
         value: 'En meta, +15 min tras último',
@@ -475,7 +478,7 @@ export const translations = {
       },
       {
         title: 'Cupo (350) y Cierre de Control',
-        body: 'Máximo 350 participantes. El control de meta se cerrará 01:00 hora después de darse la salida; quien emplee más tiempo entrará fuera de control.',
+        body: 'Máximo 350 participantes. El control de meta se cerrará una hora y media después de la salida; quien emplee más tiempo entrará fuera de control.',
       },
       {
         title: 'Entrega de Premios',
