@@ -402,7 +402,10 @@ export const translations = {
       price: { label: 'Precio', value: '15 €' },
       quota: { label: 'Cupo máximo', value: '350 dorsales' },
       minAge: { label: 'Edad mínima', value: '11 años' },
-      cutoff: { label: 'Cierre de control', value: '1 h 30 min tras la salida' },
+      cutoff: {
+        label: 'Cierre de control',
+        value: '1 h 30 min tras la salida',
+      },
       awards: {
         label: 'Entrega de premios',
         value: 'En meta, +15 min tras último',
